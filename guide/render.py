@@ -1,0 +1,107 @@
+"""docs/results.json -> docs/index.html: a static page, Wowhead tooltips on every item."""
+import datetime, html, os
+from .data import ROOT, RACE_NAME
+
+SLOT = {"finger1": "ring", "finger2": "ring", "trinket1": "trinket", "trinket2": "trinket", "main_hand": "weapon",
+        "off_hand": "off hand", "ranged": "wand"}
+WH = "https://www.wowhead.com/forever/item="
+ICON = "https://wow.zamimg.com/images/wow/icons/medium/{}.jpg"
+esc = html.escape
+
+CSS = """
+:root{--bg:#121318;--panel:#1a1c23;--panel2:#22252e;--ink:#dcdfe5;--mute:#8d95a1;--line:#2b2f39;--acc:#b48cf0;--acc2:#8f6bd6;
+--pos:#62c98f;--neg:#e88a7d;--raid:#b48cf0;--dungeon:#6fb6d9;--crafted:#e0b35a;--rep:#62c98f;--quest:#d9d27a;--vendor:#8d95a1;--world:#8d95a1;--pvp:#e88a7d}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:18px}
+main{max-width:1080px;margin:auto}h1{color:var(--acc);font-size:26px;margin:.1em 0}h2{color:var(--acc);font-size:19px;margin:0 0 .3em}
+h3{font-size:15px;margin:1.2em 0 .4em;color:var(--ink)}a{color:var(--acc)}small,.mute{color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+table{border-collapse:collapse;width:100%}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it{display:flex;gap:8px;align-items:center}.it img{width:28px;height:28px;border-radius:5px;border:1px solid #444;flex:none}
+.it a{text-decoration:none;font-weight:500}.it a:hover{text-decoration:underline}
+.q2{color:#3fcf3f}.q3{color:#3d8fe0}.q4{color:#a970f0}.q5{color:#ff8a1a}img.q3{border-color:#3d8fe0}img.q4{border-color:#a970f0}
+.src{font-size:12px}.k-raid{color:var(--raid)}.k-dungeon{color:var(--dungeon)}.k-crafted{color:var(--crafted)}.k-rep{color:var(--rep)}
+.k-quest{color:var(--quest)}.k-vendor,.k-world{color:var(--vendor)}.ench{font-size:12px;color:var(--mute)}
+.big{font-size:30px;font-weight:600;color:var(--ink)}.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid var(--line);color:var(--mute);margin-right:4px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.slot{color:var(--mute);width:72px;text-transform:capitalize}
+details summary{cursor:pointer;color:var(--mute);font-size:12px}details[open] summary{color:var(--ink)}
+.alts{margin:4px 0 2px}.alts td{font-size:13px;border-bottom:1px dashed var(--line);padding:3px 6px}.alts img{width:20px;height:20px}
+nav.top a{margin-right:12px;font-size:13px}tr.main td{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+ul{padding-left:20px}li{margin:3px 0}footer{color:var(--mute);font-size:12px;margin:30px 0 10px;text-align:center}
+@media(max-width:700px){.hide-s{display:none}body{padding:10px}}
+"""
+
+def item(i, name, q, icon, small=False):
+    return (f'<span class="it"><img class="q{q}" src="{ICON.format(esc(icon))}" alt="" loading="lazy"'
+            f'{" style=width:20px;height:20px" if small else ""}><a class="q{q}" href="{WH}{i}" data-wh-icon-size="small">{esc(name)}</a></span>')
+
+def oh_txt(a):
+    return f'<span class="ench"> + {esc(a["oh"])}</span>' if a.get("oh") else ""
+
+def ench_txt(r):
+    return f'<div class="ench">{esc(r["ench"])}</div>' if r.get("ench") else ""
+
+def delta(x):
+    return f'<span class="{"pos" if x > 0 else "neg"}">{x:+.1f}</span>'
+
+def section(v, top):
+    rows = []
+    for r in v["rows"]:
+        alts = "".join(
+            f'<tr><td>{item(a["id"], a["name"], a["q"], a["icon"], True)}'
+            f'{oh_txt(a)}</td>'
+            f'<td class="src">{esc(a["src"])}</td><td class="n">{delta(a["delta"])}</td></tr>' for a in r["next"])
+        nxt = (f'<details><summary>next best</summary><table class="alts">{alts}</table></details>' if alts else "")
+        rows.append(f'<tr><td class="slot">{SLOT.get(r["slot"], r["slot"])}</td>'
+                    f'<td>{item(r["id"], r["name"], r["q"], r["icon"])}'
+                    f'{ench_txt(r)}{nxt}</td>'
+                    f'<td class="src k-{r["kind"]} hide-s">{esc(r["src"])}</td></tr>')
+    pills = [RACE_NAME.get(v["race"], v["race"]), "Hyjal Summit" if v["hyjal"] else "no area bonus"]
+    if v["preraid"]:
+        pills.append("pre-raid")
+    if v["pieces"]:
+        pills.append(f'{len(v["pieces"])}pc tier: ' + ", ".join(v["pieces"]))
+    diff = v["dps"] - top
+    return (f'<section class="card" id="{v["key"]}"><h2>{esc(v["label"])}</h2>'
+            f'<div><span class="big">{v["dps"]:.1f}</span> <span class="mute">DPS</span>'
+            f'{"" if v["key"] == "raid" else f" &nbsp;{delta(diff)} <small>vs Raid BiS</small>"}</div>'
+            f'<p>{" ".join(f"<span class=pill>{esc(p)}</span>" for p in pills)}</p><p class="mute">{esc(v["why"])}</p>'
+            f'<table><thead><tr><th>Slot</th><th>Item</th><th class="hide-s">Where from</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>')
+
+def page(R):
+    vs = R["variants"]
+    top = next((v["dps"] for v in vs if v["key"] == "raid"), vs[0]["dps"])
+    when = datetime.datetime.fromtimestamp(R["generated"], datetime.timezone.utc).strftime("%b %d %Y, %H:%M UTC")
+    rank = "".join(
+        f'<tr{" class=main" if v["key"] == "raid" else ""}><td><a href="#{v["key"]}">{esc(v["label"])}</a></td>'
+        f'<td class="n">{v["dps"]:.1f}</td><td class="n">{"" if v["key"] == "raid" else delta(v["dps"] - top)}</td>'
+        f'<td class="mute hide-s">{esc(v["why"])}</td></tr>' for v in vs)
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow Priest BiS · WoW Forever</title><meta name="description" content="Simmed best-in-slot gear for Shadow Priests in World of Warcraft: Forever.">
+<style>{CSS}</style><script>const whTooltips={{colorLinks:false,iconizeLinks:false,renameLinks:false}};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script></head><body><main>
+<h1>Shadow Priest BiS · WoW Forever</h1>
+<p class="mute">Every set below is a full search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a> {esc(R["version"])}
+(updated {when}). Re-simmed automatically when WoWSims releases a new version.</p>
+<nav class="top">{"".join(f'<a href="#{v["key"]}">{esc(v["label"])}</a>' for v in vs)}<a href="#method">How it's simmed</a></nav>
+<section class="card"><h2>Ranking</h2><table><thead><tr><th>Set</th><th class="n">DPS</th><th class="n">vs Raid BiS</th><th class="hide-s">What it is</th></tr></thead>
+<tbody>{rank}</tbody></table></section>
+{"".join(section(v, top) for v in vs)}
+<section class="card" id="method"><h2>How it's simmed</h2><ul>
+<li>WoWSims Forever {esc(R["version"])}, {R["iterations"]:,} iterations per sim, 3 minute fight (±5 s) against a level 63 boss, full raid buffs and consumables
+(Flask of Supreme Power, Elixir of Shadow Power, Greater Arcane Elixir, wizard oil, Demonic Runes, Major Mana Potions), Shadowform, Undead unless the set says otherwise.</li>
+<li><b>Hyjal Summit</b>: the fight counts as forest/grassland + mountainous, so Forever items with area bonuses get them. The <a href="#nobiome">no area bonus</a> set is for everywhere else.</li>
+<li><b>The search</b>: every item a priest can use is screened slot by slot with short sims (the top by rough stat value, every item with an effect, and every raid drop),
+then the best few per slot are swapped in with full sims until nothing beats the set by more than {0.3} DPS. Enchants are picked the same way. "Next best" is each slot's runners-up simmed in the finished set.</li>
+<li><b>What's in the game</b>: Hyjal Summit, Barrow Deeps and Onyxia's Lair. Molten Core, Blackwing Lair, Zul'Gurub, AQ and Naxxramas loot, the Emerald Dragons' loot and rank 14 PvP gear are left out.
+Drop sources for Forever's new raids and dungeons come from the FojjiCore dungeon journal.</li>
+<li>Random-enchantment ("of Shadow Wrath") items aren't searched: which suffix you get is random.</li>
+<li>The sim's numbers are only as good as its model of each item: a proc the sim doesn't model counts as nothing.</li>
+</ul></section>
+<footer>Not affiliated with Blizzard Entertainment. Item data and icons: WoWSims, Wowhead. Source: <a href="https://github.com/vanities/shadow-guide">github.com/vanities/shadow-guide</a></footer>
+</main></body></html>"""
+
+def write(R):
+    p = os.path.join(ROOT, "docs", "index.html")
+    open(p, "w").write(page(R))
+    return p
