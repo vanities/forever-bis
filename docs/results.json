@@ -1,13 +1,13 @@
 {
- "version": "v1.0.102",
- "generated": 1797706167,
+ "version": "v1.0.106",
+ "generated": 1797791929,
  "iterations": 20000,
  "variants": [
   {
    "key": "raid",
    "label": "Raid BiS",
    "why": "Every item that's in the game, Hyjal Summit fight, Undead.",
-   "dps": 1058.4,
+   "dps": 1057.7,
    "pieces": [],
    "race": "undead",
    "hyjal": true,
@@ -29,7 +29,7 @@
        "q": 4,
        "icon": "inv_helmet_38",
        "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -2.8
+       "delta": -2.2
       },
       {
        "id": 278280,
@@ -37,7 +37,7 @@
        "q": 4,
        "icon": "inv_helmet_32",
        "src": "Sylvestris Dusksong (Hyjal Summit)",
-       "delta": -3.4
+       "delta": -2.9
       },
       {
        "id": 226957,
@@ -45,7 +45,7 @@
        "q": 4,
        "icon": "inv_crown_01",
        "src": "Vendor: Mokvar",
-       "delta": -5.5
+       "delta": -5.0
       }
      ]
     },
@@ -65,7 +65,7 @@
        "q": 4,
        "icon": "inv_jewelry_amulet_02",
        "src": "The Wild King (Hyjal Summit)",
-       "delta": -0.6
+       "delta": -0.2
       },
       {
        "id": 278453,
@@ -73,15 +73,15 @@
        "q": 4,
        "icon": "inv_jewelry_necklace_04",
        "src": "Kathris the Haunted (Hyjal Summit)",
-       "delta": -9.2
+       "delta": -9.0
       },
       {
-       "id": 19426,
-       "name": "Orb of the Darkmoon",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_16",
-       "src": "Quest: 1200 Tickets - Orb of the Darkmoon",
-       "delta": -9.5
+       "id": 23125,
+       "name": "Chains of the Lich",
+       "q": 3,
+       "icon": "inv_belt_18",
+       "src": "Balzaphon, Stratholme",
+       "delta": -9.1
       }
      ]
     },
@@ -100,15 +100,7 @@
        "q": 4,
        "icon": "inv_shoulder_18",
        "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -9.0
-      },
-      {
-       "id": 226955,
-       "name": "Virtuous Epaulets",
-       "q": 3,
-       "icon": "inv_shoulder_02",
-       "src": "Vendor: Mokvar",
-       "delta": -13.2
+       "delta": -8.6
       },
       {
        "id": 19050,
@@ -116,7 +108,15 @@
        "q": 3,
        "icon": "inv_shoulder_19",
        "src": "Crafted (Tailoring)",
-       "delta": -13.6
+       "delta": -13.3
+      },
+      {
+       "id": 226955,
+       "name": "Virtuous Epaulets",
+       "q": 3,
+       "icon": "inv_shoulder_02",
+       "src": "Vendor: Mokvar",
+       "delta": -13.3
       }
      ]
     },
@@ -135,7 +135,7 @@
        "q": 4,
        "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
        "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -5.0
+       "delta": -4.2
       },
       {
        "id": 272411,
@@ -143,15 +143,15 @@
        "q": 3,
        "icon": "inv_misc_cape_05",
        "src": "Vendor: Pix Xizzix",
-       "delta": -8.1
+       "delta": -7.3
       },
       {
-       "id": 17078,
-       "name": "Sapphiron Drape",
+       "id": 279269,
+       "name": "Fel Cape",
        "q": 4,
-       "icon": "inv_misc_cape_16",
-       "src": "Onyxia (Onyxia's Lair)",
-       "delta": -8.4
+       "icon": "inv_misc_cape_01",
+       "src": "Crafted (Tailoring)",
+       "delta": -7.5
       }
      ]
     },
@@ -171,7 +171,7 @@
        "q": 4,
        "icon": "inv_chest_cloth_42",
        "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -0.9
+       "delta": -0.4
       },
       {
        "id": 278964,
@@ -179,7 +179,7 @@
        "q": 4,
        "icon": "inv_chest_cloth_17",
        "src": "Ravus and Darlissa (Barrow Deeps)",
-       "delta": -2.2
+       "delta": -1.6
       },
       {
        "id": 19682,
@@ -187,7 +187,7 @@
        "q": 3,
        "icon": "inv_chest_cloth_07",
        "src": "Crafted (Tailoring)",
-       "delta": -3.3
+       "delta": -2.9
       }
      ]
     },
@@ -207,7 +207,7 @@
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -3.8
+       "delta": -3.2
       },
       {
        "id": 278210,
@@ -215,7 +215,7 @@
        "q": 4,
        "icon": "inv_bracer_07",
        "src": "Bandalar (Hyjal Summit)",
-       "delta": -4.2
+       "delta": -3.5
       },
       {
        "id": 19596,
@@ -223,7 +223,7 @@
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -5.2
+       "delta": -4.6
       }
      ]
     },
@@ -243,7 +243,7 @@
        "q": 4,
        "icon": "inv_gauntlets_06",
        "src": "Crafted (Tailoring)",
-       "delta": -6.8
+       "delta": -5.9
       },
       {
        "id": 278413,
@@ -251,7 +251,7 @@
        "q": 4,
        "icon": "inv_gauntlets_16",
        "src": "Old Gloomlurker (Hyjal Summit)",
-       "delta": -7.8
+       "delta": -7.2
       },
       {
        "id": 18407,
@@ -259,7 +259,7 @@
        "q": 3,
        "icon": "inv_gauntlets_19",
        "src": "Crafted (Tailoring)",
-       "delta": -10.6
+       "delta": -10.3
       }
      ]
     },
@@ -278,7 +278,7 @@
        "q": 4,
        "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
        "src": "Gharalis the Abyssal (Hyjal Summit)",
-       "delta": -4.7
+       "delta": -3.9
       },
       {
        "id": 20163,
@@ -286,7 +286,7 @@
        "q": 3,
        "icon": "inv_belt_17",
        "src": "The Defilers Revered",
-       "delta": -5.9
+       "delta": -5.0
       },
       {
        "id": 278986,
@@ -294,7 +294,7 @@
        "q": 4,
        "icon": "inv_belt_29",
        "src": "Umbrinoth, The Barrow Deeps",
-       "delta": -6.4
+       "delta": -5.6
       }
      ]
     },
@@ -314,7 +314,7 @@
        "q": 4,
        "icon": "inv_pants_13",
        "src": "Khalith the Dreadspinner (Barrow Deeps)",
-       "delta": -10.7
+       "delta": -9.9
       },
       {
        "id": 278970,
@@ -322,7 +322,7 @@
        "q": 4,
        "icon": "inv_pants_11",
        "src": "Umbrinoth (Barrow Deeps)",
-       "delta": -11.9
+       "delta": -11.3
       },
       {
        "id": 19683,
@@ -330,7 +330,7 @@
        "q": 3,
        "icon": "inv_pants_cloth_14",
        "src": "Crafted (Tailoring)",
-       "delta": -12.7
+       "delta": -12.1
       }
      ]
     },
@@ -350,7 +350,7 @@
        "q": 4,
        "icon": "inv_boots_cloth_11",
        "src": "Elder Minderel (Hyjal Summit)",
-       "delta": -11.1
+       "delta": -10.8
       },
       {
        "id": 19684,
@@ -358,15 +358,15 @@
        "q": 3,
        "icon": "inv_boots_cloth_02",
        "src": "Crafted (Tailoring)",
-       "delta": -12.5
+       "delta": -11.7
       },
       {
-       "id": 17618,
-       "name": "General's Satin Boots",
+       "id": 278455,
+       "name": "Footwraps of Serenity",
        "q": 4,
-       "icon": "inv_boots_05",
-       "src": "Vendor: Lady Palanseer",
-       "delta": -15.9
+       "icon": "inv_boots_cloth_05",
+       "src": "Council of Thorns (Hyjal Summit)",
+       "delta": -16.3
       }
      ]
     },
@@ -385,7 +385,7 @@
        "q": 4,
        "icon": "inv_jewelry_ring_41",
        "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -6.8
+       "delta": -6.2
       },
       {
        "id": 21563,
@@ -393,7 +393,7 @@
        "q": 4,
        "icon": "inv_jewelry_ring_34",
        "src": "Vendor: Gaelden Hammersmith",
-       "delta": -6.8
+       "delta": -6.4
       },
       {
        "id": 275977,
@@ -401,7 +401,7 @@
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -7.0
+       "delta": -6.8
       }
      ]
     },
@@ -420,15 +420,7 @@
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -1.9
-      },
-      {
-       "id": 20682,
-       "name": "Elemental Focus Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_23",
-       "src": "Prince Skaldrenox, Silithus",
-       "delta": -4.8
+       "delta": -1.7
       },
       {
        "id": 21563,
@@ -437,6 +429,14 @@
        "icon": "inv_jewelry_ring_34",
        "src": "Vendor: Gaelden Hammersmith",
        "delta": -4.1
+      },
+      {
+       "id": 22433,
+       "name": "Don Mauricio's Band of Domination",
+       "q": 3,
+       "icon": "inv_jewelry_ring_16",
+       "src": "Darkmaster Gandling (Scholomance)",
+       "delta": -4.0
       }
      ]
     },
@@ -455,15 +455,7 @@
        "q": 3,
        "icon": "inv_misc_blizzcon09_graphicscard",
        "src": "Vendor: Pix Xizzix",
-       "delta": -4.6
-      },
-      {
-       "id": 13968,
-       "name": "Eye of the Beast",
-       "q": 3,
-       "icon": "inv_jewelry_talisman_08",
-       "src": "Quest: For The Horde!",
-       "delta": -8.1
+       "delta": -5.3
       },
       {
        "id": 16022,
@@ -471,7 +463,15 @@
        "q": 3,
        "icon": "inv_misc_head_dragon_01",
        "src": "Crafted",
-       "delta": -8.2
+       "delta": -7.8
+      },
+      {
+       "id": 13968,
+       "name": "Eye of the Beast",
+       "q": 3,
+       "icon": "inv_jewelry_talisman_08",
+       "src": "Quest: For The Horde!",
+       "delta": -7.8
       }
      ]
     },
@@ -490,7 +490,7 @@
        "q": 3,
        "icon": "inv_misc_blizzcon09_graphicscard",
        "src": "Vendor: Pix Xizzix",
-       "delta": -5.5
+       "delta": -5.0
       },
       {
        "id": 278304,
@@ -498,7 +498,7 @@
        "q": 4,
        "icon": "ability_druid_eclipse",
        "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -4.8
+       "delta": -4.9
       },
       {
        "id": 21566,
@@ -506,7 +506,7 @@
        "q": 3,
        "icon": "inv_misc_rune_05",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -7.5
+       "delta": -7.0
       }
      ]
     },
@@ -526,7 +526,7 @@
        "q": 4,
        "icon": "inv_misc_key_15",
        "src": "Onyxia (Onyxia's Lair)",
-       "delta": -4.9
+       "delta": -4.2
       },
       {
        "id": 20220,
@@ -534,7 +534,7 @@
        "q": 4,
        "icon": "inv_wand_04",
        "src": "The Defilers Exalted",
-       "delta": -11.1
+       "delta": -10.4
       },
       {
        "id": 278671,
@@ -542,7 +542,7 @@
        "q": 4,
        "icon": "inv_staff_04",
        "src": "Del'lynar Songwood (Barrow Deeps)",
-       "delta": -20.8
+       "delta": -20.5
       }
      ]
     },
@@ -561,7 +561,7 @@
        "q": 4,
        "icon": "inv_wand_1h_raidbarrowc60_d_01",
        "src": "Well of Sorrow (Barrow Deeps)",
-       "delta": -0.6
+       "delta": 0.0
       },
       {
        "id": 13396,
@@ -569,14 +569,14 @@
        "q": 3,
        "icon": "inv_misc_bone_elfskull_01",
        "src": "Skul (Stratholme (Live))",
-       "delta": -1.5
+       "delta": -0.5
       },
       {
-       "id": 13938,
-       "name": "Bonecreeper Stylus",
+       "id": 18761,
+       "name": "Oblivion's Touch",
        "q": 3,
-       "icon": "inv_misc_bone_taurenskull_01",
-       "src": "Darkmaster Gandling (Scholomance)",
+       "icon": "inv_wand_12",
+       "src": "Death Knight Darkreaver (Scholomance)",
        "delta": -2.7
       }
      ]
@@ -641,7 +641,7 @@
        "q": 4,
        "icon": "inv_jewelry_amulet_02",
        "src": "The Wild King (Hyjal Summit)",
-       "delta": -0.6
+       "delta": -1.2
       },
       {
        "id": 18691,
@@ -649,14 +649,14 @@
        "q": 3,
        "icon": "inv_jewelry_necklace_06",
        "src": "Vectus (Scholomance)",
-       "delta": -8.9
+       "delta": -9.4
       },
       {
-       "id": 19426,
-       "name": "Orb of the Darkmoon",
+       "id": 278453,
+       "name": "Whisperchain Amulet",
        "q": 4,
-       "icon": "inv_jewelry_necklace_16",
-       "src": "Quest: 1200 Tickets - Orb of the Darkmoon",
+       "icon": "inv_jewelry_necklace_04",
+       "src": "Kathris the Haunted (Hyjal Summit)",
        "delta": -9.2
       }
      ]
@@ -676,7 +676,7 @@
        "q": 4,
        "icon": "inv_shoulder_18",
        "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -8.9
+       "delta": -9.5
       },
       {
        "id": 19050,
@@ -684,15 +684,15 @@
        "q": 3,
        "icon": "inv_shoulder_19",
        "src": "Crafted (Tailoring)",
-       "delta": -10.2
+       "delta": -10.3
       },
       {
-       "id": 278263,
-       "name": "Spritewing Mantle",
+       "id": 17622,
+       "name": "Warlord's Satin Mantle",
        "q": 4,
-       "icon": "inv_shoulder_05",
-       "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -11.7
+       "icon": "inv_shoulder_19",
+       "src": "Vendor: Lady Palanseer",
+       "delta": -12.2
       }
      ]
     },
@@ -706,12 +706,12 @@
      "src": "Ancient of Decay (Hyjal Summit)",
      "next": [
       {
-       "id": 279269,
-       "name": "Fel Cape",
+       "id": 17078,
+       "name": "Sapphiron Drape",
        "q": 4,
-       "icon": "inv_misc_cape_01",
-       "src": "Crafted (Tailoring)",
-       "delta": -3.8
+       "icon": "inv_misc_cape_16",
+       "src": "Onyxia (Onyxia's Lair)",
+       "delta": -4.7
       },
       {
        "id": 278539,
@@ -719,15 +719,15 @@
        "q": 4,
        "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
        "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -3.7
+       "delta": -4.1
       },
       {
-       "id": 17078,
-       "name": "Sapphiron Drape",
+       "id": 279269,
+       "name": "Fel Cape",
        "q": 4,
-       "icon": "inv_misc_cape_16",
-       "src": "Onyxia (Onyxia's Lair)",
-       "delta": -4.5
+       "icon": "inv_misc_cape_01",
+       "src": "Crafted (Tailoring)",
+       "delta": -3.5
       }
      ]
     },
@@ -758,7 +758,7 @@
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -3.0
+       "delta": -3.1
       },
       {
        "id": 19596,
@@ -766,7 +766,7 @@
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -4.4
+       "delta": -4.9
       },
       {
        "id": 278210,
@@ -774,7 +774,7 @@
        "q": 4,
        "icon": "inv_bracer_07",
        "src": "Bandalar (Hyjal Summit)",
-       "delta": -4.3
+       "delta": -4.7
       }
      ]
     },
@@ -794,7 +794,7 @@
        "q": 4,
        "icon": "inv_gauntlets_06",
        "src": "Crafted (Tailoring)",
-       "delta": -6.5
+       "delta": -6.8
       },
       {
        "id": 278413,
@@ -802,7 +802,7 @@
        "q": 4,
        "icon": "inv_gauntlets_16",
        "src": "Old Gloomlurker (Hyjal Summit)",
-       "delta": -8.0
+       "delta": -8.1
       },
       {
        "id": 18407,
@@ -810,7 +810,7 @@
        "q": 3,
        "icon": "inv_gauntlets_19",
        "src": "Crafted (Tailoring)",
-       "delta": -10.5
+       "delta": -11.1
       }
      ]
     },
@@ -829,7 +829,7 @@
        "q": 4,
        "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
        "src": "Gharalis the Abyssal (Hyjal Summit)",
-       "delta": -4.3
+       "delta": -4.6
       },
       {
        "id": 20163,
@@ -837,7 +837,7 @@
        "q": 3,
        "icon": "inv_belt_17",
        "src": "The Defilers Revered",
-       "delta": -6.1
+       "delta": -5.9
       },
       {
        "id": 278986,
@@ -845,7 +845,7 @@
        "q": 4,
        "icon": "inv_belt_29",
        "src": "Umbrinoth, The Barrow Deeps",
-       "delta": -6.2
+       "delta": -6.4
       }
      ]
     },
@@ -860,14 +860,6 @@
      "ench": "Arcanum of Focus",
      "next": [
       {
-       "id": 278970,
-       "name": "Legwraps of Gathering Flame",
-       "q": 4,
-       "icon": "inv_pants_11",
-       "src": "Umbrinoth (Barrow Deeps)",
-       "delta": -10.3
-      },
-      {
        "id": 278934,
        "name": "Dreadspun Legwraps",
        "q": 4,
@@ -876,12 +868,20 @@
        "delta": -10.9
       },
       {
-       "id": 278389,
-       "name": "Wildweave Pants",
+       "id": 278970,
+       "name": "Legwraps of Gathering Flame",
        "q": 4,
-       "icon": "inv_pants_07",
-       "src": "Tracker Stillwind (Hyjal Summit)",
-       "delta": -13.0
+       "icon": "inv_pants_11",
+       "src": "Umbrinoth (Barrow Deeps)",
+       "delta": -9.8
+      },
+      {
+       "id": 19165,
+       "name": "Flarecore Leggings",
+       "q": 4,
+       "icon": "inv_pants_06",
+       "src": "Crafted (Tailoring)",
+       "delta": -13.8
       }
      ]
     },
@@ -901,7 +901,7 @@
        "q": 4,
        "icon": "inv_boots_cloth_11",
        "src": "Elder Minderel (Hyjal Summit)",
-       "delta": -7.8
+       "delta": -8.3
       },
       {
        "id": 19684,
@@ -909,15 +909,15 @@
        "q": 3,
        "icon": "inv_boots_cloth_02",
        "src": "Crafted (Tailoring)",
-       "delta": -12.7
+       "delta": -12.5
       },
       {
-       "id": 278455,
-       "name": "Footwraps of Serenity",
+       "id": 17618,
+       "name": "General's Satin Boots",
        "q": 4,
-       "icon": "inv_boots_cloth_05",
-       "src": "Council of Thorns (Hyjal Summit)",
-       "delta": -13.7
+       "icon": "inv_boots_05",
+       "src": "Vendor: Lady Palanseer",
+       "delta": -13.2
       }
      ]
     },
@@ -936,7 +936,7 @@
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -3.2
+       "delta": -3.0
       },
       {
        "id": 21563,
@@ -944,15 +944,15 @@
        "q": 4,
        "icon": "inv_jewelry_ring_34",
        "src": "Vendor: Gaelden Hammersmith",
-       "delta": -4.9
+       "delta": -5.5
       },
       {
-       "id": 12545,
-       "name": "Eye of Orgrimmar",
-       "q": 3,
-       "icon": "inv_jewelry_ring_05",
-       "src": "Quest: The Princess Saved?",
-       "delta": -6.0
+       "id": 20682,
+       "name": "Elemental Focus Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_23",
+       "src": "Prince Skaldrenox, Silithus",
+       "delta": -5.9
       }
      ]
     },
@@ -979,15 +979,15 @@
        "q": 4,
        "icon": "inv_jewelry_ring_34",
        "src": "Vendor: Gaelden Hammersmith",
-       "delta": -3.7
+       "delta": -3.8
       },
       {
-       "id": 22433,
-       "name": "Don Mauricio's Band of Domination",
+       "id": 12545,
+       "name": "Eye of Orgrimmar",
        "q": 3,
-       "icon": "inv_jewelry_ring_16",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -4.5
+       "icon": "inv_jewelry_ring_05",
+       "src": "Quest: The Princess Saved?",
+       "delta": -5.2
       }
      ]
     },
@@ -1009,20 +1009,20 @@
        "delta": -5.2
       },
       {
-       "id": 278304,
-       "name": "Prism of Duality",
-       "q": 4,
-       "icon": "ability_druid_eclipse",
-       "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -8.3
-      },
-      {
        "id": 16022,
        "name": "Arcanite Dragonling",
        "q": 3,
        "icon": "inv_misc_head_dragon_01",
        "src": "Crafted",
-       "delta": -7.7
+       "delta": -8.4
+      },
+      {
+       "id": 278304,
+       "name": "Prism of Duality",
+       "q": 4,
+       "icon": "ability_druid_eclipse",
+       "src": "Anara Chillwind (Hyjal Summit)",
+       "delta": -8.7
       }
      ]
     },
@@ -1041,15 +1041,7 @@
        "q": 3,
        "icon": "inv_misc_blizzcon09_graphicscard",
        "src": "Vendor: Pix Xizzix",
-       "delta": -2.0
-      },
-      {
-       "id": 278304,
-       "name": "Prism of Duality",
-       "q": 4,
-       "icon": "ability_druid_eclipse",
-       "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -5.2
+       "delta": -2.1
       },
       {
        "id": 16022,
@@ -1058,6 +1050,14 @@
        "icon": "inv_misc_head_dragon_01",
        "src": "Crafted",
        "delta": -5.1
+      },
+      {
+       "id": 278304,
+       "name": "Prism of Duality",
+       "q": 4,
+       "icon": "ability_druid_eclipse",
+       "src": "Anara Chillwind (Hyjal Summit)",
+       "delta": -6.0
       }
      ]
     },
@@ -1077,7 +1077,7 @@
        "q": 4,
        "icon": "inv_misc_key_15",
        "src": "Onyxia (Onyxia's Lair)",
-       "delta": -5.0
+       "delta": -4.8
       },
       {
        "id": 20220,
@@ -1085,7 +1085,7 @@
        "q": 4,
        "icon": "inv_wand_04",
        "src": "The Defilers Exalted",
-       "delta": -11.1
+       "delta": -10.8
       },
       {
        "id": 278671,
@@ -1093,7 +1093,7 @@
        "q": 4,
        "icon": "inv_staff_04",
        "src": "Del'lynar Songwood (Barrow Deeps)",
-       "delta": -21.0
+       "delta": -21.2
       }
      ]
     },
@@ -1115,20 +1115,20 @@
        "delta": -0.8
       },
       {
-       "id": 13938,
-       "name": "Bonecreeper Stylus",
-       "q": 3,
-       "icon": "inv_misc_bone_taurenskull_01",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -2.8
-      },
-      {
        "id": 13396,
        "name": "Skul's Ghastly Touch",
        "q": 3,
        "icon": "inv_misc_bone_elfskull_01",
        "src": "Skul (Stratholme (Live))",
-       "delta": -1.6
+       "delta": -1.4
+      },
+      {
+       "id": 20082,
+       "name": "Woestave",
+       "q": 3,
+       "icon": "inv_wand_09",
+       "src": "Quest: Blood of Morphaz",
+       "delta": -3.3
       }
      ]
     }
@@ -1156,7 +1156,7 @@
    "key": "tier4",
    "label": "Raid BiS, 4pc tier",
    "why": "Best 4 Raiments of Conviction pieces (+14 spell power), every other slot re-searched.",
-   "dps": 1039.9,
+   "dps": 1039.6,
    "pieces": [
     "head",
     "shoulder",
@@ -1194,7 +1194,7 @@
        "q": 4,
        "icon": "inv_jewelry_amulet_02",
        "src": "The Wild King (Hyjal Summit)",
-       "delta": -1.0
+       "delta": -1.1
       },
       {
        "id": 278453,
@@ -1202,7 +1202,7 @@
        "q": 4,
        "icon": "inv_jewelry_necklace_04",
        "src": "Kathris the Haunted (Hyjal Summit)",
-       "delta": -8.7
+       "delta": -8.5
       },
       {
        "id": 279498,
@@ -1210,7 +1210,7 @@
        "q": 4,
        "icon": "inv_jewelry_necklace_05",
        "src": "Ravus and Darlissa (Barrow Deeps)",
-       "delta": -9.7
+       "delta": -9.5
       }
      ]
     },
@@ -1239,7 +1239,7 @@
        "q": 4,
        "icon": "inv_misc_cape_01",
        "src": "Crafted (Tailoring)",
-       "delta": -3.9
+       "delta": -3.3
       },
       {
        "id": 278539,
@@ -1247,7 +1247,7 @@
        "q": 4,
        "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
        "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -3.6
+       "delta": -3.4
       },
       {
        "id": 17078,
@@ -1255,7 +1255,7 @@
        "q": 4,
        "icon": "inv_misc_cape_16",
        "src": "Onyxia (Onyxia's Lair)",
-       "delta": -4.3
+       "delta": -4.5
       }
      ]
     },
@@ -1286,15 +1286,7 @@
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -3.1
-      },
-      {
-       "id": 278210,
-       "name": "Moonwake Bands",
-       "q": 4,
-       "icon": "inv_bracer_07",
-       "src": "Bandalar (Hyjal Summit)",
-       "delta": -4.4
+       "delta": -2.8
       },
       {
        "id": 19596,
@@ -1302,6 +1294,14 @@
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
+       "delta": -4.5
+      },
+      {
+       "id": 278210,
+       "name": "Moonwake Bands",
+       "q": 4,
+       "icon": "inv_bracer_07",
+       "src": "Bandalar (Hyjal Summit)",
        "delta": -4.5
       }
      ]
@@ -1332,7 +1332,7 @@
        "q": 4,
        "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
        "src": "Gharalis the Abyssal (Hyjal Summit)",
-       "delta": -4.8
+       "delta": -4.9
       },
       {
        "id": 20163,
@@ -1340,7 +1340,7 @@
        "q": 3,
        "icon": "inv_belt_17",
        "src": "The Defilers Revered",
-       "delta": -6.0
+       "delta": -5.5
       },
       {
        "id": 278986,
@@ -1348,7 +1348,7 @@
        "q": 4,
        "icon": "inv_belt_29",
        "src": "Umbrinoth, The Barrow Deeps",
-       "delta": -6.4
+       "delta": -6.2
       }
      ]
     },
@@ -1363,20 +1363,20 @@
      "ench": "Arcanum of Focus",
      "next": [
       {
-       "id": 278934,
-       "name": "Dreadspun Legwraps",
-       "q": 4,
-       "icon": "inv_pants_13",
-       "src": "Khalith the Dreadspinner (Barrow Deeps)",
-       "delta": -10.5
-      },
-      {
        "id": 278970,
        "name": "Legwraps of Gathering Flame",
        "q": 4,
        "icon": "inv_pants_11",
        "src": "Umbrinoth (Barrow Deeps)",
-       "delta": -9.8
+       "delta": -9.9
+      },
+      {
+       "id": 278934,
+       "name": "Dreadspun Legwraps",
+       "q": 4,
+       "icon": "inv_pants_13",
+       "src": "Khalith the Dreadspinner (Barrow Deeps)",
+       "delta": -10.3
       },
       {
        "id": 19683,
@@ -1404,15 +1404,7 @@
        "q": 4,
        "icon": "inv_boots_cloth_11",
        "src": "Elder Minderel (Hyjal Summit)",
-       "delta": -8.0
-      },
-      {
-       "id": 19684,
-       "name": "Bloodvine Boots",
-       "q": 3,
-       "icon": "inv_boots_cloth_02",
-       "src": "Crafted (Tailoring)",
-       "delta": -12.7
+       "delta": -7.9
       },
       {
        "id": 17618,
@@ -1420,7 +1412,15 @@
        "q": 4,
        "icon": "inv_boots_05",
        "src": "Vendor: Lady Palanseer",
-       "delta": -12.5
+       "delta": -12.8
+      },
+      {
+       "id": 19684,
+       "name": "Bloodvine Boots",
+       "q": 3,
+       "icon": "inv_boots_cloth_02",
+       "src": "Crafted (Tailoring)",
+       "delta": -12.0
       }
      ]
     },
@@ -1439,7 +1439,15 @@
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -2.8
+       "delta": -3.2
+      },
+      {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -4.7
       },
       {
        "id": 20682,
@@ -1447,15 +1455,7 @@
        "q": 4,
        "icon": "inv_jewelry_ring_23",
        "src": "Prince Skaldrenox, Silithus",
-       "delta": -5.4
-      },
-      {
-       "id": 22433,
-       "name": "Don Mauricio's Band of Domination",
-       "q": 3,
-       "icon": "inv_jewelry_ring_16",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -4.9
+       "delta": -5.5
       }
      ]
     },
@@ -1474,7 +1474,7 @@
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -2.3
+       "delta": -2.0
       },
       {
        "id": 21563,
@@ -1482,15 +1482,15 @@
        "q": 4,
        "icon": "inv_jewelry_ring_34",
        "src": "Vendor: Gaelden Hammersmith",
-       "delta": -4.0
+       "delta": -3.8
       },
       {
-       "id": 22433,
-       "name": "Don Mauricio's Band of Domination",
+       "id": 12545,
+       "name": "Eye of Orgrimmar",
        "q": 3,
-       "icon": "inv_jewelry_ring_16",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -4.4
+       "icon": "inv_jewelry_ring_05",
+       "src": "Quest: The Princess Saved?",
+       "delta": -5.2
       }
      ]
     },
@@ -1509,7 +1509,7 @@
        "q": 3,
        "icon": "inv_misc_blizzcon09_graphicscard",
        "src": "Vendor: Pix Xizzix",
-       "delta": -5.4
+       "delta": -5.0
       },
       {
        "id": 16022,
@@ -1517,7 +1517,7 @@
        "q": 3,
        "icon": "inv_misc_head_dragon_01",
        "src": "Crafted",
-       "delta": -8.2
+       "delta": -8.0
       },
       {
        "id": 278304,
@@ -1525,7 +1525,7 @@
        "q": 4,
        "icon": "ability_druid_eclipse",
        "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -8.3
+       "delta": -8.9
       }
      ]
     },
@@ -1552,7 +1552,7 @@
        "q": 3,
        "icon": "inv_misc_head_dragon_01",
        "src": "Crafted",
-       "delta": -4.1
+       "delta": -4.4
       },
       {
        "id": 278304,
@@ -1560,7 +1560,7 @@
        "q": 4,
        "icon": "ability_druid_eclipse",
        "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -4.6
+       "delta": -5.0
       }
      ]
     },
@@ -1588,7 +1588,7 @@
        "q": 4,
        "icon": "inv_wand_04",
        "src": "The Defilers Exalted",
-       "delta": -11.2
+       "delta": -11.0
       },
       {
        "id": 278671,
@@ -1596,7 +1596,589 @@
        "q": 4,
        "icon": "inv_staff_04",
        "src": "Del'lynar Songwood (Barrow Deeps)",
-       "delta": -21.4
+       "delta": -20.8
+      }
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278226,
+     "name": "Wand of Forgotten Wails",
+     "q": 4,
+     "icon": "inv_wand_1h_raidhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Old Gloomlurker (Hyjal Summit)",
+     "next": [
+      {
+       "id": 278667,
+       "name": "Sorrow's Reflection",
+       "q": 4,
+       "icon": "inv_wand_1h_raidbarrowc60_d_01",
+       "src": "Well of Sorrow (Barrow Deeps)",
+       "delta": -0.6
+      },
+      {
+       "id": 13396,
+       "name": "Skul's Ghastly Touch",
+       "q": 3,
+       "icon": "inv_misc_bone_elfskull_01",
+       "src": "Skul (Stratholme (Live))",
+       "delta": -1.6
+      },
+      {
+       "id": 13938,
+       "name": "Bonecreeper Stylus",
+       "q": 3,
+       "icon": "inv_misc_bone_taurenskull_01",
+       "src": "Darkmaster Gandling (Scholomance)",
+       "delta": -2.6
+      }
+     ]
+    }
+   ],
+   "raw": {
+    "head": "crown_of_conviction + arcanum_of_focus",
+    "neck": "shockseed_amulet + necklace_spell_power",
+    "shoulder": "mantle_of_conviction_ilvl65",
+    "back": "decayers_drape",
+    "chest": "garb_of_conviction + mystic_rugged_armor_kit",
+    "wrist": "bracers_of_the_unmade_king + bracer_greater_spellpower",
+    "hands": "gloves_of_conviction_ilvl65 + mystic_rugged_armor_kit",
+    "waist": "belt_of_the_archmage",
+    "legs": "leggings_of_overwhelming_power + arcanum_of_focus",
+    "feet": "shriekstep_slippers + mystic_rugged_armor_kit",
+    "finger1": "signet_of_darkhallow",
+    "finger2": "brilliant_watchers_signet_ilvl65",
+    "trinket1": "jewel_of_the_guard_captain",
+    "trinket2": "rune_of_perfection",
+    "main_hand": "soulrip_staff + enchant_2h_weapon_spellblasting",
+    "ranged": "wand_of_forgotten_wails"
+   }
+  },
+  {
+   "key": "nobiome",
+   "label": "Raid BiS, no area bonus",
+   "why": "For fights outside Hyjal Summit: items' forest and mountain bonuses don't count.",
+   "dps": 1047.8,
+   "pieces": [],
+   "race": "undead",
+   "hyjal": false,
+   "preraid": false,
+   "rows": [
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "q": 4,
+     "icon": "inv_helmet_27",
+     "kind": "raid",
+     "src": "Chillhowl (Barrow Deeps)",
+     "ench": "Arcanum of Focus",
+     "next": [
+      {
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision",
+       "q": 4,
+       "icon": "inv_helmet_38",
+       "src": "Ancient of Decay (Hyjal Summit)",
+       "delta": -4.2
+      },
+      {
+       "id": 278280,
+       "name": "Tempestwing Circlet",
+       "q": 4,
+       "icon": "inv_helmet_32",
+       "src": "Sylvestris Dusksong (Hyjal Summit)",
+       "delta": -4.6
+      },
+      {
+       "id": 226957,
+       "name": "Virtuous Cowl",
+       "q": 4,
+       "icon": "inv_crown_01",
+       "src": "Vendor: Mokvar",
+       "delta": -6.7
+      }
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "q": 4,
+     "icon": "inv_jewelry_necklace_16",
+     "kind": "raid",
+     "src": "Sylvestris Dusksong (Hyjal Summit)",
+     "ench": "Enchant Necklace - Spell Power",
+     "next": [
+      {
+       "id": 278495,
+       "name": "King's Covenant",
+       "q": 4,
+       "icon": "inv_jewelry_amulet_02",
+       "src": "The Wild King (Hyjal Summit)",
+       "delta": -0.4
+      },
+      {
+       "id": 18404,
+       "name": "Onyxia Tooth Pendant",
+       "q": 4,
+       "icon": "inv_jewelry_necklace_09",
+       "src": "Quest: For All To See",
+       "delta": -10.0
+      },
+      {
+       "id": 22403,
+       "name": "Nacreous Shell Necklace",
+       "q": 3,
+       "icon": "inv_jewelry_necklace_10",
+       "src": "Cannon Master Willey (Stratholme (Live))",
+       "delta": -11.1
+      }
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "q": 4,
+     "icon": "inv_shoulder_03",
+     "kind": "raid",
+     "src": "Umbrinoth (Barrow Deeps)",
+     "next": [
+      {
+       "id": 278441,
+       "name": "Dreamless Sky Epaulets",
+       "q": 4,
+       "icon": "inv_shoulder_18",
+       "src": "Nythus the Dreambound (Hyjal Summit)",
+       "delta": -9.3
+      },
+      {
+       "id": 19050,
+       "name": "Mantle of the Timbermaw",
+       "q": 3,
+       "icon": "inv_shoulder_19",
+       "src": "Crafted (Tailoring)",
+       "delta": -14.3
+      },
+      {
+       "id": 226955,
+       "name": "Virtuous Epaulets",
+       "q": 3,
+       "icon": "inv_shoulder_02",
+       "src": "Vendor: Mokvar",
+       "delta": -14.5
+      }
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "q": 4,
+     "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Ancient of Decay (Hyjal Summit)",
+     "next": [
+      {
+       "id": 278539,
+       "name": "Astral Veil",
+       "q": 4,
+       "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
+       "src": "Time-Lost Battalion (Hyjal Summit)",
+       "delta": -6.3
+      },
+      {
+       "id": 272411,
+       "name": "Arcanoweave Cloak",
+       "q": 3,
+       "icon": "inv_misc_cape_05",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -9.0
+      },
+      {
+       "id": 279269,
+       "name": "Fel Cape",
+       "q": 4,
+       "icon": "inv_misc_cape_01",
+       "src": "Crafted (Tailoring)",
+       "delta": -9.3
+      }
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "q": 4,
+     "icon": "inv_chest_cloth_01",
+     "kind": "raid",
+     "src": "Elder Minderel (Hyjal Summit)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 278236,
+       "name": "Robe of Withered Boughs",
+       "q": 4,
+       "icon": "inv_chest_cloth_42",
+       "src": "Ancient of Decay (Hyjal Summit)",
+       "delta": -1.1
+      },
+      {
+       "id": 19682,
+       "name": "Bloodvine Vest",
+       "q": 3,
+       "icon": "inv_chest_cloth_07",
+       "src": "Crafted (Tailoring)",
+       "delta": -3.2
+      },
+      {
+       "id": 278964,
+       "name": "Darlissa's Embrace",
+       "q": 4,
+       "icon": "inv_chest_cloth_17",
+       "src": "Ravus and Darlissa (Barrow Deeps)",
+       "delta": -1.8
+      }
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "q": 4,
+     "icon": "inv_bracer_cloth_raidmagehyjalc60_d_01",
+     "kind": "raid",
+     "src": "The Wild King (Hyjal Summit)",
+     "ench": "Enchant Bracer - Greater Spellpower",
+     "next": [
+      {
+       "id": 278210,
+       "name": "Moonwake Bands",
+       "q": 4,
+       "icon": "inv_bracer_07",
+       "src": "Bandalar (Hyjal Summit)",
+       "delta": -4.0
+      },
+      {
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings",
+       "q": 4,
+       "icon": "inv_bracer_13",
+       "src": "Vendor: Illiyana Moonblaze",
+       "delta": -4.6
+      },
+      {
+       "id": 19596,
+       "name": "Dryad's Wrist Bindings",
+       "q": 4,
+       "icon": "inv_bracer_13",
+       "src": "Vendor: Illiyana Moonblaze",
+       "delta": -6.2
+      }
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "q": 4,
+     "icon": "inv_gauntlets_20",
+     "kind": "raid",
+     "src": "Del'lynar Songwood (Barrow Deeps)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 278413,
+       "name": "Mirewoven Mitts",
+       "q": 4,
+       "icon": "inv_gauntlets_16",
+       "src": "Old Gloomlurker (Hyjal Summit)",
+       "delta": -7.4
+      },
+      {
+       "id": 14146,
+       "name": "Gloves of Spell Mastery",
+       "q": 4,
+       "icon": "inv_gauntlets_06",
+       "src": "Crafted (Tailoring)",
+       "delta": -6.8
+      },
+      {
+       "id": 18407,
+       "name": "Felcloth Gloves",
+       "q": 3,
+       "icon": "inv_gauntlets_19",
+       "src": "Crafted (Tailoring)",
+       "delta": -10.4
+      }
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "q": 4,
+     "icon": "inv_belt_31",
+     "kind": "crafted",
+     "src": "Crafted (Tailoring)",
+     "next": [
+      {
+       "id": 278428,
+       "name": "Cincture of Possession",
+       "q": 4,
+       "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
+       "src": "Gharalis the Abyssal (Hyjal Summit)",
+       "delta": -3.8
+      },
+      {
+       "id": 278986,
+       "name": "Defiance Waistcord",
+       "q": 4,
+       "icon": "inv_belt_29",
+       "src": "Umbrinoth, The Barrow Deeps",
+       "delta": -6.2
+      },
+      {
+       "id": 20163,
+       "name": "Defiler's Cloth Girdle",
+       "q": 3,
+       "icon": "inv_belt_17",
+       "src": "The Defilers Revered",
+       "delta": -5.4
+      }
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 279495,
+     "name": "Leggings of Overwhelming Power",
+     "q": 4,
+     "icon": "inv_pants_cloth_18",
+     "kind": "raid",
+     "src": "Well of Sorrow (Barrow Deeps)",
+     "ench": "Arcanum of Focus",
+     "next": [
+      {
+       "id": 278934,
+       "name": "Dreadspun Legwraps",
+       "q": 4,
+       "icon": "inv_pants_13",
+       "src": "Khalith the Dreadspinner (Barrow Deeps)",
+       "delta": -10.5
+      },
+      {
+       "id": 278389,
+       "name": "Wildweave Pants",
+       "q": 4,
+       "icon": "inv_pants_07",
+       "src": "Tracker Stillwind (Hyjal Summit)",
+       "delta": -12.9
+      },
+      {
+       "id": 19683,
+       "name": "Bloodvine Leggings",
+       "q": 3,
+       "icon": "inv_pants_cloth_14",
+       "src": "Crafted (Tailoring)",
+       "delta": -12.7
+      }
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278463,
+     "name": "Shriekstep Slippers",
+     "q": 4,
+     "icon": "inv_boots_cloth_10",
+     "kind": "raid",
+     "src": "Kathris the Haunted (Hyjal Summit)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 278501,
+       "name": "Blackthorne Boots",
+       "q": 4,
+       "icon": "inv_boots_cloth_11",
+       "src": "Elder Minderel (Hyjal Summit)",
+       "delta": -12.1
+      },
+      {
+       "id": 19684,
+       "name": "Bloodvine Boots",
+       "q": 3,
+       "icon": "inv_boots_cloth_02",
+       "src": "Crafted (Tailoring)",
+       "delta": -13.0
+      },
+      {
+       "id": 17618,
+       "name": "General's Satin Boots",
+       "q": 4,
+       "icon": "inv_boots_05",
+       "src": "Vendor: Lady Palanseer",
+       "delta": -16.6
+      }
+     ]
+    },
+    {
+     "slot": "finger1",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "q": 4,
+     "icon": "inv_jewelry_ring_16",
+     "kind": "raid",
+     "src": "Sonya Darkhallow (Barrow Deeps)",
+     "next": [
+      {
+       "id": 278395,
+       "name": "Band of the Bound Wyrm",
+       "q": 4,
+       "icon": "inv_jewelry_ring_41",
+       "src": "Nythus the Dreambound (Hyjal Summit)",
+       "delta": -7.4
+      },
+      {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -7.6
+      },
+      {
+       "id": 275977,
+       "name": "Watcher's Signet of Brilliance",
+       "q": 4,
+       "icon": "inv_jewelry_ring_09",
+       "src": "The Watchers Revered",
+       "delta": -8.3
+      }
+     ]
+    },
+    {
+     "slot": "finger2",
+     "id": 275982,
+     "name": "Warden's Signet of Brilliance",
+     "q": 4,
+     "icon": "inv_jewelry_ring_09",
+     "kind": "rep",
+     "src": "The Watchers Exalted",
+     "next": [
+      {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -3.3
+      },
+      {
+       "id": 275977,
+       "name": "Watcher's Signet of Brilliance",
+       "q": 4,
+       "icon": "inv_jewelry_ring_09",
+       "src": "The Watchers Revered",
+       "delta": -2.1
+      },
+      {
+       "id": 278395,
+       "name": "Band of the Bound Wyrm",
+       "q": 4,
+       "icon": "inv_jewelry_ring_41",
+       "src": "Nythus the Dreambound (Hyjal Summit)",
+       "delta": -4.8
+      }
+     ]
+    },
+    {
+     "slot": "trinket1",
+     "id": 272438,
+     "name": "Weakness Analyzer",
+     "q": 3,
+     "icon": "inv_misc_blizzcon09_graphicscard",
+     "kind": "vendor",
+     "src": "Vendor: Pix Xizzix",
+     "next": [
+      {
+       "id": 13968,
+       "name": "Eye of the Beast",
+       "q": 3,
+       "icon": "inv_jewelry_talisman_08",
+       "src": "Quest: For The Horde!",
+       "delta": -3.5
+      },
+      {
+       "id": 16022,
+       "name": "Arcanite Dragonling",
+       "q": 3,
+       "icon": "inv_misc_head_dragon_01",
+       "src": "Crafted",
+       "delta": -3.0
+      }
+     ]
+    },
+    {
+     "slot": "trinket2",
+     "id": 278304,
+     "name": "Prism of Duality",
+     "q": 4,
+     "icon": "ability_druid_eclipse",
+     "kind": "raid",
+     "src": "Anara Chillwind (Hyjal Summit)",
+     "next": [
+      {
+       "id": 13968,
+       "name": "Eye of the Beast",
+       "q": 3,
+       "icon": "inv_jewelry_talisman_08",
+       "src": "Quest: For The Horde!",
+       "delta": -3.6
+      },
+      {
+       "id": 16022,
+       "name": "Arcanite Dragonling",
+       "q": 3,
+       "icon": "inv_misc_head_dragon_01",
+       "src": "Crafted",
+       "delta": -2.8
+      }
+     ]
+    },
+    {
+     "slot": "main_hand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "q": 4,
+     "icon": "inv_staff_2h_raidhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Kathris the Haunted (Hyjal Summit)",
+     "ench": "Enchant 2H Weapon - Spellblasting",
+     "next": [
+      {
+       "id": 228166,
+       "name": "Key to the Kingdom",
+       "q": 4,
+       "icon": "inv_misc_key_15",
+       "src": "Onyxia (Onyxia's Lair)",
+       "delta": -3.9
+      },
+      {
+       "id": 20220,
+       "name": "Ironbark Staff",
+       "q": 4,
+       "icon": "inv_wand_04",
+       "src": "The Defilers Exalted",
+       "delta": -10.6
+      },
+      {
+       "id": 278671,
+       "name": "Parallax",
+       "q": 4,
+       "icon": "inv_staff_04",
+       "src": "Del'lynar Songwood (Barrow Deeps)",
+       "delta": -20.6
       }
      ]
     },
@@ -1631,596 +2213,14 @@
        "q": 3,
        "icon": "inv_misc_bone_taurenskull_01",
        "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -2.5
-      }
-     ]
-    }
-   ],
-   "raw": {
-    "head": "crown_of_conviction + arcanum_of_focus",
-    "neck": "shockseed_amulet + necklace_spell_power",
-    "shoulder": "mantle_of_conviction_ilvl65",
-    "back": "decayers_drape",
-    "chest": "garb_of_conviction + mystic_rugged_armor_kit",
-    "wrist": "bracers_of_the_unmade_king + bracer_greater_spellpower",
-    "hands": "gloves_of_conviction_ilvl65 + mystic_rugged_armor_kit",
-    "waist": "belt_of_the_archmage",
-    "legs": "leggings_of_overwhelming_power + arcanum_of_focus",
-    "feet": "shriekstep_slippers + mystic_rugged_armor_kit",
-    "finger1": "signet_of_darkhallow",
-    "finger2": "brilliant_watchers_signet_ilvl65",
-    "trinket1": "jewel_of_the_guard_captain",
-    "trinket2": "rune_of_perfection",
-    "main_hand": "soulrip_staff + enchant_2h_weapon_spellblasting",
-    "ranged": "wand_of_forgotten_wails"
-   }
-  },
-  {
-   "key": "nobiome",
-   "label": "Raid BiS, no area bonus",
-   "why": "For fights outside Hyjal Summit: items' forest and mountain bonuses don't count.",
-   "dps": 1048.3,
-   "pieces": [],
-   "race": "undead",
-   "hyjal": false,
-   "preraid": false,
-   "rows": [
-    {
-     "slot": "head",
-     "id": 278615,
-     "name": "Crown of the Hollow Queen",
-     "q": 4,
-     "icon": "inv_helmet_27",
-     "kind": "raid",
-     "src": "Chillhowl (Barrow Deeps)",
-     "ench": "Arcanum of Focus",
-     "next": [
-      {
-       "id": 278280,
-       "name": "Tempestwing Circlet",
-       "q": 4,
-       "icon": "inv_helmet_32",
-       "src": "Sylvestris Dusksong (Hyjal Summit)",
-       "delta": -3.7
-      },
-      {
-       "id": 279484,
-       "name": "Shawl of the Seventh Vision",
-       "q": 4,
-       "icon": "inv_helmet_38",
-       "src": "Ancient of Decay (Hyjal Summit)",
        "delta": -2.7
-      },
-      {
-       "id": 22267,
-       "name": "Spellweaver's Turban",
-       "q": 3,
-       "icon": "inv_helmet_62",
-       "src": "General Drakkisath (Upper Blackrock Spire)",
-       "delta": -6.5
-      }
-     ]
-    },
-    {
-     "slot": "neck",
-     "id": 278495,
-     "name": "King's Covenant",
-     "q": 4,
-     "icon": "inv_jewelry_amulet_02",
-     "kind": "raid",
-     "src": "The Wild King (Hyjal Summit)",
-     "ench": "Enchant Necklace - Spell Power",
-     "next": [
-      {
-       "id": 278546,
-       "name": "Shockseed Amulet",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_16",
-       "src": "Sylvestris Dusksong (Hyjal Summit)",
-       "delta": -0.0
-      },
-      {
-       "id": 18404,
-       "name": "Onyxia Tooth Pendant",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_09",
-       "src": "Quest: For All To See",
-       "delta": -9.2
-      },
-      {
-       "id": 18691,
-       "name": "Dark Advisor's Pendant",
-       "q": 3,
-       "icon": "inv_jewelry_necklace_06",
-       "src": "Vectus (Scholomance)",
-       "delta": -10.3
-      }
-     ]
-    },
-    {
-     "slot": "shoulder",
-     "id": 278946,
-     "name": "Deepburn Mantle",
-     "q": 4,
-     "icon": "inv_shoulder_03",
-     "kind": "raid",
-     "src": "Umbrinoth (Barrow Deeps)",
-     "next": [
-      {
-       "id": 278441,
-       "name": "Dreamless Sky Epaulets",
-       "q": 4,
-       "icon": "inv_shoulder_18",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -9.3
-      },
-      {
-       "id": 226955,
-       "name": "Virtuous Epaulets",
-       "q": 3,
-       "icon": "inv_shoulder_02",
-       "src": "Vendor: Mokvar",
-       "delta": -13.7
-      },
-      {
-       "id": 19050,
-       "name": "Mantle of the Timbermaw",
-       "q": 3,
-       "icon": "inv_shoulder_19",
-       "src": "Crafted (Tailoring)",
-       "delta": -13.2
-      }
-     ]
-    },
-    {
-     "slot": "back",
-     "id": 278270,
-     "name": "Decayer's Drape",
-     "q": 4,
-     "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Ancient of Decay (Hyjal Summit)",
-     "next": [
-      {
-       "id": 278539,
-       "name": "Astral Veil",
-       "q": 4,
-       "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
-       "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -5.3
-      },
-      {
-       "id": 272411,
-       "name": "Arcanoweave Cloak",
-       "q": 3,
-       "icon": "inv_misc_cape_05",
-       "src": "Vendor: Pix Xizzix",
-       "delta": -8.4
-      },
-      {
-       "id": 279269,
-       "name": "Fel Cape",
-       "q": 4,
-       "icon": "inv_misc_cape_01",
-       "src": "Crafted (Tailoring)",
-       "delta": -8.2
-      }
-     ]
-    },
-    {
-     "slot": "chest",
-     "id": 278541,
-     "name": "Vest of Unshackled Beasts",
-     "q": 4,
-     "icon": "inv_chest_cloth_01",
-     "kind": "raid",
-     "src": "Elder Minderel (Hyjal Summit)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 278236,
-       "name": "Robe of Withered Boughs",
-       "q": 4,
-       "icon": "inv_chest_cloth_42",
-       "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -1.6
-      },
-      {
-       "id": 19682,
-       "name": "Bloodvine Vest",
-       "q": 3,
-       "icon": "inv_chest_cloth_07",
-       "src": "Crafted (Tailoring)",
-       "delta": -4.1
-      },
-      {
-       "id": 278964,
-       "name": "Darlissa's Embrace",
-       "q": 4,
-       "icon": "inv_chest_cloth_17",
-       "src": "Ravus and Darlissa (Barrow Deeps)",
-       "delta": -2.2
-      }
-     ]
-    },
-    {
-     "slot": "wrist",
-     "id": 280208,
-     "name": "Bracers of the Unmade King",
-     "q": 4,
-     "icon": "inv_bracer_cloth_raidmagehyjalc60_d_01",
-     "kind": "raid",
-     "src": "The Wild King (Hyjal Summit)",
-     "ench": "Enchant Bracer - Greater Spellpower",
-     "next": [
-      {
-       "id": 278210,
-       "name": "Moonwake Bands",
-       "q": 4,
-       "icon": "inv_bracer_07",
-       "src": "Bandalar (Hyjal Summit)",
-       "delta": -4.7
-      },
-      {
-       "id": 19595,
-       "name": "Dryad's Wrist Bindings",
-       "q": 4,
-       "icon": "inv_bracer_13",
-       "src": "Vendor: Illiyana Moonblaze",
-       "delta": -3.7
-      },
-      {
-       "id": 19596,
-       "name": "Dryad's Wrist Bindings",
-       "q": 4,
-       "icon": "inv_bracer_13",
-       "src": "Vendor: Illiyana Moonblaze",
-       "delta": -5.3
-      }
-     ]
-    },
-    {
-     "slot": "hands",
-     "id": 278971,
-     "name": "Gloves of Distant Self",
-     "q": 4,
-     "icon": "inv_gauntlets_20",
-     "kind": "raid",
-     "src": "Del'lynar Songwood (Barrow Deeps)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 278413,
-       "name": "Mirewoven Mitts",
-       "q": 4,
-       "icon": "inv_gauntlets_16",
-       "src": "Old Gloomlurker (Hyjal Summit)",
-       "delta": -7.9
-      },
-      {
-       "id": 14146,
-       "name": "Gloves of Spell Mastery",
-       "q": 4,
-       "icon": "inv_gauntlets_06",
-       "src": "Crafted (Tailoring)",
-       "delta": -6.7
-      },
-      {
-       "id": 18407,
-       "name": "Felcloth Gloves",
-       "q": 3,
-       "icon": "inv_gauntlets_19",
-       "src": "Crafted (Tailoring)",
-       "delta": -10.9
-      }
-     ]
-    },
-    {
-     "slot": "waist",
-     "id": 18405,
-     "name": "Belt of the Archmage",
-     "q": 4,
-     "icon": "inv_belt_31",
-     "kind": "crafted",
-     "src": "Crafted (Tailoring)",
-     "next": [
-      {
-       "id": 278428,
-       "name": "Cincture of Possession",
-       "q": 4,
-       "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
-       "src": "Gharalis the Abyssal (Hyjal Summit)",
-       "delta": -4.3
-      },
-      {
-       "id": 278986,
-       "name": "Defiance Waistcord",
-       "q": 4,
-       "icon": "inv_belt_29",
-       "src": "Umbrinoth, The Barrow Deeps",
-       "delta": -6.2
-      },
-      {
-       "id": 278659,
-       "name": "Webwoven Sash",
-       "q": 4,
-       "icon": "inv_belt_07",
-       "src": "Khalith the Dreadspinner (Barrow Deeps)",
-       "delta": -9.0
-      }
-     ]
-    },
-    {
-     "slot": "legs",
-     "id": 279495,
-     "name": "Leggings of Overwhelming Power",
-     "q": 4,
-     "icon": "inv_pants_cloth_18",
-     "kind": "raid",
-     "src": "Well of Sorrow (Barrow Deeps)",
-     "ench": "Arcanum of Focus",
-     "next": [
-      {
-       "id": 278934,
-       "name": "Dreadspun Legwraps",
-       "q": 4,
-       "icon": "inv_pants_13",
-       "src": "Khalith the Dreadspinner (Barrow Deeps)",
-       "delta": -10.7
-      },
-      {
-       "id": 278389,
-       "name": "Wildweave Pants",
-       "q": 4,
-       "icon": "inv_pants_07",
-       "src": "Tracker Stillwind (Hyjal Summit)",
-       "delta": -13.3
-      },
-      {
-       "id": 19683,
-       "name": "Bloodvine Leggings",
-       "q": 3,
-       "icon": "inv_pants_cloth_14",
-       "src": "Crafted (Tailoring)",
-       "delta": -13.2
-      }
-     ]
-    },
-    {
-     "slot": "feet",
-     "id": 278463,
-     "name": "Shriekstep Slippers",
-     "q": 4,
-     "icon": "inv_boots_cloth_10",
-     "kind": "raid",
-     "src": "Kathris the Haunted (Hyjal Summit)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 278501,
-       "name": "Blackthorne Boots",
-       "q": 4,
-       "icon": "inv_boots_cloth_11",
-       "src": "Elder Minderel (Hyjal Summit)",
-       "delta": -10.7
-      },
-      {
-       "id": 19684,
-       "name": "Bloodvine Boots",
-       "q": 3,
-       "icon": "inv_boots_cloth_02",
-       "src": "Crafted (Tailoring)",
-       "delta": -12.6
-      },
-      {
-       "id": 17618,
-       "name": "General's Satin Boots",
-       "q": 4,
-       "icon": "inv_boots_05",
-       "src": "Vendor: Lady Palanseer",
-       "delta": -15.8
-      }
-     ]
-    },
-    {
-     "slot": "finger1",
-     "id": 278981,
-     "name": "Signet of Darkhallow",
-     "q": 4,
-     "icon": "inv_jewelry_ring_16",
-     "kind": "raid",
-     "src": "Sonya Darkhallow (Barrow Deeps)",
-     "next": [
-      {
-       "id": 278395,
-       "name": "Band of the Bound Wyrm",
-       "q": 4,
-       "icon": "inv_jewelry_ring_41",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -6.6
-      },
-      {
-       "id": 21563,
-       "name": "Don Rodrigo's Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_34",
-       "src": "Vendor: Gaelden Hammersmith",
-       "delta": -6.4
-      },
-      {
-       "id": 275977,
-       "name": "Watcher's Signet of Brilliance",
-       "q": 4,
-       "icon": "inv_jewelry_ring_09",
-       "src": "The Watchers Revered",
-       "delta": -7.5
-      }
-     ]
-    },
-    {
-     "slot": "finger2",
-     "id": 275982,
-     "name": "Warden's Signet of Brilliance",
-     "q": 4,
-     "icon": "inv_jewelry_ring_09",
-     "kind": "rep",
-     "src": "The Watchers Exalted",
-     "next": [
-      {
-       "id": 21563,
-       "name": "Don Rodrigo's Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_34",
-       "src": "Vendor: Gaelden Hammersmith",
-       "delta": -3.9
-      },
-      {
-       "id": 275977,
-       "name": "Watcher's Signet of Brilliance",
-       "q": 4,
-       "icon": "inv_jewelry_ring_09",
-       "src": "The Watchers Revered",
-       "delta": -2.5
-      },
-      {
-       "id": 278395,
-       "name": "Band of the Bound Wyrm",
-       "q": 4,
-       "icon": "inv_jewelry_ring_41",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -5.7
-      }
-     ]
-    },
-    {
-     "slot": "trinket1",
-     "id": 272438,
-     "name": "Weakness Analyzer",
-     "q": 3,
-     "icon": "inv_misc_blizzcon09_graphicscard",
-     "kind": "vendor",
-     "src": "Vendor: Pix Xizzix",
-     "next": [
-      {
-       "id": 16022,
-       "name": "Arcanite Dragonling",
-       "q": 3,
-       "icon": "inv_misc_head_dragon_01",
-       "src": "Crafted",
-       "delta": -3.4
-      },
-      {
-       "id": 13968,
-       "name": "Eye of the Beast",
-       "q": 3,
-       "icon": "inv_jewelry_talisman_08",
-       "src": "Quest: For The Horde!",
-       "delta": -4.5
-      }
-     ]
-    },
-    {
-     "slot": "trinket2",
-     "id": 278304,
-     "name": "Prism of Duality",
-     "q": 4,
-     "icon": "ability_druid_eclipse",
-     "kind": "raid",
-     "src": "Anara Chillwind (Hyjal Summit)",
-     "next": [
-      {
-       "id": 13968,
-       "name": "Eye of the Beast",
-       "q": 3,
-       "icon": "inv_jewelry_talisman_08",
-       "src": "Quest: For The Horde!",
-       "delta": -3.3
-      },
-      {
-       "id": 16022,
-       "name": "Arcanite Dragonling",
-       "q": 3,
-       "icon": "inv_misc_head_dragon_01",
-       "src": "Crafted",
-       "delta": -2.2
-      }
-     ]
-    },
-    {
-     "slot": "main_hand",
-     "id": 278229,
-     "name": "Soulrip Staff",
-     "q": 4,
-     "icon": "inv_staff_2h_raidhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Kathris the Haunted (Hyjal Summit)",
-     "ench": "Enchant 2H Weapon - Spellblasting",
-     "next": [
-      {
-       "id": 228166,
-       "name": "Key to the Kingdom",
-       "q": 4,
-       "icon": "inv_misc_key_15",
-       "src": "Onyxia (Onyxia's Lair)",
-       "delta": -4.9
-      },
-      {
-       "id": 20220,
-       "name": "Ironbark Staff",
-       "q": 4,
-       "icon": "inv_wand_04",
-       "src": "The Defilers Exalted",
-       "delta": -11.1
-      },
-      {
-       "id": 278671,
-       "name": "Parallax",
-       "q": 4,
-       "icon": "inv_staff_04",
-       "src": "Del'lynar Songwood (Barrow Deeps)",
-       "delta": -21.5
-      }
-     ]
-    },
-    {
-     "slot": "ranged",
-     "id": 278226,
-     "name": "Wand of Forgotten Wails",
-     "q": 4,
-     "icon": "inv_wand_1h_raidhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Old Gloomlurker (Hyjal Summit)",
-     "next": [
-      {
-       "id": 278667,
-       "name": "Sorrow's Reflection",
-       "q": 4,
-       "icon": "inv_wand_1h_raidbarrowc60_d_01",
-       "src": "Well of Sorrow (Barrow Deeps)",
-       "delta": -0.6
-      },
-      {
-       "id": 13396,
-       "name": "Skul's Ghastly Touch",
-       "q": 3,
-       "icon": "inv_misc_bone_elfskull_01",
-       "src": "Skul (Stratholme (Live))",
-       "delta": -1.5
-      },
-      {
-       "id": 13938,
-       "name": "Bonecreeper Stylus",
-       "q": 3,
-       "icon": "inv_misc_bone_taurenskull_01",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -2.8
       }
      ]
     }
    ],
    "raw": {
     "head": "crown_of_the_hollow_queen + arcanum_of_focus",
-    "neck": "kings_covenant + necklace_spell_power",
+    "neck": "shockseed_amulet + necklace_spell_power",
     "shoulder": "deepburn_mantle",
     "back": "decayers_drape",
     "chest": "vest_of_unshackled_beasts + mystic_rugged_armor_kit",
@@ -2241,7 +2241,7 @@
    "key": "preraid",
    "label": "Pre-raid BiS",
    "why": "No raid drops or tier: dungeons, crafted, reputation, quests, world drops.",
-   "dps": 982.4,
+   "dps": 983.0,
    "pieces": [],
    "race": "undead",
    "hyjal": true,
@@ -2263,7 +2263,7 @@
        "q": 3,
        "icon": "inv_helmet_62",
        "src": "General Drakkisath (Upper Blackrock Spire)",
-       "delta": 0.3
+       "delta": -0.5
       },
       {
        "id": 17623,
@@ -2271,7 +2271,7 @@
        "q": 4,
        "icon": "inv_helmet_08",
        "src": "Vendor: Lady Palanseer",
-       "delta": -1.6
+       "delta": -2.0
       },
       {
        "id": 19999,
@@ -2279,7 +2279,7 @@
        "q": 3,
        "icon": "inv_helmet_47",
        "src": "Crafted",
-       "delta": -5.3
+       "delta": -5.9
       }
      ]
     },
@@ -2294,28 +2294,28 @@
      "ench": "Enchant Necklace - Spell Power",
      "next": [
       {
+       "id": 18691,
+       "name": "Dark Advisor's Pendant",
+       "q": 3,
+       "icon": "inv_jewelry_necklace_06",
+       "src": "Vectus (Scholomance)",
+       "delta": -2.0
+      },
+      {
+       "id": 23125,
+       "name": "Chains of the Lich",
+       "q": 3,
+       "icon": "inv_belt_18",
+       "src": "Balzaphon, Stratholme",
+       "delta": -2.1
+      },
+      {
        "id": 22403,
        "name": "Nacreous Shell Necklace",
        "q": 3,
        "icon": "inv_jewelry_necklace_10",
        "src": "Cannon Master Willey (Stratholme (Live))",
-       "delta": -0.9
-      },
-      {
-       "id": 19426,
-       "name": "Orb of the Darkmoon",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_16",
-       "src": "Quest: 1200 Tickets - Orb of the Darkmoon",
-       "delta": -0.8
-      },
-      {
-       "id": 12929,
-       "name": "Emberfury Talisman",
-       "q": 3,
-       "icon": "inv_jewelry_necklace_05",
-       "src": "Pyroguard Emberseer (Upper Blackrock Spire)",
-       "delta": -2.8
+       "delta": -1.9
       }
      ]
     },
@@ -2334,7 +2334,7 @@
        "q": 3,
        "icon": "inv_shoulder_19",
        "src": "Crafted (Tailoring)",
-       "delta": 0.1
+       "delta": -0.9
       },
       {
        "id": 17622,
@@ -2342,15 +2342,15 @@
        "q": 4,
        "icon": "inv_shoulder_19",
        "src": "Vendor: Lady Palanseer",
-       "delta": -1.3
+       "delta": -1.7
       },
       {
-       "id": 273922,
-       "name": "Mantle of Conviction",
-       "q": 4,
-       "icon": "inv_shoulder_r_cloth_raidpriesthyjalc60_d_01",
+       "id": 14112,
+       "name": "Felcloth Shoulders",
+       "q": 2,
+       "icon": "inv_shoulder_23",
        "src": "Crafted (Tailoring)",
-       "delta": -3.2
+       "delta": -4.9
       }
      ]
     },
@@ -2369,15 +2369,7 @@
        "q": 4,
        "icon": "inv_misc_cape_01",
        "src": "Crafted (Tailoring)",
-       "delta": -0.1
-      },
-      {
-       "id": 18510,
-       "name": "Hide of the Wild",
-       "q": 4,
-       "icon": "inv_misc_cape_01",
-       "src": "Crafted",
-       "delta": -7.1
+       "delta": -0.7
       },
       {
        "id": 22330,
@@ -2385,7 +2377,15 @@
        "q": 3,
        "icon": "inv_misc_cape_16",
        "src": "Theldren, Blackrock Depths",
-       "delta": -7.7
+       "delta": -8.3
+      },
+      {
+       "id": 18510,
+       "name": "Hide of the Wild",
+       "q": 4,
+       "icon": "inv_misc_cape_01",
+       "src": "Crafted",
+       "delta": -7.5
       }
      ]
     },
@@ -2405,7 +2405,7 @@
        "q": 4,
        "icon": "inv_chest_cloth_12",
        "src": "Ras Frostwhisper (Scholomance)",
-       "delta": -20.3
+       "delta": -20.9
       },
       {
        "id": 21183,
@@ -2413,7 +2413,7 @@
        "q": 3,
        "icon": "inv_chest_cloth_06",
        "src": "Quest: Veteran's Battlegear",
-       "delta": -20.8
+       "delta": -22.0
       },
       {
        "id": 14136,
@@ -2421,7 +2421,7 @@
        "q": 3,
        "icon": "inv_chest_cloth_49",
        "src": "Crafted (Tailoring)",
-       "delta": -21.6
+       "delta": -22.4
       }
      ]
     },
@@ -2441,7 +2441,15 @@
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -1.2
+       "delta": -2.0
+      },
+      {
+       "id": 272571,
+       "name": "Premier Legionnaire's Satin Bracers",
+       "q": 4,
+       "icon": "inv_bracer_07",
+       "src": "PvP",
+       "delta": -5.4
       },
       {
        "id": 19597,
@@ -2449,15 +2457,7 @@
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -3.9
-      },
-      {
-       "id": 272822,
-       "name": "Premier Knight-Captain's Voidcloth Bracers",
-       "q": 4,
-       "icon": "inv_bracer_09",
-       "src": "PvP",
-       "delta": -5.1
+       "delta": -4.7
       }
      ]
     },
@@ -2477,7 +2477,7 @@
        "q": 3,
        "icon": "inv_gauntlets_19",
        "src": "Crafted (Tailoring)",
-       "delta": -2.4
+       "delta": -2.9
       },
       {
        "id": 273921,
@@ -2485,7 +2485,7 @@
        "q": 4,
        "icon": "inv_glove_cloth_raidpriesthyjalc60_d_01",
        "src": "Crafted (Tailoring)",
-       "delta": -4.2
+       "delta": -4.7
       },
       {
        "id": 17620,
@@ -2493,7 +2493,7 @@
        "q": 4,
        "icon": "inv_gauntlets_27",
        "src": "Vendor: Lady Palanseer",
-       "delta": -6.1
+       "delta": -6.9
       }
      ]
     },
@@ -2512,7 +2512,7 @@
        "q": 3,
        "icon": "inv_belt_17",
        "src": "The Defilers Revered",
-       "delta": -5.0
+       "delta": -5.5
       },
       {
        "id": 272393,
@@ -2523,12 +2523,12 @@
        "delta": -7.2
       },
       {
-       "id": 20165,
-       "name": "Defiler's Cloth Girdle",
+       "id": 11662,
+       "name": "Ban'thok Sash",
        "q": 3,
-       "icon": "inv_belt_17",
-       "src": "The Defilers Revered",
-       "delta": -8.5
+       "icon": "inv_belt_29",
+       "src": "Ok'thor the Breaker (Blackrock Depths)",
+       "delta": -7.1
       }
      ]
     },
@@ -2548,7 +2548,7 @@
        "q": 4,
        "icon": "inv_pants_06",
        "src": "Crafted (Tailoring)",
-       "delta": -18.7
+       "delta": -19.3
       },
       {
        "id": 22342,
@@ -2556,7 +2556,7 @@
        "q": 3,
        "icon": "inv_pants_09",
        "src": "Lord Valthalak, Blackrock Spire",
-       "delta": -21.9
+       "delta": -22.6
       },
       {
        "id": 17625,
@@ -2564,7 +2564,7 @@
        "q": 4,
        "icon": "inv_pants_07",
        "src": "Vendor: Lady Palanseer",
-       "delta": -21.7
+       "delta": -22.4
       }
      ]
     },
@@ -2579,20 +2579,12 @@
      "ench": "Mystic Rugged Armor Kit",
      "next": [
       {
-       "id": 273923,
-       "name": "Treads of Conviction",
-       "q": 4,
-       "icon": "inv_boot_cloth_raidpriesthyjalc60_d_01",
-       "src": "Crafted (Tailoring)",
-       "delta": -19.5
-      },
-      {
        "id": 17618,
        "name": "General's Satin Boots",
        "q": 4,
        "icon": "inv_boots_05",
        "src": "Vendor: Lady Palanseer",
-       "delta": -19.0
+       "delta": -19.6
       },
       {
        "id": 226959,
@@ -2600,7 +2592,15 @@
        "q": 4,
        "icon": "inv_boots_05",
        "src": "Vendor: Mokvar",
-       "delta": -20.1
+       "delta": -20.7
+      },
+      {
+       "id": 273923,
+       "name": "Treads of Conviction",
+       "q": 4,
+       "icon": "inv_boot_cloth_raidpriesthyjalc60_d_01",
+       "src": "Crafted (Tailoring)",
+       "delta": -20.3
       }
      ]
     },
@@ -2619,7 +2619,7 @@
        "q": 3,
        "icon": "inv_jewelry_ring_05",
        "src": "Quest: The Princess Saved?",
-       "delta": -3.1
+       "delta": -3.3
       },
       {
        "id": 275977,
@@ -2627,15 +2627,15 @@
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -1.9
+       "delta": -2.4
       },
       {
-       "id": 20682,
-       "name": "Elemental Focus Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_23",
-       "src": "Prince Skaldrenox, Silithus",
-       "delta": -4.0
+       "id": 22433,
+       "name": "Don Mauricio's Band of Domination",
+       "q": 3,
+       "icon": "inv_jewelry_ring_16",
+       "src": "Darkmaster Gandling (Scholomance)",
+       "delta": -4.5
       }
      ]
     },
@@ -2654,15 +2654,15 @@
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -0.4
+       "delta": -1.2
       },
       {
-       "id": 22339,
-       "name": "Rune Band of Wizardry",
+       "id": 21182,
+       "name": "Band of Earthen Might",
        "q": 3,
-       "icon": "inv_jewelry_ring_35",
-       "src": "Lord Valthalak, Blackrock Spire",
-       "delta": -3.0
+       "icon": "inv_jewelry_ring_19",
+       "src": "Quest: Veteran's Battlegear",
+       "delta": -3.9
       }
      ]
     },
@@ -2681,15 +2681,15 @@
        "q": 3,
        "icon": "inv_misc_blizzcon09_graphicscard",
        "src": "Vendor: Pix Xizzix",
-       "delta": -14.9
+       "delta": -15.2
       },
       {
-       "id": 21566,
-       "name": "Rune of Perfection",
+       "id": 16022,
+       "name": "Arcanite Dragonling",
        "q": 3,
-       "icon": "inv_misc_rune_05",
-       "src": "Vendor: Illiyana Moonblaze",
-       "delta": -7.8
+       "icon": "inv_misc_head_dragon_01",
+       "src": "Crafted",
+       "delta": -17.2
       }
      ]
     },
@@ -2708,7 +2708,7 @@
        "q": 3,
        "icon": "inv_jewelry_talisman_08",
        "src": "Quest: For The Horde!",
-       "delta": -7.5
+       "delta": -7.6
       },
       {
        "id": 21566,
@@ -2716,7 +2716,7 @@
        "q": 3,
        "icon": "inv_misc_rune_05",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -6.7
+       "delta": -7.2
       }
      ]
     },
@@ -2736,7 +2736,7 @@
        "q": 4,
        "icon": "inv_sword_13",
        "src": "The Defilers Exalted",
-       "delta": -12.1,
+       "delta": -12.8,
        "oh": "Tome of Shadow Force"
       },
       {
@@ -2745,7 +2745,7 @@
        "q": 3,
        "icon": "inv_jewelry_talisman_17",
        "src": "Nanaya (The Shaper's Terrace)",
-       "delta": -13.4
+       "delta": -14.3
       },
       {
        "id": 13937,
@@ -2753,7 +2753,7 @@
        "q": 4,
        "icon": "inv_jewelry_talisman_12",
        "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -13.3
+       "delta": -13.8
       }
      ]
     },
@@ -2767,28 +2767,28 @@
      "src": "Skul (Stratholme (Live))",
      "next": [
       {
-       "id": 13938,
-       "name": "Bonecreeper Stylus",
-       "q": 3,
-       "icon": "inv_misc_bone_taurenskull_01",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -0.9
-      },
-      {
-       "id": 20082,
-       "name": "Woestave",
-       "q": 3,
-       "icon": "inv_wand_09",
-       "src": "Quest: Blood of Morphaz",
-       "delta": -1.5
-      },
-      {
        "id": 275837,
        "name": "Felflick's Fire Flicker",
        "q": 2,
        "icon": "inv_wand_11",
        "src": "Quest: A Revenge Now Bitter",
-       "delta": -1.7
+       "delta": -2.1
+      },
+      {
+       "id": 22408,
+       "name": "Ritssyn's Wand of Bad Mojo",
+       "q": 3,
+       "icon": "inv_wand_07",
+       "src": "Baron Rivendare (Stratholme (Undead))",
+       "delta": -2.3
+      },
+      {
+       "id": 13938,
+       "name": "Bonecreeper Stylus",
+       "q": 3,
+       "icon": "inv_misc_bone_taurenskull_01",
+       "src": "Darkmaster Gandling (Scholomance)",
+       "delta": -1.6
       }
      ]
     }
@@ -2816,7 +2816,7 @@
    "key": "race_troll",
    "label": "Raid BiS, Troll",
    "why": "The raid BiS search for a Troll priest (racials, and faction-only items).",
-   "dps": 1050.5,
+   "dps": 1050.3,
    "pieces": [],
    "race": "troll",
    "hyjal": true,
@@ -2846,15 +2846,15 @@
        "q": 4,
        "icon": "inv_helmet_38",
        "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -3.2
+       "delta": -2.8
       },
       {
-       "id": 278247,
-       "name": "Hood of Twisted Renewal",
-       "q": 4,
-       "icon": "inv_helmet_06",
-       "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -6.6
+       "id": 22267,
+       "name": "Spellweaver's Turban",
+       "q": 3,
+       "icon": "inv_helmet_62",
+       "src": "General Drakkisath (Upper Blackrock Spire)",
+       "delta": -5.5
       }
      ]
     },
@@ -2882,15 +2882,15 @@
        "q": 3,
        "icon": "inv_jewelry_necklace_06",
        "src": "Vectus (Scholomance)",
-       "delta": -9.5
+       "delta": -9.4
       },
       {
-       "id": 19426,
-       "name": "Orb of the Darkmoon",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_16",
-       "src": "Quest: 1200 Tickets - Orb of the Darkmoon",
-       "delta": -9.8
+       "id": 23125,
+       "name": "Chains of the Lich",
+       "q": 3,
+       "icon": "inv_belt_18",
+       "src": "Balzaphon, Stratholme",
+       "delta": -9.4
       }
      ]
     },
@@ -2909,15 +2909,7 @@
        "q": 4,
        "icon": "inv_shoulder_18",
        "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -8.9
-      },
-      {
-       "id": 226955,
-       "name": "Virtuous Epaulets",
-       "q": 3,
-       "icon": "inv_shoulder_02",
-       "src": "Vendor: Mokvar",
-       "delta": -13.5
+       "delta": -9.1
       },
       {
        "id": 19050,
@@ -2925,7 +2917,15 @@
        "q": 3,
        "icon": "inv_shoulder_19",
        "src": "Crafted (Tailoring)",
-       "delta": -13.7
+       "delta": -13.3
+      },
+      {
+       "id": 226955,
+       "name": "Virtuous Epaulets",
+       "q": 3,
+       "icon": "inv_shoulder_02",
+       "src": "Vendor: Mokvar",
+       "delta": -13.4
       }
      ]
     },
@@ -2944,7 +2944,7 @@
        "q": 4,
        "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
        "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -4.5
+       "delta": -4.8
       },
       {
        "id": 272411,
@@ -2952,7 +2952,7 @@
        "q": 3,
        "icon": "inv_misc_cape_05",
        "src": "Vendor: Pix Xizzix",
-       "delta": -7.9
+       "delta": -8.1
       },
       {
        "id": 279269,
@@ -2980,15 +2980,7 @@
        "q": 4,
        "icon": "inv_chest_cloth_42",
        "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -1.0
-      },
-      {
-       "id": 19682,
-       "name": "Bloodvine Vest",
-       "q": 3,
-       "icon": "inv_chest_cloth_07",
-       "src": "Crafted (Tailoring)",
-       "delta": -3.0
+       "delta": -1.2
       },
       {
        "id": 278964,
@@ -2996,7 +2988,15 @@
        "q": 4,
        "icon": "inv_chest_cloth_17",
        "src": "Ravus and Darlissa (Barrow Deeps)",
-       "delta": -2.5
+       "delta": -1.8
+      },
+      {
+       "id": 19682,
+       "name": "Bloodvine Vest",
+       "q": 3,
+       "icon": "inv_chest_cloth_07",
+       "src": "Crafted (Tailoring)",
+       "delta": -2.8
       }
      ]
     },
@@ -3019,20 +3019,20 @@
        "delta": -2.9
       },
       {
-       "id": 278210,
-       "name": "Moonwake Bands",
-       "q": 4,
-       "icon": "inv_bracer_07",
-       "src": "Bandalar (Hyjal Summit)",
-       "delta": -4.3
-      },
-      {
        "id": 19596,
        "name": "Dryad's Wrist Bindings",
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -4.9
+       "delta": -4.6
+      },
+      {
+       "id": 278210,
+       "name": "Moonwake Bands",
+       "q": 4,
+       "icon": "inv_bracer_07",
+       "src": "Bandalar (Hyjal Summit)",
+       "delta": -4.0
       }
      ]
     },
@@ -3052,7 +3052,7 @@
        "q": 4,
        "icon": "inv_gauntlets_06",
        "src": "Crafted (Tailoring)",
-       "delta": -6.8
+       "delta": -6.6
       },
       {
        "id": 278413,
@@ -3060,7 +3060,7 @@
        "q": 4,
        "icon": "inv_gauntlets_16",
        "src": "Old Gloomlurker (Hyjal Summit)",
-       "delta": -8.5
+       "delta": -8.2
       },
       {
        "id": 18407,
@@ -3068,7 +3068,7 @@
        "q": 3,
        "icon": "inv_gauntlets_19",
        "src": "Crafted (Tailoring)",
-       "delta": -10.9
+       "delta": -10.6
       }
      ]
     },
@@ -3087,7 +3087,7 @@
        "q": 4,
        "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
        "src": "Gharalis the Abyssal (Hyjal Summit)",
-       "delta": -4.4
+       "delta": -4.7
       },
       {
        "id": 20163,
@@ -3095,7 +3095,7 @@
        "q": 3,
        "icon": "inv_belt_17",
        "src": "The Defilers Revered",
-       "delta": -5.4
+       "delta": -5.1
       },
       {
        "id": 278986,
@@ -3103,7 +3103,7 @@
        "q": 4,
        "icon": "inv_belt_29",
        "src": "Umbrinoth, The Barrow Deeps",
-       "delta": -6.0
+       "delta": -6.2
       }
      ]
     },
@@ -3118,14 +3118,6 @@
      "ench": "Arcanum of Focus",
      "next": [
       {
-       "id": 278934,
-       "name": "Dreadspun Legwraps",
-       "q": 4,
-       "icon": "inv_pants_13",
-       "src": "Khalith the Dreadspinner (Barrow Deeps)",
-       "delta": -10.8
-      },
-      {
        "id": 278970,
        "name": "Legwraps of Gathering Flame",
        "q": 4,
@@ -3134,12 +3126,20 @@
        "delta": -12.7
       },
       {
+       "id": 278934,
+       "name": "Dreadspun Legwraps",
+       "q": 4,
+       "icon": "inv_pants_13",
+       "src": "Khalith the Dreadspinner (Barrow Deeps)",
+       "delta": -11.0
+      },
+      {
        "id": 19683,
        "name": "Bloodvine Leggings",
        "q": 3,
        "icon": "inv_pants_cloth_14",
        "src": "Crafted (Tailoring)",
-       "delta": -12.4
+       "delta": -12.2
       }
      ]
     },
@@ -3154,14 +3154,6 @@
      "ench": "Mystic Rugged Armor Kit",
      "next": [
       {
-       "id": 278501,
-       "name": "Blackthorne Boots",
-       "q": 4,
-       "icon": "inv_boots_cloth_11",
-       "src": "Elder Minderel (Hyjal Summit)",
-       "delta": -12.2
-      },
-      {
        "id": 19684,
        "name": "Bloodvine Boots",
        "q": 3,
@@ -3170,12 +3162,20 @@
        "delta": -12.2
       },
       {
-       "id": 17618,
-       "name": "General's Satin Boots",
+       "id": 278501,
+       "name": "Blackthorne Boots",
        "q": 4,
-       "icon": "inv_boots_05",
-       "src": "Vendor: Lady Palanseer",
-       "delta": -16.6
+       "icon": "inv_boots_cloth_11",
+       "src": "Elder Minderel (Hyjal Summit)",
+       "delta": -11.5
+      },
+      {
+       "id": 278455,
+       "name": "Footwraps of Serenity",
+       "q": 4,
+       "icon": "inv_boots_cloth_05",
+       "src": "Council of Thorns (Hyjal Summit)",
+       "delta": -17.3
       }
      ]
     },
@@ -3189,14 +3189,6 @@
      "src": "Sonya Darkhallow (Barrow Deeps)",
      "next": [
       {
-       "id": 21563,
-       "name": "Don Rodrigo's Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_34",
-       "src": "Vendor: Gaelden Hammersmith",
-       "delta": -6.6
-      },
-      {
        "id": 278395,
        "name": "Band of the Bound Wyrm",
        "q": 4,
@@ -3205,12 +3197,20 @@
        "delta": -6.1
       },
       {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -6.5
+      },
+      {
        "id": 275977,
        "name": "Watcher's Signet of Brilliance",
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -7.0
+       "delta": -7.6
       }
      ]
     },
@@ -3229,7 +3229,7 @@
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -1.5
+       "delta": -1.8
       },
       {
        "id": 21563,
@@ -3245,7 +3245,7 @@
        "q": 4,
        "icon": "inv_jewelry_ring_23",
        "src": "Prince Skaldrenox, Silithus",
-       "delta": -4.3
+       "delta": -4.1
       }
      ]
     },
@@ -3264,15 +3264,7 @@
        "q": 3,
        "icon": "inv_misc_blizzcon09_graphicscard",
        "src": "Vendor: Pix Xizzix",
-       "delta": -5.1
-      },
-      {
-       "id": 16022,
-       "name": "Arcanite Dragonling",
-       "q": 3,
-       "icon": "inv_misc_head_dragon_01",
-       "src": "Crafted",
-       "delta": -7.9
+       "delta": -5.0
       },
       {
        "id": 13968,
@@ -3280,7 +3272,15 @@
        "q": 3,
        "icon": "inv_jewelry_talisman_08",
        "src": "Quest: For The Horde!",
-       "delta": -8.1
+       "delta": -8.2
+      },
+      {
+       "id": 16022,
+       "name": "Arcanite Dragonling",
+       "q": 3,
+       "icon": "inv_misc_head_dragon_01",
+       "src": "Crafted",
+       "delta": -8.2
       }
      ]
     },
@@ -3299,7 +3299,7 @@
        "q": 4,
        "icon": "ability_druid_eclipse",
        "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -4.6
+       "delta": -5.2
       },
       {
        "id": 272438,
@@ -3307,15 +3307,15 @@
        "q": 3,
        "icon": "inv_misc_blizzcon09_graphicscard",
        "src": "Vendor: Pix Xizzix",
-       "delta": -5.5
+       "delta": -5.9
       },
       {
-       "id": 13968,
-       "name": "Eye of the Beast",
+       "id": 21566,
+       "name": "Rune of Perfection",
        "q": 3,
-       "icon": "inv_jewelry_talisman_08",
-       "src": "Quest: For The Horde!",
-       "delta": -7.9
+       "icon": "inv_misc_rune_05",
+       "src": "Vendor: Illiyana Moonblaze",
+       "delta": -7.1
       }
      ]
     },
@@ -3335,7 +3335,7 @@
        "q": 4,
        "icon": "inv_misc_key_15",
        "src": "Onyxia (Onyxia's Lair)",
-       "delta": -4.8
+       "delta": -4.5
       },
       {
        "id": 20220,
@@ -3343,7 +3343,7 @@
        "q": 4,
        "icon": "inv_wand_04",
        "src": "The Defilers Exalted",
-       "delta": -10.3
+       "delta": -10.6
       },
       {
        "id": 278671,
@@ -3351,7 +3351,7 @@
        "q": 4,
        "icon": "inv_staff_04",
        "src": "Del'lynar Songwood (Barrow Deeps)",
-       "delta": -20.8
+       "delta": -20.1
       }
      ]
     },
@@ -3370,7 +3370,7 @@
        "q": 4,
        "icon": "inv_wand_1h_raidbarrowc60_d_01",
        "src": "Well of Sorrow (Barrow Deeps)",
-       "delta": -0.7
+       "delta": -0.1
       },
       {
        "id": 13396,
@@ -3386,7 +3386,7 @@
        "q": 3,
        "icon": "inv_misc_bone_taurenskull_01",
        "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -1.9
+       "delta": -2.0
       }
      ]
     }
@@ -3414,7 +3414,7 @@
    "key": "race_human",
    "label": "Raid BiS, Human",
    "why": "The raid BiS search for a Human priest (racials, and faction-only items).",
-   "dps": 1055.2,
+   "dps": 1054.8,
    "pieces": [],
    "race": "human",
    "hyjal": true,
@@ -3436,1194 +3436,14 @@
        "q": 4,
        "icon": "inv_helmet_38",
        "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -3.5
-      },
-      {
-       "id": 278280,
-       "name": "Tempestwing Circlet",
-       "q": 4,
-       "icon": "inv_helmet_32",
-       "src": "Sylvestris Dusksong (Hyjal Summit)",
        "delta": -2.9
       },
       {
-       "id": 22267,
-       "name": "Spellweaver's Turban",
-       "q": 3,
-       "icon": "inv_helmet_62",
-       "src": "General Drakkisath (Upper Blackrock Spire)",
-       "delta": -5.5
-      }
-     ]
-    },
-    {
-     "slot": "neck",
-     "id": 278546,
-     "name": "Shockseed Amulet",
-     "q": 4,
-     "icon": "inv_jewelry_necklace_16",
-     "kind": "raid",
-     "src": "Sylvestris Dusksong (Hyjal Summit)",
-     "ench": "Enchant Necklace - Spell Power",
-     "next": [
-      {
-       "id": 278495,
-       "name": "King's Covenant",
-       "q": 4,
-       "icon": "inv_jewelry_amulet_02",
-       "src": "The Wild King (Hyjal Summit)",
-       "delta": -0.3
-      },
-      {
-       "id": 278453,
-       "name": "Whisperchain Amulet",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_04",
-       "src": "Kathris the Haunted (Hyjal Summit)",
-       "delta": -9.6
-      },
-      {
-       "id": 19426,
-       "name": "Orb of the Darkmoon",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_16",
-       "src": "Quest: 1200 Tickets - Orb of the Darkmoon",
-       "delta": -9.1
-      }
-     ]
-    },
-    {
-     "slot": "shoulder",
-     "id": 278946,
-     "name": "Deepburn Mantle",
-     "q": 4,
-     "icon": "inv_shoulder_03",
-     "kind": "raid",
-     "src": "Umbrinoth (Barrow Deeps)",
-     "next": [
-      {
-       "id": 278441,
-       "name": "Dreamless Sky Epaulets",
-       "q": 4,
-       "icon": "inv_shoulder_18",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -9.0
-      },
-      {
-       "id": 19050,
-       "name": "Mantle of the Timbermaw",
-       "q": 3,
-       "icon": "inv_shoulder_19",
-       "src": "Crafted (Tailoring)",
-       "delta": -13.2
-      },
-      {
-       "id": 226955,
-       "name": "Virtuous Epaulets",
-       "q": 3,
-       "icon": "inv_shoulder_02",
-       "src": "Vendor: Mokvar",
-       "delta": -13.7
-      }
-     ]
-    },
-    {
-     "slot": "back",
-     "id": 278270,
-     "name": "Decayer's Drape",
-     "q": 4,
-     "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Ancient of Decay (Hyjal Summit)",
-     "next": [
-      {
-       "id": 278539,
-       "name": "Astral Veil",
-       "q": 4,
-       "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
-       "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -4.9
-      },
-      {
-       "id": 272411,
-       "name": "Arcanoweave Cloak",
-       "q": 3,
-       "icon": "inv_misc_cape_05",
-       "src": "Vendor: Pix Xizzix",
-       "delta": -7.4
-      },
-      {
-       "id": 17078,
-       "name": "Sapphiron Drape",
-       "q": 4,
-       "icon": "inv_misc_cape_16",
-       "src": "Onyxia (Onyxia's Lair)",
-       "delta": -9.0
-      }
-     ]
-    },
-    {
-     "slot": "chest",
-     "id": 278541,
-     "name": "Vest of Unshackled Beasts",
-     "q": 4,
-     "icon": "inv_chest_cloth_01",
-     "kind": "raid",
-     "src": "Elder Minderel (Hyjal Summit)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 278236,
-       "name": "Robe of Withered Boughs",
-       "q": 4,
-       "icon": "inv_chest_cloth_42",
-       "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -1.3
-      },
-      {
-       "id": 278964,
-       "name": "Darlissa's Embrace",
-       "q": 4,
-       "icon": "inv_chest_cloth_17",
-       "src": "Ravus and Darlissa (Barrow Deeps)",
-       "delta": -2.6
-      },
-      {
-       "id": 21183,
-       "name": "Earthpower Vest",
-       "q": 3,
-       "icon": "inv_chest_cloth_06",
-       "src": "Quest: Veteran's Battlegear",
-       "delta": -3.7
-      }
-     ]
-    },
-    {
-     "slot": "wrist",
-     "id": 280208,
-     "name": "Bracers of the Unmade King",
-     "q": 4,
-     "icon": "inv_bracer_cloth_raidmagehyjalc60_d_01",
-     "kind": "raid",
-     "src": "The Wild King (Hyjal Summit)",
-     "ench": "Enchant Bracer - Greater Spellpower",
-     "next": [
-      {
-       "id": 19595,
-       "name": "Dryad's Wrist Bindings",
-       "q": 4,
-       "icon": "inv_bracer_13",
-       "src": "Vendor: Illiyana Moonblaze",
-       "delta": -3.1
-      },
-      {
-       "id": 278210,
-       "name": "Moonwake Bands",
-       "q": 4,
-       "icon": "inv_bracer_07",
-       "src": "Bandalar (Hyjal Summit)",
-       "delta": -4.3
-      },
-      {
-       "id": 19596,
-       "name": "Dryad's Wrist Bindings",
-       "q": 4,
-       "icon": "inv_bracer_13",
-       "src": "Vendor: Illiyana Moonblaze",
-       "delta": -5.1
-      }
-     ]
-    },
-    {
-     "slot": "hands",
-     "id": 278971,
-     "name": "Gloves of Distant Self",
-     "q": 4,
-     "icon": "inv_gauntlets_20",
-     "kind": "raid",
-     "src": "Del'lynar Songwood (Barrow Deeps)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 14146,
-       "name": "Gloves of Spell Mastery",
-       "q": 4,
-       "icon": "inv_gauntlets_06",
-       "src": "Crafted (Tailoring)",
-       "delta": -6.5
-      },
-      {
-       "id": 278413,
-       "name": "Mirewoven Mitts",
-       "q": 4,
-       "icon": "inv_gauntlets_16",
-       "src": "Old Gloomlurker (Hyjal Summit)",
-       "delta": -8.6
-      },
-      {
-       "id": 18407,
-       "name": "Felcloth Gloves",
-       "q": 3,
-       "icon": "inv_gauntlets_19",
-       "src": "Crafted (Tailoring)",
-       "delta": -10.7
-      }
-     ]
-    },
-    {
-     "slot": "waist",
-     "id": 18405,
-     "name": "Belt of the Archmage",
-     "q": 4,
-     "icon": "inv_belt_31",
-     "kind": "crafted",
-     "src": "Crafted (Tailoring)",
-     "next": [
-      {
-       "id": 278428,
-       "name": "Cincture of Possession",
-       "q": 4,
-       "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
-       "src": "Gharalis the Abyssal (Hyjal Summit)",
-       "delta": -4.8
-      },
-      {
-       "id": 20047,
-       "name": "Highlander's Cloth Girdle",
-       "q": 3,
-       "icon": "inv_belt_17",
-       "src": "The League of Arathor Revered",
-       "delta": -5.6
-      },
-      {
-       "id": 278986,
-       "name": "Defiance Waistcord",
-       "q": 4,
-       "icon": "inv_belt_29",
-       "src": "Umbrinoth, The Barrow Deeps",
-       "delta": -6.4
-      }
-     ]
-    },
-    {
-     "slot": "legs",
-     "id": 279495,
-     "name": "Leggings of Overwhelming Power",
-     "q": 4,
-     "icon": "inv_pants_cloth_18",
-     "kind": "raid",
-     "src": "Well of Sorrow (Barrow Deeps)",
-     "ench": "Arcanum of Focus",
-     "next": [
-      {
-       "id": 278934,
-       "name": "Dreadspun Legwraps",
-       "q": 4,
-       "icon": "inv_pants_13",
-       "src": "Khalith the Dreadspinner (Barrow Deeps)",
-       "delta": -11.3
-      },
-      {
-       "id": 19683,
-       "name": "Bloodvine Leggings",
-       "q": 3,
-       "icon": "inv_pants_cloth_14",
-       "src": "Crafted (Tailoring)",
-       "delta": -12.8
-      },
-      {
-       "id": 278970,
-       "name": "Legwraps of Gathering Flame",
-       "q": 4,
-       "icon": "inv_pants_11",
-       "src": "Umbrinoth (Barrow Deeps)",
-       "delta": -12.7
-      }
-     ]
-    },
-    {
-     "slot": "feet",
-     "id": 278463,
-     "name": "Shriekstep Slippers",
-     "q": 4,
-     "icon": "inv_boots_cloth_10",
-     "kind": "raid",
-     "src": "Kathris the Haunted (Hyjal Summit)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 278501,
-       "name": "Blackthorne Boots",
-       "q": 4,
-       "icon": "inv_boots_cloth_11",
-       "src": "Elder Minderel (Hyjal Summit)",
-       "delta": -11.5
-      },
-      {
-       "id": 19684,
-       "name": "Bloodvine Boots",
-       "q": 3,
-       "icon": "inv_boots_cloth_02",
-       "src": "Crafted (Tailoring)",
-       "delta": -12.4
-      },
-      {
-       "id": 17607,
-       "name": "Marshal's Satin Sandals",
-       "q": 4,
-       "icon": "inv_boots_07",
-       "src": "Vendor: Sergeant Major Clate",
-       "delta": -16.2
-      }
-     ]
-    },
-    {
-     "slot": "finger1",
-     "id": 278981,
-     "name": "Signet of Darkhallow",
-     "q": 4,
-     "icon": "inv_jewelry_ring_16",
-     "kind": "raid",
-     "src": "Sonya Darkhallow (Barrow Deeps)",
-     "next": [
-      {
-       "id": 21563,
-       "name": "Don Rodrigo's Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_34",
-       "src": "Vendor: Gaelden Hammersmith",
-       "delta": -7.1
-      },
-      {
-       "id": 278395,
-       "name": "Band of the Bound Wyrm",
-       "q": 4,
-       "icon": "inv_jewelry_ring_41",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -6.3
-      },
-      {
-       "id": 275977,
-       "name": "Watcher's Signet of Brilliance",
-       "q": 4,
-       "icon": "inv_jewelry_ring_09",
-       "src": "The Watchers Revered",
-       "delta": -7.5
-      }
-     ]
-    },
-    {
-     "slot": "finger2",
-     "id": 275982,
-     "name": "Warden's Signet of Brilliance",
-     "q": 4,
-     "icon": "inv_jewelry_ring_09",
-     "kind": "rep",
-     "src": "The Watchers Exalted",
-     "next": [
-      {
-       "id": 275977,
-       "name": "Watcher's Signet of Brilliance",
-       "q": 4,
-       "icon": "inv_jewelry_ring_09",
-       "src": "The Watchers Revered",
-       "delta": -2.4
-      },
-      {
-       "id": 275973,
-       "name": "Tracker's Signet of Brilliance",
-       "q": 3,
-       "icon": "inv_jewelry_ring_09",
-       "src": "The Watchers Revered",
-       "delta": -5.1
-      },
-      {
-       "id": 22433,
-       "name": "Don Mauricio's Band of Domination",
-       "q": 3,
-       "icon": "inv_jewelry_ring_16",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -4.5
-      }
-     ]
-    },
-    {
-     "slot": "trinket1",
-     "id": 270276,
-     "name": "Cleansed Vilebranch Icon",
-     "q": 2,
-     "icon": "inv_misc_coin_08",
-     "kind": "quest",
-     "src": "Quest: Saving Sharpbeak",
-     "next": [
-      {
-       "id": 272438,
-       "name": "Weakness Analyzer",
-       "q": 3,
-       "icon": "inv_misc_blizzcon09_graphicscard",
-       "src": "Vendor: Pix Xizzix",
-       "delta": -5.3
-      },
-      {
-       "id": 13968,
-       "name": "Eye of the Beast",
-       "q": 3,
-       "icon": "inv_jewelry_talisman_08",
-       "src": "Quest: For The Horde!",
-       "delta": -8.3
-      },
-      {
-       "id": 278304,
-       "name": "Prism of Duality",
-       "q": 4,
-       "icon": "ability_druid_eclipse",
-       "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -9.0
-      }
-     ]
-    },
-    {
-     "slot": "trinket2",
-     "id": 21565,
-     "name": "Rune of Perfection",
-     "q": 3,
-     "icon": "inv_misc_rune_05",
-     "kind": "vendor",
-     "src": "Vendor: Illiyana Moonblaze",
-     "next": [
-      {
-       "id": 278304,
-       "name": "Prism of Duality",
-       "q": 4,
-       "icon": "ability_druid_eclipse",
-       "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -4.9
-      },
-      {
-       "id": 272438,
-       "name": "Weakness Analyzer",
-       "q": 3,
-       "icon": "inv_misc_blizzcon09_graphicscard",
-       "src": "Vendor: Pix Xizzix",
-       "delta": -4.9
-      }
-     ]
-    },
-    {
-     "slot": "main_hand",
-     "id": 278229,
-     "name": "Soulrip Staff",
-     "q": 4,
-     "icon": "inv_staff_2h_raidhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Kathris the Haunted (Hyjal Summit)",
-     "ench": "Enchant 2H Weapon - Spellblasting",
-     "next": [
-      {
-       "id": 228166,
-       "name": "Key to the Kingdom",
-       "q": 4,
-       "icon": "inv_misc_key_15",
-       "src": "Onyxia (Onyxia's Lair)",
-       "delta": -4.9
-      },
-      {
-       "id": 20069,
-       "name": "Ironbark Staff",
-       "q": 4,
-       "icon": "inv_wand_04",
-       "src": "The League of Arathor Exalted",
-       "delta": -10.9
-      },
-      {
-       "id": 278671,
-       "name": "Parallax",
-       "q": 4,
-       "icon": "inv_staff_04",
-       "src": "Del'lynar Songwood (Barrow Deeps)",
-       "delta": -20.4
-      }
-     ]
-    },
-    {
-     "slot": "ranged",
-     "id": 278226,
-     "name": "Wand of Forgotten Wails",
-     "q": 4,
-     "icon": "inv_wand_1h_raidhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Old Gloomlurker (Hyjal Summit)",
-     "next": [
-      {
-       "id": 278667,
-       "name": "Sorrow's Reflection",
-       "q": 4,
-       "icon": "inv_wand_1h_raidbarrowc60_d_01",
-       "src": "Well of Sorrow (Barrow Deeps)",
-       "delta": -0.3
-      },
-      {
-       "id": 13396,
-       "name": "Skul's Ghastly Touch",
-       "q": 3,
-       "icon": "inv_misc_bone_elfskull_01",
-       "src": "Skul (Stratholme (Live))",
-       "delta": -1.6
-      },
-      {
-       "id": 249385,
-       "name": "Brilliant Wand",
-       "q": 3,
-       "icon": "inv_wand_07",
-       "src": "Crafted",
-       "delta": -3.0
-      }
-     ]
-    }
-   ],
-   "raw": {
-    "head": "crown_of_the_hollow_queen + arcanum_of_focus",
-    "neck": "shockseed_amulet + necklace_spell_power",
-    "shoulder": "deepburn_mantle",
-    "back": "decayers_drape",
-    "chest": "vest_of_unshackled_beasts + mystic_rugged_armor_kit",
-    "wrist": "bracers_of_the_unmade_king + bracer_greater_spellpower",
-    "hands": "gloves_of_distant_self + mystic_rugged_armor_kit",
-    "waist": "belt_of_the_archmage",
-    "legs": "leggings_of_overwhelming_power + arcanum_of_focus",
-    "feet": "shriekstep_slippers + mystic_rugged_armor_kit",
-    "finger1": "signet_of_darkhallow",
-    "finger2": "brilliant_watchers_signet_ilvl65",
-    "trinket1": "cleansed_vilebranch_icon",
-    "trinket2": "rune_of_perfection",
-    "main_hand": "soulrip_staff + enchant_2h_weapon_spellblasting",
-    "ranged": "wand_of_forgotten_wails"
-   }
-  },
-  {
-   "key": "race_dwarf",
-   "label": "Raid BiS, Dwarf",
-   "why": "The raid BiS search for a Dwarf priest (racials, and faction-only items).",
-   "dps": 1050.5,
-   "pieces": [],
-   "race": "dwarf",
-   "hyjal": true,
-   "preraid": false,
-   "rows": [
-    {
-     "slot": "head",
-     "id": 278615,
-     "name": "Crown of the Hollow Queen",
-     "q": 4,
-     "icon": "inv_helmet_27",
-     "kind": "raid",
-     "src": "Chillhowl (Barrow Deeps)",
-     "ench": "Arcanum of Focus",
-     "next": [
-      {
        "id": 278280,
        "name": "Tempestwing Circlet",
        "q": 4,
        "icon": "inv_helmet_32",
        "src": "Sylvestris Dusksong (Hyjal Summit)",
-       "delta": -0.4
-      },
-      {
-       "id": 278247,
-       "name": "Hood of Twisted Renewal",
-       "q": 4,
-       "icon": "inv_helmet_06",
-       "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -3.3
-      },
-      {
-       "id": 226957,
-       "name": "Virtuous Cowl",
-       "q": 4,
-       "icon": "inv_crown_01",
-       "src": "Vendor: Mokvar",
-       "delta": -2.5
-      }
-     ]
-    },
-    {
-     "slot": "neck",
-     "id": 278546,
-     "name": "Shockseed Amulet",
-     "q": 4,
-     "icon": "inv_jewelry_necklace_16",
-     "kind": "raid",
-     "src": "Sylvestris Dusksong (Hyjal Summit)",
-     "ench": "Enchant Necklace - Spell Power",
-     "next": [
-      {
-       "id": 278495,
-       "name": "King's Covenant",
-       "q": 4,
-       "icon": "inv_jewelry_amulet_02",
-       "src": "The Wild King (Hyjal Summit)",
-       "delta": -0.5
-      },
-      {
-       "id": 19426,
-       "name": "Orb of the Darkmoon",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_16",
-       "src": "Quest: 1200 Tickets - Orb of the Darkmoon",
-       "delta": -8.9
-      },
-      {
-       "id": 18691,
-       "name": "Dark Advisor's Pendant",
-       "q": 3,
-       "icon": "inv_jewelry_necklace_06",
-       "src": "Vectus (Scholomance)",
-       "delta": -9.2
-      }
-     ]
-    },
-    {
-     "slot": "shoulder",
-     "id": 278946,
-     "name": "Deepburn Mantle",
-     "q": 4,
-     "icon": "inv_shoulder_03",
-     "kind": "raid",
-     "src": "Umbrinoth (Barrow Deeps)",
-     "next": [
-      {
-       "id": 278441,
-       "name": "Dreamless Sky Epaulets",
-       "q": 4,
-       "icon": "inv_shoulder_18",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -9.4
-      },
-      {
-       "id": 19050,
-       "name": "Mantle of the Timbermaw",
-       "q": 3,
-       "icon": "inv_shoulder_19",
-       "src": "Crafted (Tailoring)",
-       "delta": -10.1
-      },
-      {
-       "id": 278263,
-       "name": "Spritewing Mantle",
-       "q": 4,
-       "icon": "inv_shoulder_05",
-       "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -12.1
-      }
-     ]
-    },
-    {
-     "slot": "back",
-     "id": 278270,
-     "name": "Decayer's Drape",
-     "q": 4,
-     "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Ancient of Decay (Hyjal Summit)",
-     "next": [
-      {
-       "id": 278539,
-       "name": "Astral Veil",
-       "q": 4,
-       "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
-       "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -3.8
-      },
-      {
-       "id": 279269,
-       "name": "Fel Cape",
-       "q": 4,
-       "icon": "inv_misc_cape_01",
-       "src": "Crafted (Tailoring)",
-       "delta": -5.0
-      },
-      {
-       "id": 272411,
-       "name": "Arcanoweave Cloak",
-       "q": 3,
-       "icon": "inv_misc_cape_05",
-       "src": "Vendor: Pix Xizzix",
-       "delta": -5.8
-      }
-     ]
-    },
-    {
-     "slot": "chest",
-     "id": 278541,
-     "name": "Vest of Unshackled Beasts",
-     "q": 4,
-     "icon": "inv_chest_cloth_01",
-     "kind": "raid",
-     "src": "Elder Minderel (Hyjal Summit)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 278236,
-       "name": "Robe of Withered Boughs",
-       "q": 4,
-       "icon": "inv_chest_cloth_42",
-       "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -1.1
-      },
-      {
-       "id": 21183,
-       "name": "Earthpower Vest",
-       "q": 3,
-       "icon": "inv_chest_cloth_06",
-       "src": "Quest: Veteran's Battlegear",
-       "delta": -2.5
-      },
-      {
-       "id": 19682,
-       "name": "Bloodvine Vest",
-       "q": 3,
-       "icon": "inv_chest_cloth_07",
-       "src": "Crafted (Tailoring)",
-       "delta": -3.2
-      }
-     ]
-    },
-    {
-     "slot": "wrist",
-     "id": 280208,
-     "name": "Bracers of the Unmade King",
-     "q": 4,
-     "icon": "inv_bracer_cloth_raidmagehyjalc60_d_01",
-     "kind": "raid",
-     "src": "The Wild King (Hyjal Summit)",
-     "ench": "Enchant Bracer - Greater Spellpower",
-     "next": [
-      {
-       "id": 19595,
-       "name": "Dryad's Wrist Bindings",
-       "q": 4,
-       "icon": "inv_bracer_13",
-       "src": "Vendor: Illiyana Moonblaze",
-       "delta": -2.7
-      },
-      {
-       "id": 19596,
-       "name": "Dryad's Wrist Bindings",
-       "q": 4,
-       "icon": "inv_bracer_13",
-       "src": "Vendor: Illiyana Moonblaze",
-       "delta": -4.7
-      },
-      {
-       "id": 278210,
-       "name": "Moonwake Bands",
-       "q": 4,
-       "icon": "inv_bracer_07",
-       "src": "Bandalar (Hyjal Summit)",
-       "delta": -4.4
-      }
-     ]
-    },
-    {
-     "slot": "hands",
-     "id": 278971,
-     "name": "Gloves of Distant Self",
-     "q": 4,
-     "icon": "inv_gauntlets_20",
-     "kind": "raid",
-     "src": "Del'lynar Songwood (Barrow Deeps)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 14146,
-       "name": "Gloves of Spell Mastery",
-       "q": 4,
-       "icon": "inv_gauntlets_06",
-       "src": "Crafted (Tailoring)",
-       "delta": -7.0
-      },
-      {
-       "id": 278413,
-       "name": "Mirewoven Mitts",
-       "q": 4,
-       "icon": "inv_gauntlets_16",
-       "src": "Old Gloomlurker (Hyjal Summit)",
-       "delta": -8.7
-      },
-      {
-       "id": 18407,
-       "name": "Felcloth Gloves",
-       "q": 3,
-       "icon": "inv_gauntlets_19",
-       "src": "Crafted (Tailoring)",
-       "delta": -11.4
-      }
-     ]
-    },
-    {
-     "slot": "waist",
-     "id": 18405,
-     "name": "Belt of the Archmage",
-     "q": 4,
-     "icon": "inv_belt_31",
-     "kind": "crafted",
-     "src": "Crafted (Tailoring)",
-     "next": [
-      {
-       "id": 278428,
-       "name": "Cincture of Possession",
-       "q": 4,
-       "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
-       "src": "Gharalis the Abyssal (Hyjal Summit)",
-       "delta": -4.6
-      },
-      {
-       "id": 20047,
-       "name": "Highlander's Cloth Girdle",
-       "q": 3,
-       "icon": "inv_belt_17",
-       "src": "The League of Arathor Revered",
-       "delta": -5.7
-      },
-      {
-       "id": 278986,
-       "name": "Defiance Waistcord",
-       "q": 4,
-       "icon": "inv_belt_29",
-       "src": "Umbrinoth, The Barrow Deeps",
-       "delta": -6.6
-      }
-     ]
-    },
-    {
-     "slot": "legs",
-     "id": 279495,
-     "name": "Leggings of Overwhelming Power",
-     "q": 4,
-     "icon": "inv_pants_cloth_18",
-     "kind": "raid",
-     "src": "Well of Sorrow (Barrow Deeps)",
-     "ench": "Arcanum of Focus",
-     "next": [
-      {
-       "id": 278970,
-       "name": "Legwraps of Gathering Flame",
-       "q": 4,
-       "icon": "inv_pants_11",
-       "src": "Umbrinoth (Barrow Deeps)",
-       "delta": -10.4
-      },
-      {
-       "id": 278934,
-       "name": "Dreadspun Legwraps",
-       "q": 4,
-       "icon": "inv_pants_13",
-       "src": "Khalith the Dreadspinner (Barrow Deeps)",
-       "delta": -10.9
-      },
-      {
-       "id": 19683,
-       "name": "Bloodvine Leggings",
-       "q": 3,
-       "icon": "inv_pants_cloth_14",
-       "src": "Crafted (Tailoring)",
-       "delta": -12.7
-      }
-     ]
-    },
-    {
-     "slot": "feet",
-     "id": 278463,
-     "name": "Shriekstep Slippers",
-     "q": 4,
-     "icon": "inv_boots_cloth_10",
-     "kind": "raid",
-     "src": "Kathris the Haunted (Hyjal Summit)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 278501,
-       "name": "Blackthorne Boots",
-       "q": 4,
-       "icon": "inv_boots_cloth_11",
-       "src": "Elder Minderel (Hyjal Summit)",
-       "delta": -8.4
-      },
-      {
-       "id": 19684,
-       "name": "Bloodvine Boots",
-       "q": 3,
-       "icon": "inv_boots_cloth_02",
-       "src": "Crafted (Tailoring)",
-       "delta": -12.6
-      },
-      {
-       "id": 17607,
-       "name": "Marshal's Satin Sandals",
-       "q": 4,
-       "icon": "inv_boots_07",
-       "src": "Vendor: Sergeant Major Clate",
-       "delta": -13.5
-      }
-     ]
-    },
-    {
-     "slot": "finger1",
-     "id": 278981,
-     "name": "Signet of Darkhallow",
-     "q": 4,
-     "icon": "inv_jewelry_ring_16",
-     "kind": "raid",
-     "src": "Sonya Darkhallow (Barrow Deeps)",
-     "next": [
-      {
-       "id": 275977,
-       "name": "Watcher's Signet of Brilliance",
-       "q": 4,
-       "icon": "inv_jewelry_ring_09",
-       "src": "The Watchers Revered",
-       "delta": -4.0
-      },
-      {
-       "id": 21563,
-       "name": "Don Rodrigo's Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_34",
-       "src": "Vendor: Gaelden Hammersmith",
-       "delta": -4.6
-      },
-      {
-       "id": 278395,
-       "name": "Band of the Bound Wyrm",
-       "q": 4,
-       "icon": "inv_jewelry_ring_41",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -6.1
-      }
-     ]
-    },
-    {
-     "slot": "finger2",
-     "id": 275982,
-     "name": "Warden's Signet of Brilliance",
-     "q": 4,
-     "icon": "inv_jewelry_ring_09",
-     "kind": "rep",
-     "src": "The Watchers Exalted",
-     "next": [
-      {
-       "id": 275977,
-       "name": "Watcher's Signet of Brilliance",
-       "q": 4,
-       "icon": "inv_jewelry_ring_09",
-       "src": "The Watchers Revered",
-       "delta": -1.8
-      },
-      {
-       "id": 21563,
-       "name": "Don Rodrigo's Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_34",
-       "src": "Vendor: Gaelden Hammersmith",
-       "delta": -4.1
-      },
-      {
-       "id": 12543,
-       "name": "Songstone of Ironforge",
-       "q": 3,
-       "icon": "inv_jewelry_ring_05",
-       "src": "Quest: The Princess's Surprise",
-       "delta": -4.8
-      }
-     ]
-    },
-    {
-     "slot": "trinket1",
-     "id": 270276,
-     "name": "Cleansed Vilebranch Icon",
-     "q": 2,
-     "icon": "inv_misc_coin_08",
-     "kind": "quest",
-     "src": "Quest: Saving Sharpbeak",
-     "next": [
-      {
-       "id": 272438,
-       "name": "Weakness Analyzer",
-       "q": 3,
-       "icon": "inv_misc_blizzcon09_graphicscard",
-       "src": "Vendor: Pix Xizzix",
-       "delta": -5.3
-      },
-      {
-       "id": 278304,
-       "name": "Prism of Duality",
-       "q": 4,
-       "icon": "ability_druid_eclipse",
-       "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -8.9
-      },
-      {
-       "id": 13968,
-       "name": "Eye of the Beast",
-       "q": 3,
-       "icon": "inv_jewelry_talisman_08",
-       "src": "Quest: For The Horde!",
-       "delta": -8.5
-      }
-     ]
-    },
-    {
-     "slot": "trinket2",
-     "id": 21565,
-     "name": "Rune of Perfection",
-     "q": 3,
-     "icon": "inv_misc_rune_05",
-     "kind": "vendor",
-     "src": "Vendor: Illiyana Moonblaze",
-     "next": [
-      {
-       "id": 272438,
-       "name": "Weakness Analyzer",
-       "q": 3,
-       "icon": "inv_misc_blizzcon09_graphicscard",
-       "src": "Vendor: Pix Xizzix",
-       "delta": -1.7
-      },
-      {
-       "id": 278304,
-       "name": "Prism of Duality",
-       "q": 4,
-       "icon": "ability_druid_eclipse",
-       "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -4.5
-      }
-     ]
-    },
-    {
-     "slot": "main_hand",
-     "id": 278229,
-     "name": "Soulrip Staff",
-     "q": 4,
-     "icon": "inv_staff_2h_raidhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Kathris the Haunted (Hyjal Summit)",
-     "ench": "Enchant 2H Weapon - Spellblasting",
-     "next": [
-      {
-       "id": 228166,
-       "name": "Key to the Kingdom",
-       "q": 4,
-       "icon": "inv_misc_key_15",
-       "src": "Onyxia (Onyxia's Lair)",
-       "delta": -5.5
-      },
-      {
-       "id": 20069,
-       "name": "Ironbark Staff",
-       "q": 4,
-       "icon": "inv_wand_04",
-       "src": "The League of Arathor Exalted",
-       "delta": -11.2
-      },
-      {
-       "id": 278671,
-       "name": "Parallax",
-       "q": 4,
-       "icon": "inv_staff_04",
-       "src": "Del'lynar Songwood (Barrow Deeps)",
-       "delta": -21.0
-      }
-     ]
-    },
-    {
-     "slot": "ranged",
-     "id": 278226,
-     "name": "Wand of Forgotten Wails",
-     "q": 4,
-     "icon": "inv_wand_1h_raidhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Old Gloomlurker (Hyjal Summit)",
-     "next": [
-      {
-       "id": 278667,
-       "name": "Sorrow's Reflection",
-       "q": 4,
-       "icon": "inv_wand_1h_raidbarrowc60_d_01",
-       "src": "Well of Sorrow (Barrow Deeps)",
-       "delta": -0.6
-      },
-      {
-       "id": 13938,
-       "name": "Bonecreeper Stylus",
-       "q": 3,
-       "icon": "inv_misc_bone_taurenskull_01",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -2.2
-      },
-      {
-       "id": 13396,
-       "name": "Skul's Ghastly Touch",
-       "q": 3,
-       "icon": "inv_misc_bone_elfskull_01",
-       "src": "Skul (Stratholme (Live))",
-       "delta": -1.1
-      }
-     ]
-    }
-   ],
-   "raw": {
-    "head": "crown_of_the_hollow_queen + arcanum_of_focus",
-    "neck": "shockseed_amulet + necklace_spell_power",
-    "shoulder": "deepburn_mantle",
-    "back": "decayers_drape",
-    "chest": "vest_of_unshackled_beasts + mystic_rugged_armor_kit",
-    "wrist": "bracers_of_the_unmade_king + bracer_greater_spellpower",
-    "hands": "gloves_of_distant_self + mystic_rugged_armor_kit",
-    "waist": "belt_of_the_archmage",
-    "legs": "leggings_of_overwhelming_power + arcanum_of_focus",
-    "feet": "shriekstep_slippers + mystic_rugged_armor_kit",
-    "finger1": "signet_of_darkhallow",
-    "finger2": "brilliant_watchers_signet_ilvl65",
-    "trinket1": "cleansed_vilebranch_icon",
-    "trinket2": "rune_of_perfection",
-    "main_hand": "soulrip_staff + enchant_2h_weapon_spellblasting",
-    "ranged": "wand_of_forgotten_wails"
-   }
-  },
-  {
-   "key": "race_night_elf",
-   "label": "Raid BiS, Night Elf",
-   "why": "The raid BiS search for a Night Elf priest (racials, and faction-only items).",
-   "dps": 1054.1,
-   "pieces": [],
-   "race": "night_elf",
-   "hyjal": true,
-   "preraid": false,
-   "rows": [
-    {
-     "slot": "head",
-     "id": 278615,
-     "name": "Crown of the Hollow Queen",
-     "q": 4,
-     "icon": "inv_helmet_27",
-     "kind": "raid",
-     "src": "Chillhowl (Barrow Deeps)",
-     "ench": "Arcanum of Focus",
-     "next": [
-      {
-       "id": 278280,
-       "name": "Tempestwing Circlet",
-       "q": 4,
-       "icon": "inv_helmet_32",
-       "src": "Sylvestris Dusksong (Hyjal Summit)",
-       "delta": -2.9
-      },
-      {
-       "id": 279484,
-       "name": "Shawl of the Seventh Vision",
-       "q": 4,
-       "icon": "inv_helmet_38",
-       "src": "Ancient of Decay (Hyjal Summit)",
        "delta": -2.7
       },
       {
@@ -4652,7 +3472,7 @@
        "q": 4,
        "icon": "inv_jewelry_amulet_02",
        "src": "The Wild King (Hyjal Summit)",
-       "delta": 0.1
+       "delta": -0.1
       },
       {
        "id": 19426,
@@ -4660,15 +3480,15 @@
        "q": 4,
        "icon": "inv_jewelry_necklace_16",
        "src": "Quest: 1200 Tickets - Orb of the Darkmoon",
-       "delta": -9.7
+       "delta": -9.0
       },
       {
-       "id": 18404,
-       "name": "Onyxia Tooth Pendant",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_09",
-       "src": "Quest: For All To See",
-       "delta": -9.6
+       "id": 23125,
+       "name": "Chains of the Lich",
+       "q": 3,
+       "icon": "inv_belt_18",
+       "src": "Balzaphon, Stratholme",
+       "delta": -9.4
       }
      ]
     },
@@ -4698,12 +3518,12 @@
        "delta": -13.0
       },
       {
-       "id": 278263,
-       "name": "Spritewing Mantle",
-       "q": 4,
-       "icon": "inv_shoulder_05",
-       "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -14.7
+       "id": 226955,
+       "name": "Virtuous Epaulets",
+       "q": 3,
+       "icon": "inv_shoulder_02",
+       "src": "Vendor: Mokvar",
+       "delta": -13.4
       }
      ]
     },
@@ -4722,7 +3542,7 @@
        "q": 4,
        "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
        "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -4.6
+       "delta": -4.7
       },
       {
        "id": 272411,
@@ -4730,15 +3550,15 @@
        "q": 3,
        "icon": "inv_misc_cape_05",
        "src": "Vendor: Pix Xizzix",
-       "delta": -7.4
+       "delta": -7.5
       },
       {
-       "id": 17078,
-       "name": "Sapphiron Drape",
+       "id": 279269,
+       "name": "Fel Cape",
        "q": 4,
-       "icon": "inv_misc_cape_16",
-       "src": "Onyxia (Onyxia's Lair)",
-       "delta": -8.9
+       "icon": "inv_misc_cape_01",
+       "src": "Crafted (Tailoring)",
+       "delta": -7.9
       }
      ]
     },
@@ -4758,7 +3578,7 @@
        "q": 4,
        "icon": "inv_chest_cloth_42",
        "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -0.9
+       "delta": -1.2
       },
       {
        "id": 278964,
@@ -4766,7 +3586,7 @@
        "q": 4,
        "icon": "inv_chest_cloth_17",
        "src": "Ravus and Darlissa (Barrow Deeps)",
-       "delta": -2.2
+       "delta": -2.5
       },
       {
        "id": 19682,
@@ -4774,7 +3594,7 @@
        "q": 3,
        "icon": "inv_chest_cloth_07",
        "src": "Crafted (Tailoring)",
-       "delta": -3.0
+       "delta": -2.8
       }
      ]
     },
@@ -4794,15 +3614,7 @@
        "q": 4,
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
-       "delta": -3.3
-      },
-      {
-       "id": 278210,
-       "name": "Moonwake Bands",
-       "q": 4,
-       "icon": "inv_bracer_07",
-       "src": "Bandalar (Hyjal Summit)",
-       "delta": -3.9
+       "delta": -3.6
       },
       {
        "id": 19596,
@@ -4811,6 +3623,14 @@
        "icon": "inv_bracer_13",
        "src": "Vendor: Illiyana Moonblaze",
        "delta": -4.7
+      },
+      {
+       "id": 278210,
+       "name": "Moonwake Bands",
+       "q": 4,
+       "icon": "inv_bracer_07",
+       "src": "Bandalar (Hyjal Summit)",
+       "delta": -4.1
       }
      ]
     },
@@ -4838,7 +3658,1187 @@
        "q": 4,
        "icon": "inv_gauntlets_16",
        "src": "Old Gloomlurker (Hyjal Summit)",
-       "delta": -7.8
+       "delta": -8.2
+      },
+      {
+       "id": 18407,
+       "name": "Felcloth Gloves",
+       "q": 3,
+       "icon": "inv_gauntlets_19",
+       "src": "Crafted (Tailoring)",
+       "delta": -10.9
+      }
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "q": 4,
+     "icon": "inv_belt_31",
+     "kind": "crafted",
+     "src": "Crafted (Tailoring)",
+     "next": [
+      {
+       "id": 278428,
+       "name": "Cincture of Possession",
+       "q": 4,
+       "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
+       "src": "Gharalis the Abyssal (Hyjal Summit)",
+       "delta": -4.6
+      },
+      {
+       "id": 20047,
+       "name": "Highlander's Cloth Girdle",
+       "q": 3,
+       "icon": "inv_belt_17",
+       "src": "The League of Arathor Revered",
+       "delta": -5.5
+      },
+      {
+       "id": 278986,
+       "name": "Defiance Waistcord",
+       "q": 4,
+       "icon": "inv_belt_29",
+       "src": "Umbrinoth, The Barrow Deeps",
+       "delta": -5.8
+      }
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 279495,
+     "name": "Leggings of Overwhelming Power",
+     "q": 4,
+     "icon": "inv_pants_cloth_18",
+     "kind": "raid",
+     "src": "Well of Sorrow (Barrow Deeps)",
+     "ench": "Arcanum of Focus",
+     "next": [
+      {
+       "id": 278934,
+       "name": "Dreadspun Legwraps",
+       "q": 4,
+       "icon": "inv_pants_13",
+       "src": "Khalith the Dreadspinner (Barrow Deeps)",
+       "delta": -11.3
+      },
+      {
+       "id": 278970,
+       "name": "Legwraps of Gathering Flame",
+       "q": 4,
+       "icon": "inv_pants_11",
+       "src": "Umbrinoth (Barrow Deeps)",
+       "delta": -12.3
+      },
+      {
+       "id": 19683,
+       "name": "Bloodvine Leggings",
+       "q": 3,
+       "icon": "inv_pants_cloth_14",
+       "src": "Crafted (Tailoring)",
+       "delta": -12.5
+      }
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278463,
+     "name": "Shriekstep Slippers",
+     "q": 4,
+     "icon": "inv_boots_cloth_10",
+     "kind": "raid",
+     "src": "Kathris the Haunted (Hyjal Summit)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 278501,
+       "name": "Blackthorne Boots",
+       "q": 4,
+       "icon": "inv_boots_cloth_11",
+       "src": "Elder Minderel (Hyjal Summit)",
+       "delta": -11.2
+      },
+      {
+       "id": 19684,
+       "name": "Bloodvine Boots",
+       "q": 3,
+       "icon": "inv_boots_cloth_02",
+       "src": "Crafted (Tailoring)",
+       "delta": -12.4
+      },
+      {
+       "id": 17607,
+       "name": "Marshal's Satin Sandals",
+       "q": 4,
+       "icon": "inv_boots_07",
+       "src": "Vendor: Sergeant Major Clate",
+       "delta": -16.0
+      }
+     ]
+    },
+    {
+     "slot": "finger1",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "q": 4,
+     "icon": "inv_jewelry_ring_16",
+     "kind": "raid",
+     "src": "Sonya Darkhallow (Barrow Deeps)",
+     "next": [
+      {
+       "id": 278395,
+       "name": "Band of the Bound Wyrm",
+       "q": 4,
+       "icon": "inv_jewelry_ring_41",
+       "src": "Nythus the Dreambound (Hyjal Summit)",
+       "delta": -6.2
+      },
+      {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -6.9
+      },
+      {
+       "id": 275977,
+       "name": "Watcher's Signet of Brilliance",
+       "q": 4,
+       "icon": "inv_jewelry_ring_09",
+       "src": "The Watchers Revered",
+       "delta": -7.0
+      }
+     ]
+    },
+    {
+     "slot": "finger2",
+     "id": 275982,
+     "name": "Warden's Signet of Brilliance",
+     "q": 4,
+     "icon": "inv_jewelry_ring_09",
+     "kind": "rep",
+     "src": "The Watchers Exalted",
+     "next": [
+      {
+       "id": 275977,
+       "name": "Watcher's Signet of Brilliance",
+       "q": 4,
+       "icon": "inv_jewelry_ring_09",
+       "src": "The Watchers Revered",
+       "delta": -1.9
+      },
+      {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -4.0
+      },
+      {
+       "id": 22433,
+       "name": "Don Mauricio's Band of Domination",
+       "q": 3,
+       "icon": "inv_jewelry_ring_16",
+       "src": "Darkmaster Gandling (Scholomance)",
+       "delta": -4.7
+      }
+     ]
+    },
+    {
+     "slot": "trinket1",
+     "id": 270276,
+     "name": "Cleansed Vilebranch Icon",
+     "q": 2,
+     "icon": "inv_misc_coin_08",
+     "kind": "quest",
+     "src": "Quest: Saving Sharpbeak",
+     "next": [
+      {
+       "id": 272438,
+       "name": "Weakness Analyzer",
+       "q": 3,
+       "icon": "inv_misc_blizzcon09_graphicscard",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -5.1
+      },
+      {
+       "id": 13968,
+       "name": "Eye of the Beast",
+       "q": 3,
+       "icon": "inv_jewelry_talisman_08",
+       "src": "Quest: For The Horde!",
+       "delta": -8.4
+      },
+      {
+       "id": 278304,
+       "name": "Prism of Duality",
+       "q": 4,
+       "icon": "ability_druid_eclipse",
+       "src": "Anara Chillwind (Hyjal Summit)",
+       "delta": -8.8
+      }
+     ]
+    },
+    {
+     "slot": "trinket2",
+     "id": 21565,
+     "name": "Rune of Perfection",
+     "q": 3,
+     "icon": "inv_misc_rune_05",
+     "kind": "vendor",
+     "src": "Vendor: Illiyana Moonblaze",
+     "next": [
+      {
+       "id": 272438,
+       "name": "Weakness Analyzer",
+       "q": 3,
+       "icon": "inv_misc_blizzcon09_graphicscard",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -4.7
+      },
+      {
+       "id": 278304,
+       "name": "Prism of Duality",
+       "q": 4,
+       "icon": "ability_druid_eclipse",
+       "src": "Anara Chillwind (Hyjal Summit)",
+       "delta": -5.0
+      }
+     ]
+    },
+    {
+     "slot": "main_hand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "q": 4,
+     "icon": "inv_staff_2h_raidhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Kathris the Haunted (Hyjal Summit)",
+     "ench": "Enchant 2H Weapon - Spellblasting",
+     "next": [
+      {
+       "id": 228166,
+       "name": "Key to the Kingdom",
+       "q": 4,
+       "icon": "inv_misc_key_15",
+       "src": "Onyxia (Onyxia's Lair)",
+       "delta": -4.8
+      },
+      {
+       "id": 20069,
+       "name": "Ironbark Staff",
+       "q": 4,
+       "icon": "inv_wand_04",
+       "src": "The League of Arathor Exalted",
+       "delta": -10.5
+      },
+      {
+       "id": 278671,
+       "name": "Parallax",
+       "q": 4,
+       "icon": "inv_staff_04",
+       "src": "Del'lynar Songwood (Barrow Deeps)",
+       "delta": -19.9
+      }
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278226,
+     "name": "Wand of Forgotten Wails",
+     "q": 4,
+     "icon": "inv_wand_1h_raidhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Old Gloomlurker (Hyjal Summit)",
+     "next": [
+      {
+       "id": 278667,
+       "name": "Sorrow's Reflection",
+       "q": 4,
+       "icon": "inv_wand_1h_raidbarrowc60_d_01",
+       "src": "Well of Sorrow (Barrow Deeps)",
+       "delta": -0.4
+      },
+      {
+       "id": 13396,
+       "name": "Skul's Ghastly Touch",
+       "q": 3,
+       "icon": "inv_misc_bone_elfskull_01",
+       "src": "Skul (Stratholme (Live))",
+       "delta": -1.4
+      },
+      {
+       "id": 13938,
+       "name": "Bonecreeper Stylus",
+       "q": 3,
+       "icon": "inv_misc_bone_taurenskull_01",
+       "src": "Darkmaster Gandling (Scholomance)",
+       "delta": -2.1
+      }
+     ]
+    }
+   ],
+   "raw": {
+    "head": "crown_of_the_hollow_queen + arcanum_of_focus",
+    "neck": "shockseed_amulet + necklace_spell_power",
+    "shoulder": "deepburn_mantle",
+    "back": "decayers_drape",
+    "chest": "vest_of_unshackled_beasts + mystic_rugged_armor_kit",
+    "wrist": "bracers_of_the_unmade_king + bracer_greater_spellpower",
+    "hands": "gloves_of_distant_self + mystic_rugged_armor_kit",
+    "waist": "belt_of_the_archmage",
+    "legs": "leggings_of_overwhelming_power + arcanum_of_focus",
+    "feet": "shriekstep_slippers + mystic_rugged_armor_kit",
+    "finger1": "signet_of_darkhallow",
+    "finger2": "brilliant_watchers_signet_ilvl65",
+    "trinket1": "cleansed_vilebranch_icon",
+    "trinket2": "rune_of_perfection",
+    "main_hand": "soulrip_staff + enchant_2h_weapon_spellblasting",
+    "ranged": "wand_of_forgotten_wails"
+   }
+  },
+  {
+   "key": "race_dwarf",
+   "label": "Raid BiS, Dwarf",
+   "why": "The raid BiS search for a Dwarf priest (racials, and faction-only items).",
+   "dps": 1050.4,
+   "pieces": [],
+   "race": "dwarf",
+   "hyjal": true,
+   "preraid": false,
+   "rows": [
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "q": 4,
+     "icon": "inv_helmet_27",
+     "kind": "raid",
+     "src": "Chillhowl (Barrow Deeps)",
+     "ench": "Arcanum of Focus",
+     "next": [
+      {
+       "id": 278280,
+       "name": "Tempestwing Circlet",
+       "q": 4,
+       "icon": "inv_helmet_32",
+       "src": "Sylvestris Dusksong (Hyjal Summit)",
+       "delta": -0.2
+      },
+      {
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision",
+       "q": 4,
+       "icon": "inv_helmet_38",
+       "src": "Ancient of Decay (Hyjal Summit)",
+       "delta": -2.6
+      },
+      {
+       "id": 226957,
+       "name": "Virtuous Cowl",
+       "q": 4,
+       "icon": "inv_crown_01",
+       "src": "Vendor: Mokvar",
+       "delta": -2.7
+      }
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "q": 4,
+     "icon": "inv_jewelry_necklace_16",
+     "kind": "raid",
+     "src": "Sylvestris Dusksong (Hyjal Summit)",
+     "ench": "Enchant Necklace - Spell Power",
+     "next": [
+      {
+       "id": 278495,
+       "name": "King's Covenant",
+       "q": 4,
+       "icon": "inv_jewelry_amulet_02",
+       "src": "The Wild King (Hyjal Summit)",
+       "delta": -0.5
+      },
+      {
+       "id": 19426,
+       "name": "Orb of the Darkmoon",
+       "q": 4,
+       "icon": "inv_jewelry_necklace_16",
+       "src": "Quest: 1200 Tickets - Orb of the Darkmoon",
+       "delta": -9.0
+      },
+      {
+       "id": 23125,
+       "name": "Chains of the Lich",
+       "q": 3,
+       "icon": "inv_belt_18",
+       "src": "Balzaphon, Stratholme",
+       "delta": -8.8
+      }
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "q": 4,
+     "icon": "inv_shoulder_03",
+     "kind": "raid",
+     "src": "Umbrinoth (Barrow Deeps)",
+     "next": [
+      {
+       "id": 278441,
+       "name": "Dreamless Sky Epaulets",
+       "q": 4,
+       "icon": "inv_shoulder_18",
+       "src": "Nythus the Dreambound (Hyjal Summit)",
+       "delta": -9.4
+      },
+      {
+       "id": 19050,
+       "name": "Mantle of the Timbermaw",
+       "q": 3,
+       "icon": "inv_shoulder_19",
+       "src": "Crafted (Tailoring)",
+       "delta": -10.3
+      },
+      {
+       "id": 278263,
+       "name": "Spritewing Mantle",
+       "q": 4,
+       "icon": "inv_shoulder_05",
+       "src": "Time-Lost Battalion (Hyjal Summit)",
+       "delta": -12.1
+      }
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "q": 4,
+     "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Ancient of Decay (Hyjal Summit)",
+     "next": [
+      {
+       "id": 278539,
+       "name": "Astral Veil",
+       "q": 4,
+       "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
+       "src": "Time-Lost Battalion (Hyjal Summit)",
+       "delta": -3.5
+      },
+      {
+       "id": 279269,
+       "name": "Fel Cape",
+       "q": 4,
+       "icon": "inv_misc_cape_01",
+       "src": "Crafted (Tailoring)",
+       "delta": -5.0
+      },
+      {
+       "id": 272411,
+       "name": "Arcanoweave Cloak",
+       "q": 3,
+       "icon": "inv_misc_cape_05",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -6.4
+      }
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "q": 4,
+     "icon": "inv_chest_cloth_01",
+     "kind": "raid",
+     "src": "Elder Minderel (Hyjal Summit)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 278236,
+       "name": "Robe of Withered Boughs",
+       "q": 4,
+       "icon": "inv_chest_cloth_42",
+       "src": "Ancient of Decay (Hyjal Summit)",
+       "delta": -1.3
+      },
+      {
+       "id": 21183,
+       "name": "Earthpower Vest",
+       "q": 3,
+       "icon": "inv_chest_cloth_06",
+       "src": "Quest: Veteran's Battlegear",
+       "delta": -2.2
+      },
+      {
+       "id": 19682,
+       "name": "Bloodvine Vest",
+       "q": 3,
+       "icon": "inv_chest_cloth_07",
+       "src": "Crafted (Tailoring)",
+       "delta": -3.2
+      }
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "q": 4,
+     "icon": "inv_bracer_cloth_raidmagehyjalc60_d_01",
+     "kind": "raid",
+     "src": "The Wild King (Hyjal Summit)",
+     "ench": "Enchant Bracer - Greater Spellpower",
+     "next": [
+      {
+       "id": 19596,
+       "name": "Dryad's Wrist Bindings",
+       "q": 4,
+       "icon": "inv_bracer_13",
+       "src": "Vendor: Illiyana Moonblaze",
+       "delta": -4.3
+      },
+      {
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings",
+       "q": 4,
+       "icon": "inv_bracer_13",
+       "src": "Vendor: Illiyana Moonblaze",
+       "delta": -3.0
+      },
+      {
+       "id": 278210,
+       "name": "Moonwake Bands",
+       "q": 4,
+       "icon": "inv_bracer_07",
+       "src": "Bandalar (Hyjal Summit)",
+       "delta": -4.2
+      }
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "q": 4,
+     "icon": "inv_gauntlets_20",
+     "kind": "raid",
+     "src": "Del'lynar Songwood (Barrow Deeps)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 14146,
+       "name": "Gloves of Spell Mastery",
+       "q": 4,
+       "icon": "inv_gauntlets_06",
+       "src": "Crafted (Tailoring)",
+       "delta": -6.9
+      },
+      {
+       "id": 278413,
+       "name": "Mirewoven Mitts",
+       "q": 4,
+       "icon": "inv_gauntlets_16",
+       "src": "Old Gloomlurker (Hyjal Summit)",
+       "delta": -8.6
+      },
+      {
+       "id": 18407,
+       "name": "Felcloth Gloves",
+       "q": 3,
+       "icon": "inv_gauntlets_19",
+       "src": "Crafted (Tailoring)",
+       "delta": -11.2
+      }
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "q": 4,
+     "icon": "inv_belt_31",
+     "kind": "crafted",
+     "src": "Crafted (Tailoring)",
+     "next": [
+      {
+       "id": 278428,
+       "name": "Cincture of Possession",
+       "q": 4,
+       "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
+       "src": "Gharalis the Abyssal (Hyjal Summit)",
+       "delta": -4.9
+      },
+      {
+       "id": 20047,
+       "name": "Highlander's Cloth Girdle",
+       "q": 3,
+       "icon": "inv_belt_17",
+       "src": "The League of Arathor Revered",
+       "delta": -5.6
+      },
+      {
+       "id": 278986,
+       "name": "Defiance Waistcord",
+       "q": 4,
+       "icon": "inv_belt_29",
+       "src": "Umbrinoth, The Barrow Deeps",
+       "delta": -6.0
+      }
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 279495,
+     "name": "Leggings of Overwhelming Power",
+     "q": 4,
+     "icon": "inv_pants_cloth_18",
+     "kind": "raid",
+     "src": "Well of Sorrow (Barrow Deeps)",
+     "ench": "Arcanum of Focus",
+     "next": [
+      {
+       "id": 278970,
+       "name": "Legwraps of Gathering Flame",
+       "q": 4,
+       "icon": "inv_pants_11",
+       "src": "Umbrinoth (Barrow Deeps)",
+       "delta": -10.9
+      },
+      {
+       "id": 278934,
+       "name": "Dreadspun Legwraps",
+       "q": 4,
+       "icon": "inv_pants_13",
+       "src": "Khalith the Dreadspinner (Barrow Deeps)",
+       "delta": -11.1
+      },
+      {
+       "id": 19683,
+       "name": "Bloodvine Leggings",
+       "q": 3,
+       "icon": "inv_pants_cloth_14",
+       "src": "Crafted (Tailoring)",
+       "delta": -12.2
+      }
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278463,
+     "name": "Shriekstep Slippers",
+     "q": 4,
+     "icon": "inv_boots_cloth_10",
+     "kind": "raid",
+     "src": "Kathris the Haunted (Hyjal Summit)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 278501,
+       "name": "Blackthorne Boots",
+       "q": 4,
+       "icon": "inv_boots_cloth_11",
+       "src": "Elder Minderel (Hyjal Summit)",
+       "delta": -8.3
+      },
+      {
+       "id": 17607,
+       "name": "Marshal's Satin Sandals",
+       "q": 4,
+       "icon": "inv_boots_07",
+       "src": "Vendor: Sergeant Major Clate",
+       "delta": -13.5
+      },
+      {
+       "id": 19684,
+       "name": "Bloodvine Boots",
+       "q": 3,
+       "icon": "inv_boots_cloth_02",
+       "src": "Crafted (Tailoring)",
+       "delta": -12.3
+      }
+     ]
+    },
+    {
+     "slot": "finger1",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "q": 4,
+     "icon": "inv_jewelry_ring_16",
+     "kind": "raid",
+     "src": "Sonya Darkhallow (Barrow Deeps)",
+     "next": [
+      {
+       "id": 275977,
+       "name": "Watcher's Signet of Brilliance",
+       "q": 4,
+       "icon": "inv_jewelry_ring_09",
+       "src": "The Watchers Revered",
+       "delta": -4.3
+      },
+      {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -4.7
+      },
+      {
+       "id": 12543,
+       "name": "Songstone of Ironforge",
+       "q": 3,
+       "icon": "inv_jewelry_ring_05",
+       "src": "Quest: The Princess's Surprise",
+       "delta": -6.0
+      }
+     ]
+    },
+    {
+     "slot": "finger2",
+     "id": 275982,
+     "name": "Warden's Signet of Brilliance",
+     "q": 4,
+     "icon": "inv_jewelry_ring_09",
+     "kind": "rep",
+     "src": "The Watchers Exalted",
+     "next": [
+      {
+       "id": 275977,
+       "name": "Watcher's Signet of Brilliance",
+       "q": 4,
+       "icon": "inv_jewelry_ring_09",
+       "src": "The Watchers Revered",
+       "delta": -2.3
+      },
+      {
+       "id": 12543,
+       "name": "Songstone of Ironforge",
+       "q": 3,
+       "icon": "inv_jewelry_ring_05",
+       "src": "Quest: The Princess's Surprise",
+       "delta": -5.0
+      },
+      {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -3.8
+      }
+     ]
+    },
+    {
+     "slot": "trinket1",
+     "id": 270276,
+     "name": "Cleansed Vilebranch Icon",
+     "q": 2,
+     "icon": "inv_misc_coin_08",
+     "kind": "quest",
+     "src": "Quest: Saving Sharpbeak",
+     "next": [
+      {
+       "id": 272438,
+       "name": "Weakness Analyzer",
+       "q": 3,
+       "icon": "inv_misc_blizzcon09_graphicscard",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -5.5
+      },
+      {
+       "id": 278304,
+       "name": "Prism of Duality",
+       "q": 4,
+       "icon": "ability_druid_eclipse",
+       "src": "Anara Chillwind (Hyjal Summit)",
+       "delta": -9.0
+      },
+      {
+       "id": 13968,
+       "name": "Eye of the Beast",
+       "q": 3,
+       "icon": "inv_jewelry_talisman_08",
+       "src": "Quest: For The Horde!",
+       "delta": -8.8
+      }
+     ]
+    },
+    {
+     "slot": "trinket2",
+     "id": 21565,
+     "name": "Rune of Perfection",
+     "q": 3,
+     "icon": "inv_misc_rune_05",
+     "kind": "vendor",
+     "src": "Vendor: Illiyana Moonblaze",
+     "next": [
+      {
+       "id": 272438,
+       "name": "Weakness Analyzer",
+       "q": 3,
+       "icon": "inv_misc_blizzcon09_graphicscard",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -2.2
+      },
+      {
+       "id": 13968,
+       "name": "Eye of the Beast",
+       "q": 3,
+       "icon": "inv_jewelry_talisman_08",
+       "src": "Quest: For The Horde!",
+       "delta": -5.2
+      }
+     ]
+    },
+    {
+     "slot": "main_hand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "q": 4,
+     "icon": "inv_staff_2h_raidhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Kathris the Haunted (Hyjal Summit)",
+     "ench": "Enchant 2H Weapon - Spellblasting",
+     "next": [
+      {
+       "id": 228166,
+       "name": "Key to the Kingdom",
+       "q": 4,
+       "icon": "inv_misc_key_15",
+       "src": "Onyxia (Onyxia's Lair)",
+       "delta": -4.8
+      },
+      {
+       "id": 20069,
+       "name": "Ironbark Staff",
+       "q": 4,
+       "icon": "inv_wand_04",
+       "src": "The League of Arathor Exalted",
+       "delta": -11.1
+      },
+      {
+       "id": 278671,
+       "name": "Parallax",
+       "q": 4,
+       "icon": "inv_staff_04",
+       "src": "Del'lynar Songwood (Barrow Deeps)",
+       "delta": -20.2
+      }
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278226,
+     "name": "Wand of Forgotten Wails",
+     "q": 4,
+     "icon": "inv_wand_1h_raidhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Old Gloomlurker (Hyjal Summit)",
+     "next": [
+      {
+       "id": 13396,
+       "name": "Skul's Ghastly Touch",
+       "q": 3,
+       "icon": "inv_misc_bone_elfskull_01",
+       "src": "Skul (Stratholme (Live))",
+       "delta": -1.5
+      },
+      {
+       "id": 278667,
+       "name": "Sorrow's Reflection",
+       "q": 4,
+       "icon": "inv_wand_1h_raidbarrowc60_d_01",
+       "src": "Well of Sorrow (Barrow Deeps)",
+       "delta": -0.7
+      },
+      {
+       "id": 13938,
+       "name": "Bonecreeper Stylus",
+       "q": 3,
+       "icon": "inv_misc_bone_taurenskull_01",
+       "src": "Darkmaster Gandling (Scholomance)",
+       "delta": -2.5
+      }
+     ]
+    }
+   ],
+   "raw": {
+    "head": "crown_of_the_hollow_queen + arcanum_of_focus",
+    "neck": "shockseed_amulet + necklace_spell_power",
+    "shoulder": "deepburn_mantle",
+    "back": "decayers_drape",
+    "chest": "vest_of_unshackled_beasts + mystic_rugged_armor_kit",
+    "wrist": "bracers_of_the_unmade_king + bracer_greater_spellpower",
+    "hands": "gloves_of_distant_self + mystic_rugged_armor_kit",
+    "waist": "belt_of_the_archmage",
+    "legs": "leggings_of_overwhelming_power + arcanum_of_focus",
+    "feet": "shriekstep_slippers + mystic_rugged_armor_kit",
+    "finger1": "signet_of_darkhallow",
+    "finger2": "brilliant_watchers_signet_ilvl65",
+    "trinket1": "cleansed_vilebranch_icon",
+    "trinket2": "rune_of_perfection",
+    "main_hand": "soulrip_staff + enchant_2h_weapon_spellblasting",
+    "ranged": "wand_of_forgotten_wails"
+   }
+  },
+  {
+   "key": "race_night_elf",
+   "label": "Raid BiS, Night Elf",
+   "why": "The raid BiS search for a Night Elf priest (racials, and faction-only items).",
+   "dps": 1053.9,
+   "pieces": [],
+   "race": "night_elf",
+   "hyjal": true,
+   "preraid": false,
+   "rows": [
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "q": 4,
+     "icon": "inv_helmet_27",
+     "kind": "raid",
+     "src": "Chillhowl (Barrow Deeps)",
+     "ench": "Arcanum of Focus",
+     "next": [
+      {
+       "id": 278280,
+       "name": "Tempestwing Circlet",
+       "q": 4,
+       "icon": "inv_helmet_32",
+       "src": "Sylvestris Dusksong (Hyjal Summit)",
+       "delta": -1.5
+      },
+      {
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision",
+       "q": 4,
+       "icon": "inv_helmet_38",
+       "src": "Ancient of Decay (Hyjal Summit)",
+       "delta": -3.0
+      },
+      {
+       "id": 226957,
+       "name": "Virtuous Cowl",
+       "q": 4,
+       "icon": "inv_crown_01",
+       "src": "Vendor: Mokvar",
+       "delta": -3.1
+      }
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278495,
+     "name": "King's Covenant",
+     "q": 4,
+     "icon": "inv_jewelry_amulet_02",
+     "kind": "raid",
+     "src": "The Wild King (Hyjal Summit)",
+     "ench": "Enchant Necklace - Spell Power",
+     "next": [
+      {
+       "id": 278546,
+       "name": "Shockseed Amulet",
+       "q": 4,
+       "icon": "inv_jewelry_necklace_16",
+       "src": "Sylvestris Dusksong (Hyjal Summit)",
+       "delta": -0.5
+      },
+      {
+       "id": 23125,
+       "name": "Chains of the Lich",
+       "q": 3,
+       "icon": "inv_belt_18",
+       "src": "Balzaphon, Stratholme",
+       "delta": -8.8
+      },
+      {
+       "id": 279498,
+       "name": "Locket of Forbidden Love",
+       "q": 4,
+       "icon": "inv_jewelry_necklace_05",
+       "src": "Ravus and Darlissa (Barrow Deeps)",
+       "delta": -9.6
+      }
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "q": 4,
+     "icon": "inv_shoulder_03",
+     "kind": "raid",
+     "src": "Umbrinoth (Barrow Deeps)",
+     "next": [
+      {
+       "id": 278441,
+       "name": "Dreamless Sky Epaulets",
+       "q": 4,
+       "icon": "inv_shoulder_18",
+       "src": "Nythus the Dreambound (Hyjal Summit)",
+       "delta": -9.3
+      },
+      {
+       "id": 19050,
+       "name": "Mantle of the Timbermaw",
+       "q": 3,
+       "icon": "inv_shoulder_19",
+       "src": "Crafted (Tailoring)",
+       "delta": -11.1
+      },
+      {
+       "id": 226955,
+       "name": "Virtuous Epaulets",
+       "q": 3,
+       "icon": "inv_shoulder_02",
+       "src": "Vendor: Mokvar",
+       "delta": -13.1
+      }
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "q": 4,
+     "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Ancient of Decay (Hyjal Summit)",
+     "next": [
+      {
+       "id": 278539,
+       "name": "Astral Veil",
+       "q": 4,
+       "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
+       "src": "Time-Lost Battalion (Hyjal Summit)",
+       "delta": -4.2
+      },
+      {
+       "id": 272411,
+       "name": "Arcanoweave Cloak",
+       "q": 3,
+       "icon": "inv_misc_cape_05",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -6.5
+      },
+      {
+       "id": 279269,
+       "name": "Fel Cape",
+       "q": 4,
+       "icon": "inv_misc_cape_01",
+       "src": "Crafted (Tailoring)",
+       "delta": -6.5
+      }
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "q": 4,
+     "icon": "inv_chest_cloth_01",
+     "kind": "raid",
+     "src": "Elder Minderel (Hyjal Summit)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 278236,
+       "name": "Robe of Withered Boughs",
+       "q": 4,
+       "icon": "inv_chest_cloth_42",
+       "src": "Ancient of Decay (Hyjal Summit)",
+       "delta": -1.9
+      },
+      {
+       "id": 278964,
+       "name": "Darlissa's Embrace",
+       "q": 4,
+       "icon": "inv_chest_cloth_17",
+       "src": "Ravus and Darlissa (Barrow Deeps)",
+       "delta": -2.7
+      },
+      {
+       "id": 19682,
+       "name": "Bloodvine Vest",
+       "q": 3,
+       "icon": "inv_chest_cloth_07",
+       "src": "Crafted (Tailoring)",
+       "delta": -3.1
+      }
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "q": 4,
+     "icon": "inv_bracer_cloth_raidmagehyjalc60_d_01",
+     "kind": "raid",
+     "src": "The Wild King (Hyjal Summit)",
+     "ench": "Enchant Bracer - Greater Spellpower",
+     "next": [
+      {
+       "id": 278210,
+       "name": "Moonwake Bands",
+       "q": 4,
+       "icon": "inv_bracer_07",
+       "src": "Bandalar (Hyjal Summit)",
+       "delta": -4.5
+      },
+      {
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings",
+       "q": 4,
+       "icon": "inv_bracer_13",
+       "src": "Vendor: Illiyana Moonblaze",
+       "delta": -3.0
+      },
+      {
+       "id": 19596,
+       "name": "Dryad's Wrist Bindings",
+       "q": 4,
+       "icon": "inv_bracer_13",
+       "src": "Vendor: Illiyana Moonblaze",
+       "delta": -4.5
+      }
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "q": 4,
+     "icon": "inv_gauntlets_20",
+     "kind": "raid",
+     "src": "Del'lynar Songwood (Barrow Deeps)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 14146,
+       "name": "Gloves of Spell Mastery",
+       "q": 4,
+       "icon": "inv_gauntlets_06",
+       "src": "Crafted (Tailoring)",
+       "delta": -7.0
+      },
+      {
+       "id": 278413,
+       "name": "Mirewoven Mitts",
+       "q": 4,
+       "icon": "inv_gauntlets_16",
+       "src": "Old Gloomlurker (Hyjal Summit)",
+       "delta": -8.5
       },
       {
        "id": 18407,
@@ -4865,7 +4865,7 @@
        "q": 4,
        "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
        "src": "Gharalis the Abyssal (Hyjal Summit)",
-       "delta": -4.4
+       "delta": -4.8
       },
       {
        "id": 20047,
@@ -4873,7 +4873,7 @@
        "q": 3,
        "icon": "inv_belt_17",
        "src": "The League of Arathor Revered",
-       "delta": -5.6
+       "delta": -5.5
       },
       {
        "id": 278986,
@@ -4901,7 +4901,15 @@
        "q": 4,
        "icon": "inv_pants_13",
        "src": "Khalith the Dreadspinner (Barrow Deeps)",
-       "delta": -10.9
+       "delta": -11.3
+      },
+      {
+       "id": 278389,
+       "name": "Wildweave Pants",
+       "q": 4,
+       "icon": "inv_pants_07",
+       "src": "Tracker Stillwind (Hyjal Summit)",
+       "delta": -13.9
       },
       {
        "id": 19683,
@@ -4909,7 +4917,589 @@
        "q": 3,
        "icon": "inv_pants_cloth_14",
        "src": "Crafted (Tailoring)",
-       "delta": -12.4
+       "delta": -12.8
+      }
+     ]
+    },
+    {
+     "slot": "feet",
+     "id": 278463,
+     "name": "Shriekstep Slippers",
+     "q": 4,
+     "icon": "inv_boots_cloth_10",
+     "kind": "raid",
+     "src": "Kathris the Haunted (Hyjal Summit)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 19684,
+       "name": "Bloodvine Boots",
+       "q": 3,
+       "icon": "inv_boots_cloth_02",
+       "src": "Crafted (Tailoring)",
+       "delta": -12.2
+      },
+      {
+       "id": 278501,
+       "name": "Blackthorne Boots",
+       "q": 4,
+       "icon": "inv_boots_cloth_11",
+       "src": "Elder Minderel (Hyjal Summit)",
+       "delta": -9.3
+      },
+      {
+       "id": 17607,
+       "name": "Marshal's Satin Sandals",
+       "q": 4,
+       "icon": "inv_boots_07",
+       "src": "Vendor: Sergeant Major Clate",
+       "delta": -15.0
+      }
+     ]
+    },
+    {
+     "slot": "finger1",
+     "id": 278981,
+     "name": "Signet of Darkhallow",
+     "q": 4,
+     "icon": "inv_jewelry_ring_16",
+     "kind": "raid",
+     "src": "Sonya Darkhallow (Barrow Deeps)",
+     "next": [
+      {
+       "id": 278395,
+       "name": "Band of the Bound Wyrm",
+       "q": 4,
+       "icon": "inv_jewelry_ring_41",
+       "src": "Nythus the Dreambound (Hyjal Summit)",
+       "delta": -6.4
+      },
+      {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -4.7
+      },
+      {
+       "id": 275977,
+       "name": "Watcher's Signet of Brilliance",
+       "q": 4,
+       "icon": "inv_jewelry_ring_09",
+       "src": "The Watchers Revered",
+       "delta": -5.3
+      }
+     ]
+    },
+    {
+     "slot": "finger2",
+     "id": 275982,
+     "name": "Warden's Signet of Brilliance",
+     "q": 4,
+     "icon": "inv_jewelry_ring_09",
+     "kind": "rep",
+     "src": "The Watchers Exalted",
+     "next": [
+      {
+       "id": 275977,
+       "name": "Watcher's Signet of Brilliance",
+       "q": 4,
+       "icon": "inv_jewelry_ring_09",
+       "src": "The Watchers Revered",
+       "delta": -1.9
+      },
+      {
+       "id": 21563,
+       "name": "Don Rodrigo's Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_34",
+       "src": "Vendor: Gaelden Hammersmith",
+       "delta": -3.6
+      },
+      {
+       "id": 22433,
+       "name": "Don Mauricio's Band of Domination",
+       "q": 3,
+       "icon": "inv_jewelry_ring_16",
+       "src": "Darkmaster Gandling (Scholomance)",
+       "delta": -4.5
+      }
+     ]
+    },
+    {
+     "slot": "trinket1",
+     "id": 270276,
+     "name": "Cleansed Vilebranch Icon",
+     "q": 2,
+     "icon": "inv_misc_coin_08",
+     "kind": "quest",
+     "src": "Quest: Saving Sharpbeak",
+     "next": [
+      {
+       "id": 272438,
+       "name": "Weakness Analyzer",
+       "q": 3,
+       "icon": "inv_misc_blizzcon09_graphicscard",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -6.1
+      },
+      {
+       "id": 13968,
+       "name": "Eye of the Beast",
+       "q": 3,
+       "icon": "inv_jewelry_talisman_08",
+       "src": "Quest: For The Horde!",
+       "delta": -8.3
+      },
+      {
+       "id": 278304,
+       "name": "Prism of Duality",
+       "q": 4,
+       "icon": "ability_druid_eclipse",
+       "src": "Anara Chillwind (Hyjal Summit)",
+       "delta": -9.2
+      }
+     ]
+    },
+    {
+     "slot": "trinket2",
+     "id": 21565,
+     "name": "Rune of Perfection",
+     "q": 3,
+     "icon": "inv_misc_rune_05",
+     "kind": "vendor",
+     "src": "Vendor: Illiyana Moonblaze",
+     "next": [
+      {
+       "id": 272438,
+       "name": "Weakness Analyzer",
+       "q": 3,
+       "icon": "inv_misc_blizzcon09_graphicscard",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -4.3
+      },
+      {
+       "id": 278304,
+       "name": "Prism of Duality",
+       "q": 4,
+       "icon": "ability_druid_eclipse",
+       "src": "Anara Chillwind (Hyjal Summit)",
+       "delta": -5.1
+      }
+     ]
+    },
+    {
+     "slot": "main_hand",
+     "id": 278229,
+     "name": "Soulrip Staff",
+     "q": 4,
+     "icon": "inv_staff_2h_raidhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Kathris the Haunted (Hyjal Summit)",
+     "ench": "Enchant 2H Weapon - Spellblasting",
+     "next": [
+      {
+       "id": 228166,
+       "name": "Key to the Kingdom",
+       "q": 4,
+       "icon": "inv_misc_key_15",
+       "src": "Onyxia (Onyxia's Lair)",
+       "delta": -4.9
+      },
+      {
+       "id": 20069,
+       "name": "Ironbark Staff",
+       "q": 4,
+       "icon": "inv_wand_04",
+       "src": "The League of Arathor Exalted",
+       "delta": -10.4
+      },
+      {
+       "id": 278671,
+       "name": "Parallax",
+       "q": 4,
+       "icon": "inv_staff_04",
+       "src": "Del'lynar Songwood (Barrow Deeps)",
+       "delta": -20.1
+      }
+     ]
+    },
+    {
+     "slot": "ranged",
+     "id": 278226,
+     "name": "Wand of Forgotten Wails",
+     "q": 4,
+     "icon": "inv_wand_1h_raidhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Old Gloomlurker (Hyjal Summit)",
+     "next": [
+      {
+       "id": 13396,
+       "name": "Skul's Ghastly Touch",
+       "q": 3,
+       "icon": "inv_misc_bone_elfskull_01",
+       "src": "Skul (Stratholme (Live))",
+       "delta": -1.2
+      },
+      {
+       "id": 278667,
+       "name": "Sorrow's Reflection",
+       "q": 4,
+       "icon": "inv_wand_1h_raidbarrowc60_d_01",
+       "src": "Well of Sorrow (Barrow Deeps)",
+       "delta": -0.6
+      },
+      {
+       "id": 13938,
+       "name": "Bonecreeper Stylus",
+       "q": 3,
+       "icon": "inv_misc_bone_taurenskull_01",
+       "src": "Darkmaster Gandling (Scholomance)",
+       "delta": -2.6
+      }
+     ]
+    }
+   ],
+   "raw": {
+    "head": "crown_of_the_hollow_queen + arcanum_of_focus",
+    "neck": "kings_covenant + necklace_spell_power",
+    "shoulder": "deepburn_mantle",
+    "back": "decayers_drape",
+    "chest": "vest_of_unshackled_beasts + mystic_rugged_armor_kit",
+    "wrist": "bracers_of_the_unmade_king + bracer_greater_spellpower",
+    "hands": "gloves_of_distant_self + mystic_rugged_armor_kit",
+    "waist": "belt_of_the_archmage",
+    "legs": "leggings_of_overwhelming_power + arcanum_of_focus",
+    "feet": "shriekstep_slippers + mystic_rugged_armor_kit",
+    "finger1": "signet_of_darkhallow",
+    "finger2": "brilliant_watchers_signet_ilvl65",
+    "trinket1": "cleansed_vilebranch_icon",
+    "trinket2": "rune_of_perfection",
+    "main_hand": "soulrip_staff + enchant_2h_weapon_spellblasting",
+    "ranged": "wand_of_forgotten_wails"
+   }
+  },
+  {
+   "key": "race_gnome",
+   "label": "Raid BiS, Gnome",
+   "why": "The raid BiS search for a Gnome priest (racials, and faction-only items).",
+   "dps": 1053.9,
+   "pieces": [],
+   "race": "gnome",
+   "hyjal": true,
+   "preraid": false,
+   "rows": [
+    {
+     "slot": "head",
+     "id": 278615,
+     "name": "Crown of the Hollow Queen",
+     "q": 4,
+     "icon": "inv_helmet_27",
+     "kind": "raid",
+     "src": "Chillhowl (Barrow Deeps)",
+     "ench": "Arcanum of Focus",
+     "next": [
+      {
+       "id": 279484,
+       "name": "Shawl of the Seventh Vision",
+       "q": 4,
+       "icon": "inv_helmet_38",
+       "src": "Ancient of Decay (Hyjal Summit)",
+       "delta": -2.9
+      },
+      {
+       "id": 278280,
+       "name": "Tempestwing Circlet",
+       "q": 4,
+       "icon": "inv_helmet_32",
+       "src": "Sylvestris Dusksong (Hyjal Summit)",
+       "delta": -3.0
+      },
+      {
+       "id": 22267,
+       "name": "Spellweaver's Turban",
+       "q": 3,
+       "icon": "inv_helmet_62",
+       "src": "General Drakkisath (Upper Blackrock Spire)",
+       "delta": -5.4
+      }
+     ]
+    },
+    {
+     "slot": "neck",
+     "id": 278546,
+     "name": "Shockseed Amulet",
+     "q": 4,
+     "icon": "inv_jewelry_necklace_16",
+     "kind": "raid",
+     "src": "Sylvestris Dusksong (Hyjal Summit)",
+     "ench": "Enchant Necklace - Spell Power",
+     "next": [
+      {
+       "id": 278495,
+       "name": "King's Covenant",
+       "q": 4,
+       "icon": "inv_jewelry_amulet_02",
+       "src": "The Wild King (Hyjal Summit)",
+       "delta": -0.6
+      },
+      {
+       "id": 18691,
+       "name": "Dark Advisor's Pendant",
+       "q": 3,
+       "icon": "inv_jewelry_necklace_06",
+       "src": "Vectus (Scholomance)",
+       "delta": -8.8
+      },
+      {
+       "id": 278453,
+       "name": "Whisperchain Amulet",
+       "q": 4,
+       "icon": "inv_jewelry_necklace_04",
+       "src": "Kathris the Haunted (Hyjal Summit)",
+       "delta": -9.4
+      }
+     ]
+    },
+    {
+     "slot": "shoulder",
+     "id": 278946,
+     "name": "Deepburn Mantle",
+     "q": 4,
+     "icon": "inv_shoulder_03",
+     "kind": "raid",
+     "src": "Umbrinoth (Barrow Deeps)",
+     "next": [
+      {
+       "id": 278441,
+       "name": "Dreamless Sky Epaulets",
+       "q": 4,
+       "icon": "inv_shoulder_18",
+       "src": "Nythus the Dreambound (Hyjal Summit)",
+       "delta": -9.1
+      },
+      {
+       "id": 19050,
+       "name": "Mantle of the Timbermaw",
+       "q": 3,
+       "icon": "inv_shoulder_19",
+       "src": "Crafted (Tailoring)",
+       "delta": -13.2
+      },
+      {
+       "id": 226955,
+       "name": "Virtuous Epaulets",
+       "q": 3,
+       "icon": "inv_shoulder_02",
+       "src": "Vendor: Mokvar",
+       "delta": -13.3
+      }
+     ]
+    },
+    {
+     "slot": "back",
+     "id": 278270,
+     "name": "Decayer's Drape",
+     "q": 4,
+     "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
+     "kind": "raid",
+     "src": "Ancient of Decay (Hyjal Summit)",
+     "next": [
+      {
+       "id": 278539,
+       "name": "Astral Veil",
+       "q": 4,
+       "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
+       "src": "Time-Lost Battalion (Hyjal Summit)",
+       "delta": -4.9
+      },
+      {
+       "id": 272411,
+       "name": "Arcanoweave Cloak",
+       "q": 3,
+       "icon": "inv_misc_cape_05",
+       "src": "Vendor: Pix Xizzix",
+       "delta": -7.6
+      },
+      {
+       "id": 279269,
+       "name": "Fel Cape",
+       "q": 4,
+       "icon": "inv_misc_cape_01",
+       "src": "Crafted (Tailoring)",
+       "delta": -7.5
+      }
+     ]
+    },
+    {
+     "slot": "chest",
+     "id": 278541,
+     "name": "Vest of Unshackled Beasts",
+     "q": 4,
+     "icon": "inv_chest_cloth_01",
+     "kind": "raid",
+     "src": "Elder Minderel (Hyjal Summit)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 278236,
+       "name": "Robe of Withered Boughs",
+       "q": 4,
+       "icon": "inv_chest_cloth_42",
+       "src": "Ancient of Decay (Hyjal Summit)",
+       "delta": -1.0
+      },
+      {
+       "id": 278964,
+       "name": "Darlissa's Embrace",
+       "q": 4,
+       "icon": "inv_chest_cloth_17",
+       "src": "Ravus and Darlissa (Barrow Deeps)",
+       "delta": -2.5
+      },
+      {
+       "id": 19682,
+       "name": "Bloodvine Vest",
+       "q": 3,
+       "icon": "inv_chest_cloth_07",
+       "src": "Crafted (Tailoring)",
+       "delta": -2.5
+      }
+     ]
+    },
+    {
+     "slot": "wrist",
+     "id": 280208,
+     "name": "Bracers of the Unmade King",
+     "q": 4,
+     "icon": "inv_bracer_cloth_raidmagehyjalc60_d_01",
+     "kind": "raid",
+     "src": "The Wild King (Hyjal Summit)",
+     "ench": "Enchant Bracer - Greater Spellpower",
+     "next": [
+      {
+       "id": 278210,
+       "name": "Moonwake Bands",
+       "q": 4,
+       "icon": "inv_bracer_07",
+       "src": "Bandalar (Hyjal Summit)",
+       "delta": -4.4
+      },
+      {
+       "id": 19595,
+       "name": "Dryad's Wrist Bindings",
+       "q": 4,
+       "icon": "inv_bracer_13",
+       "src": "Vendor: Illiyana Moonblaze",
+       "delta": -3.1
+      },
+      {
+       "id": 19596,
+       "name": "Dryad's Wrist Bindings",
+       "q": 4,
+       "icon": "inv_bracer_13",
+       "src": "Vendor: Illiyana Moonblaze",
+       "delta": -4.6
+      }
+     ]
+    },
+    {
+     "slot": "hands",
+     "id": 278971,
+     "name": "Gloves of Distant Self",
+     "q": 4,
+     "icon": "inv_gauntlets_20",
+     "kind": "raid",
+     "src": "Del'lynar Songwood (Barrow Deeps)",
+     "ench": "Mystic Rugged Armor Kit",
+     "next": [
+      {
+       "id": 14146,
+       "name": "Gloves of Spell Mastery",
+       "q": 4,
+       "icon": "inv_gauntlets_06",
+       "src": "Crafted (Tailoring)",
+       "delta": -6.7
+      },
+      {
+       "id": 278413,
+       "name": "Mirewoven Mitts",
+       "q": 4,
+       "icon": "inv_gauntlets_16",
+       "src": "Old Gloomlurker (Hyjal Summit)",
+       "delta": -8.0
+      },
+      {
+       "id": 18407,
+       "name": "Felcloth Gloves",
+       "q": 3,
+       "icon": "inv_gauntlets_19",
+       "src": "Crafted (Tailoring)",
+       "delta": -10.8
+      }
+     ]
+    },
+    {
+     "slot": "waist",
+     "id": 18405,
+     "name": "Belt of the Archmage",
+     "q": 4,
+     "icon": "inv_belt_31",
+     "kind": "crafted",
+     "src": "Crafted (Tailoring)",
+     "next": [
+      {
+       "id": 278428,
+       "name": "Cincture of Possession",
+       "q": 4,
+       "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
+       "src": "Gharalis the Abyssal (Hyjal Summit)",
+       "delta": -4.5
+      },
+      {
+       "id": 20047,
+       "name": "Highlander's Cloth Girdle",
+       "q": 3,
+       "icon": "inv_belt_17",
+       "src": "The League of Arathor Revered",
+       "delta": -5.4
+      },
+      {
+       "id": 278986,
+       "name": "Defiance Waistcord",
+       "q": 4,
+       "icon": "inv_belt_29",
+       "src": "Umbrinoth, The Barrow Deeps",
+       "delta": -6.0
+      }
+     ]
+    },
+    {
+     "slot": "legs",
+     "id": 279495,
+     "name": "Leggings of Overwhelming Power",
+     "q": 4,
+     "icon": "inv_pants_cloth_18",
+     "kind": "raid",
+     "src": "Well of Sorrow (Barrow Deeps)",
+     "ench": "Arcanum of Focus",
+     "next": [
+      {
+       "id": 278934,
+       "name": "Dreadspun Legwraps",
+       "q": 4,
+       "icon": "inv_pants_13",
+       "src": "Khalith the Dreadspinner (Barrow Deeps)",
+       "delta": -11.1
+      },
+      {
+       "id": 19683,
+       "name": "Bloodvine Leggings",
+       "q": 3,
+       "icon": "inv_pants_cloth_14",
+       "src": "Crafted (Tailoring)",
+       "delta": -12.2
       },
       {
        "id": 278970,
@@ -4948,12 +5538,12 @@
        "delta": -12.4
       },
       {
-       "id": 278455,
-       "name": "Footwraps of Serenity",
+       "id": 17607,
+       "name": "Marshal's Satin Sandals",
        "q": 4,
-       "icon": "inv_boots_cloth_05",
-       "src": "Council of Thorns (Hyjal Summit)",
-       "delta": -16.9
+       "icon": "inv_boots_07",
+       "src": "Vendor: Sergeant Major Clate",
+       "delta": -16.5
       }
      ]
     },
@@ -4967,6 +5557,14 @@
      "src": "Sonya Darkhallow (Barrow Deeps)",
      "next": [
       {
+       "id": 278395,
+       "name": "Band of the Bound Wyrm",
+       "q": 4,
+       "icon": "inv_jewelry_ring_41",
+       "src": "Nythus the Dreambound (Hyjal Summit)",
+       "delta": -6.2
+      },
+      {
        "id": 21563,
        "name": "Don Rodrigo's Band",
        "q": 4,
@@ -4975,20 +5573,12 @@
        "delta": -6.1
       },
       {
-       "id": 278395,
-       "name": "Band of the Bound Wyrm",
-       "q": 4,
-       "icon": "inv_jewelry_ring_41",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -6.1
-      },
-      {
        "id": 275977,
        "name": "Watcher's Signet of Brilliance",
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -6.6
+       "delta": -6.5
       }
      ]
     },
@@ -5007,7 +5597,15 @@
        "q": 4,
        "icon": "inv_jewelry_ring_09",
        "src": "The Watchers Revered",
-       "delta": -1.8
+       "delta": -1.6
+      },
+      {
+       "id": 20682,
+       "name": "Elemental Focus Band",
+       "q": 4,
+       "icon": "inv_jewelry_ring_23",
+       "src": "Prince Skaldrenox, Silithus",
+       "delta": -4.4
       },
       {
        "id": 21563,
@@ -5016,14 +5614,6 @@
        "icon": "inv_jewelry_ring_34",
        "src": "Vendor: Gaelden Hammersmith",
        "delta": -3.8
-      },
-      {
-       "id": 20682,
-       "name": "Elemental Focus Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_23",
-       "src": "Prince Skaldrenox, Silithus",
-       "delta": -4.3
       }
      ]
     },
@@ -5042,7 +5632,7 @@
        "q": 3,
        "icon": "inv_misc_blizzcon09_graphicscard",
        "src": "Vendor: Pix Xizzix",
-       "delta": -5.2
+       "delta": -4.8
       },
       {
        "id": 13968,
@@ -5050,609 +5640,19 @@
        "q": 3,
        "icon": "inv_jewelry_talisman_08",
        "src": "Quest: For The Horde!",
-       "delta": -8.1
-      },
-      {
-       "id": 278304,
-       "name": "Prism of Duality",
-       "q": 4,
-       "icon": "ability_druid_eclipse",
-       "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -8.1
-      }
-     ]
-    },
-    {
-     "slot": "trinket2",
-     "id": 21565,
-     "name": "Rune of Perfection",
-     "q": 3,
-     "icon": "inv_misc_rune_05",
-     "kind": "vendor",
-     "src": "Vendor: Illiyana Moonblaze",
-     "next": [
-      {
-       "id": 278304,
-       "name": "Prism of Duality",
-       "q": 4,
-       "icon": "ability_druid_eclipse",
-       "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -4.4
-      },
-      {
-       "id": 272438,
-       "name": "Weakness Analyzer",
-       "q": 3,
-       "icon": "inv_misc_blizzcon09_graphicscard",
-       "src": "Vendor: Pix Xizzix",
-       "delta": -5.5
-      }
-     ]
-    },
-    {
-     "slot": "main_hand",
-     "id": 278229,
-     "name": "Soulrip Staff",
-     "q": 4,
-     "icon": "inv_staff_2h_raidhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Kathris the Haunted (Hyjal Summit)",
-     "ench": "Enchant 2H Weapon - Spellblasting",
-     "next": [
-      {
-       "id": 228166,
-       "name": "Key to the Kingdom",
-       "q": 4,
-       "icon": "inv_misc_key_15",
-       "src": "Onyxia (Onyxia's Lair)",
-       "delta": -4.4
-      },
-      {
-       "id": 20069,
-       "name": "Ironbark Staff",
-       "q": 4,
-       "icon": "inv_wand_04",
-       "src": "The League of Arathor Exalted",
-       "delta": -11.1
-      },
-      {
-       "id": 278671,
-       "name": "Parallax",
-       "q": 4,
-       "icon": "inv_staff_04",
-       "src": "Del'lynar Songwood (Barrow Deeps)",
-       "delta": -20.3
-      }
-     ]
-    },
-    {
-     "slot": "ranged",
-     "id": 278226,
-     "name": "Wand of Forgotten Wails",
-     "q": 4,
-     "icon": "inv_wand_1h_raidhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Old Gloomlurker (Hyjal Summit)",
-     "next": [
-      {
-       "id": 278667,
-       "name": "Sorrow's Reflection",
-       "q": 4,
-       "icon": "inv_wand_1h_raidbarrowc60_d_01",
-       "src": "Well of Sorrow (Barrow Deeps)",
-       "delta": -0.6
-      },
-      {
-       "id": 13396,
-       "name": "Skul's Ghastly Touch",
-       "q": 3,
-       "icon": "inv_misc_bone_elfskull_01",
-       "src": "Skul (Stratholme (Live))",
-       "delta": -1.1
-      },
-      {
-       "id": 13938,
-       "name": "Bonecreeper Stylus",
-       "q": 3,
-       "icon": "inv_misc_bone_taurenskull_01",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -2.0
-      }
-     ]
-    }
-   ],
-   "raw": {
-    "head": "crown_of_the_hollow_queen + arcanum_of_focus",
-    "neck": "shockseed_amulet + necklace_spell_power",
-    "shoulder": "deepburn_mantle",
-    "back": "decayers_drape",
-    "chest": "vest_of_unshackled_beasts + mystic_rugged_armor_kit",
-    "wrist": "bracers_of_the_unmade_king + bracer_greater_spellpower",
-    "hands": "gloves_of_distant_self + mystic_rugged_armor_kit",
-    "waist": "belt_of_the_archmage",
-    "legs": "leggings_of_overwhelming_power + arcanum_of_focus",
-    "feet": "shriekstep_slippers + mystic_rugged_armor_kit",
-    "finger1": "signet_of_darkhallow",
-    "finger2": "brilliant_watchers_signet_ilvl65",
-    "trinket1": "cleansed_vilebranch_icon",
-    "trinket2": "rune_of_perfection",
-    "main_hand": "soulrip_staff + enchant_2h_weapon_spellblasting",
-    "ranged": "wand_of_forgotten_wails"
-   }
-  },
-  {
-   "key": "race_gnome",
-   "label": "Raid BiS, Gnome",
-   "why": "The raid BiS search for a Gnome priest (racials, and faction-only items).",
-   "dps": 1054.6,
-   "pieces": [],
-   "race": "gnome",
-   "hyjal": true,
-   "preraid": false,
-   "rows": [
-    {
-     "slot": "head",
-     "id": 278615,
-     "name": "Crown of the Hollow Queen",
-     "q": 4,
-     "icon": "inv_helmet_27",
-     "kind": "raid",
-     "src": "Chillhowl (Barrow Deeps)",
-     "ench": "Arcanum of Focus",
-     "next": [
-      {
-       "id": 279484,
-       "name": "Shawl of the Seventh Vision",
-       "q": 4,
-       "icon": "inv_helmet_38",
-       "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -3.9
-      },
-      {
-       "id": 278280,
-       "name": "Tempestwing Circlet",
-       "q": 4,
-       "icon": "inv_helmet_32",
-       "src": "Sylvestris Dusksong (Hyjal Summit)",
-       "delta": -3.1
-      },
-      {
-       "id": 22267,
-       "name": "Spellweaver's Turban",
-       "q": 3,
-       "icon": "inv_helmet_62",
-       "src": "General Drakkisath (Upper Blackrock Spire)",
-       "delta": -6.0
-      }
-     ]
-    },
-    {
-     "slot": "neck",
-     "id": 278546,
-     "name": "Shockseed Amulet",
-     "q": 4,
-     "icon": "inv_jewelry_necklace_16",
-     "kind": "raid",
-     "src": "Sylvestris Dusksong (Hyjal Summit)",
-     "ench": "Enchant Necklace - Spell Power",
-     "next": [
-      {
-       "id": 278495,
-       "name": "King's Covenant",
-       "q": 4,
-       "icon": "inv_jewelry_amulet_02",
-       "src": "The Wild King (Hyjal Summit)",
-       "delta": -0.6
-      },
-      {
-       "id": 278453,
-       "name": "Whisperchain Amulet",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_04",
-       "src": "Kathris the Haunted (Hyjal Summit)",
-       "delta": -9.9
-      },
-      {
-       "id": 18404,
-       "name": "Onyxia Tooth Pendant",
-       "q": 4,
-       "icon": "inv_jewelry_necklace_09",
-       "src": "Quest: For All To See",
-       "delta": -10.3
-      }
-     ]
-    },
-    {
-     "slot": "shoulder",
-     "id": 278946,
-     "name": "Deepburn Mantle",
-     "q": 4,
-     "icon": "inv_shoulder_03",
-     "kind": "raid",
-     "src": "Umbrinoth (Barrow Deeps)",
-     "next": [
-      {
-       "id": 278441,
-       "name": "Dreamless Sky Epaulets",
-       "q": 4,
-       "icon": "inv_shoulder_18",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -9.4
-      },
-      {
-       "id": 19050,
-       "name": "Mantle of the Timbermaw",
-       "q": 3,
-       "icon": "inv_shoulder_19",
-       "src": "Crafted (Tailoring)",
-       "delta": -13.5
-      },
-      {
-       "id": 226955,
-       "name": "Virtuous Epaulets",
-       "q": 3,
-       "icon": "inv_shoulder_02",
-       "src": "Vendor: Mokvar",
-       "delta": -13.9
-      }
-     ]
-    },
-    {
-     "slot": "back",
-     "id": 278270,
-     "name": "Decayer's Drape",
-     "q": 4,
-     "icon": "inv_cape_cloth_raidwarlockhyjalc60_d_01",
-     "kind": "raid",
-     "src": "Ancient of Decay (Hyjal Summit)",
-     "next": [
-      {
-       "id": 278539,
-       "name": "Astral Veil",
-       "q": 4,
-       "icon": "inv_cape_cloth_raidmagehyjalc60_d_01",
-       "src": "Time-Lost Battalion (Hyjal Summit)",
-       "delta": -5.2
-      },
-      {
-       "id": 272411,
-       "name": "Arcanoweave Cloak",
-       "q": 3,
-       "icon": "inv_misc_cape_05",
-       "src": "Vendor: Pix Xizzix",
        "delta": -8.2
       },
       {
-       "id": 279269,
-       "name": "Fel Cape",
+       "id": 278304,
+       "name": "Prism of Duality",
        "q": 4,
-       "icon": "inv_misc_cape_01",
-       "src": "Crafted (Tailoring)",
+       "icon": "ability_druid_eclipse",
+       "src": "Anara Chillwind (Hyjal Summit)",
        "delta": -8.8
       }
      ]
     },
     {
-     "slot": "chest",
-     "id": 278541,
-     "name": "Vest of Unshackled Beasts",
-     "q": 4,
-     "icon": "inv_chest_cloth_01",
-     "kind": "raid",
-     "src": "Elder Minderel (Hyjal Summit)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 278236,
-       "name": "Robe of Withered Boughs",
-       "q": 4,
-       "icon": "inv_chest_cloth_42",
-       "src": "Ancient of Decay (Hyjal Summit)",
-       "delta": -1.7
-      },
-      {
-       "id": 278964,
-       "name": "Darlissa's Embrace",
-       "q": 4,
-       "icon": "inv_chest_cloth_17",
-       "src": "Ravus and Darlissa (Barrow Deeps)",
-       "delta": -2.8
-      },
-      {
-       "id": 19682,
-       "name": "Bloodvine Vest",
-       "q": 3,
-       "icon": "inv_chest_cloth_07",
-       "src": "Crafted (Tailoring)",
-       "delta": -3.3
-      }
-     ]
-    },
-    {
-     "slot": "wrist",
-     "id": 280208,
-     "name": "Bracers of the Unmade King",
-     "q": 4,
-     "icon": "inv_bracer_cloth_raidmagehyjalc60_d_01",
-     "kind": "raid",
-     "src": "The Wild King (Hyjal Summit)",
-     "ench": "Enchant Bracer - Greater Spellpower",
-     "next": [
-      {
-       "id": 19595,
-       "name": "Dryad's Wrist Bindings",
-       "q": 4,
-       "icon": "inv_bracer_13",
-       "src": "Vendor: Illiyana Moonblaze",
-       "delta": -3.3
-      },
-      {
-       "id": 278210,
-       "name": "Moonwake Bands",
-       "q": 4,
-       "icon": "inv_bracer_07",
-       "src": "Bandalar (Hyjal Summit)",
-       "delta": -4.7
-      },
-      {
-       "id": 19596,
-       "name": "Dryad's Wrist Bindings",
-       "q": 4,
-       "icon": "inv_bracer_13",
-       "src": "Vendor: Illiyana Moonblaze",
-       "delta": -5.1
-      }
-     ]
-    },
-    {
-     "slot": "hands",
-     "id": 278971,
-     "name": "Gloves of Distant Self",
-     "q": 4,
-     "icon": "inv_gauntlets_20",
-     "kind": "raid",
-     "src": "Del'lynar Songwood (Barrow Deeps)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 14146,
-       "name": "Gloves of Spell Mastery",
-       "q": 4,
-       "icon": "inv_gauntlets_06",
-       "src": "Crafted (Tailoring)",
-       "delta": -7.0
-      },
-      {
-       "id": 278413,
-       "name": "Mirewoven Mitts",
-       "q": 4,
-       "icon": "inv_gauntlets_16",
-       "src": "Old Gloomlurker (Hyjal Summit)",
-       "delta": -8.4
-      },
-      {
-       "id": 18407,
-       "name": "Felcloth Gloves",
-       "q": 3,
-       "icon": "inv_gauntlets_19",
-       "src": "Crafted (Tailoring)",
-       "delta": -11.2
-      }
-     ]
-    },
-    {
-     "slot": "waist",
-     "id": 18405,
-     "name": "Belt of the Archmage",
-     "q": 4,
-     "icon": "inv_belt_31",
-     "kind": "crafted",
-     "src": "Crafted (Tailoring)",
-     "next": [
-      {
-       "id": 278428,
-       "name": "Cincture of Possession",
-       "q": 4,
-       "icon": "inv_belt_cloth_raidmagehyjalc60_d_01",
-       "src": "Gharalis the Abyssal (Hyjal Summit)",
-       "delta": -5.2
-      },
-      {
-       "id": 20047,
-       "name": "Highlander's Cloth Girdle",
-       "q": 3,
-       "icon": "inv_belt_17",
-       "src": "The League of Arathor Revered",
-       "delta": -6.2
-      },
-      {
-       "id": 278986,
-       "name": "Defiance Waistcord",
-       "q": 4,
-       "icon": "inv_belt_29",
-       "src": "Umbrinoth, The Barrow Deeps",
-       "delta": -6.4
-      }
-     ]
-    },
-    {
-     "slot": "legs",
-     "id": 279495,
-     "name": "Leggings of Overwhelming Power",
-     "q": 4,
-     "icon": "inv_pants_cloth_18",
-     "kind": "raid",
-     "src": "Well of Sorrow (Barrow Deeps)",
-     "ench": "Arcanum of Focus",
-     "next": [
-      {
-       "id": 278934,
-       "name": "Dreadspun Legwraps",
-       "q": 4,
-       "icon": "inv_pants_13",
-       "src": "Khalith the Dreadspinner (Barrow Deeps)",
-       "delta": -11.7
-      },
-      {
-       "id": 19683,
-       "name": "Bloodvine Leggings",
-       "q": 3,
-       "icon": "inv_pants_cloth_14",
-       "src": "Crafted (Tailoring)",
-       "delta": -13.0
-      },
-      {
-       "id": 278970,
-       "name": "Legwraps of Gathering Flame",
-       "q": 4,
-       "icon": "inv_pants_11",
-       "src": "Umbrinoth (Barrow Deeps)",
-       "delta": -12.8
-      }
-     ]
-    },
-    {
-     "slot": "feet",
-     "id": 278463,
-     "name": "Shriekstep Slippers",
-     "q": 4,
-     "icon": "inv_boots_cloth_10",
-     "kind": "raid",
-     "src": "Kathris the Haunted (Hyjal Summit)",
-     "ench": "Mystic Rugged Armor Kit",
-     "next": [
-      {
-       "id": 278501,
-       "name": "Blackthorne Boots",
-       "q": 4,
-       "icon": "inv_boots_cloth_11",
-       "src": "Elder Minderel (Hyjal Summit)",
-       "delta": -11.4
-      },
-      {
-       "id": 19684,
-       "name": "Bloodvine Boots",
-       "q": 3,
-       "icon": "inv_boots_cloth_02",
-       "src": "Crafted (Tailoring)",
-       "delta": -12.2
-      },
-      {
-       "id": 278455,
-       "name": "Footwraps of Serenity",
-       "q": 4,
-       "icon": "inv_boots_cloth_05",
-       "src": "Council of Thorns (Hyjal Summit)",
-       "delta": -17.3
-      }
-     ]
-    },
-    {
-     "slot": "finger1",
-     "id": 278981,
-     "name": "Signet of Darkhallow",
-     "q": 4,
-     "icon": "inv_jewelry_ring_16",
-     "kind": "raid",
-     "src": "Sonya Darkhallow (Barrow Deeps)",
-     "next": [
-      {
-       "id": 21563,
-       "name": "Don Rodrigo's Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_34",
-       "src": "Vendor: Gaelden Hammersmith",
-       "delta": -6.9
-      },
-      {
-       "id": 275977,
-       "name": "Watcher's Signet of Brilliance",
-       "q": 4,
-       "icon": "inv_jewelry_ring_09",
-       "src": "The Watchers Revered",
-       "delta": -7.2
-      },
-      {
-       "id": 278395,
-       "name": "Band of the Bound Wyrm",
-       "q": 4,
-       "icon": "inv_jewelry_ring_41",
-       "src": "Nythus the Dreambound (Hyjal Summit)",
-       "delta": -6.6
-      }
-     ]
-    },
-    {
-     "slot": "finger2",
-     "id": 275982,
-     "name": "Warden's Signet of Brilliance",
-     "q": 4,
-     "icon": "inv_jewelry_ring_09",
-     "kind": "rep",
-     "src": "The Watchers Exalted",
-     "next": [
-      {
-       "id": 275977,
-       "name": "Watcher's Signet of Brilliance",
-       "q": 4,
-       "icon": "inv_jewelry_ring_09",
-       "src": "The Watchers Revered",
-       "delta": -2.4
-      },
-      {
-       "id": 21563,
-       "name": "Don Rodrigo's Band",
-       "q": 4,
-       "icon": "inv_jewelry_ring_34",
-       "src": "Vendor: Gaelden Hammersmith",
-       "delta": -4.2
-      },
-      {
-       "id": 12543,
-       "name": "Songstone of Ironforge",
-       "q": 3,
-       "icon": "inv_jewelry_ring_05",
-       "src": "Quest: The Princess's Surprise",
-       "delta": -5.2
-      }
-     ]
-    },
-    {
-     "slot": "trinket1",
-     "id": 270276,
-     "name": "Cleansed Vilebranch Icon",
-     "q": 2,
-     "icon": "inv_misc_coin_08",
-     "kind": "quest",
-     "src": "Quest: Saving Sharpbeak",
-     "next": [
-      {
-       "id": 272438,
-       "name": "Weakness Analyzer",
-       "q": 3,
-       "icon": "inv_misc_blizzcon09_graphicscard",
-       "src": "Vendor: Pix Xizzix",
-       "delta": -5.3
-      },
-      {
-       "id": 13968,
-       "name": "Eye of the Beast",
-       "q": 3,
-       "icon": "inv_jewelry_talisman_08",
-       "src": "Quest: For The Horde!",
-       "delta": -8.7
-      },
-      {
-       "id": 278304,
-       "name": "Prism of Duality",
-       "q": 4,
-       "icon": "ability_druid_eclipse",
-       "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -9.5
-      }
-     ]
-    },
-    {
      "slot": "trinket2",
      "id": 21565,
      "name": "Rune of Perfection",
@@ -5667,7 +5667,7 @@
        "q": 3,
        "icon": "inv_misc_blizzcon09_graphicscard",
        "src": "Vendor: Pix Xizzix",
-       "delta": -5.6
+       "delta": -4.9
       },
       {
        "id": 278304,
@@ -5675,7 +5675,7 @@
        "q": 4,
        "icon": "ability_druid_eclipse",
        "src": "Anara Chillwind (Hyjal Summit)",
-       "delta": -5.2
+       "delta": -5.4
       }
      ]
     },
@@ -5695,7 +5695,7 @@
        "q": 4,
        "icon": "inv_misc_key_15",
        "src": "Onyxia (Onyxia's Lair)",
-       "delta": -5.8
+       "delta": -4.6
       },
       {
        "id": 20069,
@@ -5703,7 +5703,7 @@
        "q": 4,
        "icon": "inv_wand_04",
        "src": "The League of Arathor Exalted",
-       "delta": -11.2
+       "delta": -10.4
       },
       {
        "id": 278671,
@@ -5711,7 +5711,7 @@
        "q": 4,
        "icon": "inv_staff_04",
        "src": "Del'lynar Songwood (Barrow Deeps)",
-       "delta": -21.5
+       "delta": -20.6
       }
      ]
     },
@@ -5730,15 +5730,7 @@
        "q": 4,
        "icon": "inv_wand_1h_raidbarrowc60_d_01",
        "src": "Well of Sorrow (Barrow Deeps)",
-       "delta": -1.4
-      },
-      {
-       "id": 13938,
-       "name": "Bonecreeper Stylus",
-       "q": 3,
-       "icon": "inv_misc_bone_taurenskull_01",
-       "src": "Darkmaster Gandling (Scholomance)",
-       "delta": -2.5
+       "delta": -0.6
       },
       {
        "id": 13396,
@@ -5746,7 +5738,15 @@
        "q": 3,
        "icon": "inv_misc_bone_elfskull_01",
        "src": "Skul (Stratholme (Live))",
-       "delta": -1.6
+       "delta": -1.3
+      },
+      {
+       "id": 18761,
+       "name": "Oblivion's Touch",
+       "q": 3,
+       "icon": "inv_wand_12",
+       "src": "Death Knight Darkreaver (Scholomance)",
+       "delta": -3.5
       }
      ]
     }
