@@ -60,7 +60,7 @@ A GitHub Actions workflow ([`sim.yml`](.github/workflows/sim.yml)) runs daily. W
 (new items, hotfixes), each build gets its own job: it downloads that version's item database and `wowsimcli`
 (checksum-verified), re-runs every search, renders the pages and commits `docs/` (served by GitHub Pages) as soon as it finishes. Run it by hand from the Actions tab, with **force** and/or a list of build keys.
 
-Only the top-DPS build of each spec is re-simmed. The others (`UNUSED` in [`guide/specs.py`](guide/specs.py)) keep their
+Only the top-DPS build of each spec, and any build close to it, is re-simmed. The others (`UNUSED` in [`guide/specs.py`](guide/specs.py)) keep their
 last page, listed at the bottom of the front page, and are simmed only when named in a manual run.
 
 A slow sim gets fewer iterations so a build fits one job (a warlock sim costs about 25 times a priest's): the page
