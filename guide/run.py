@@ -52,6 +52,13 @@ def detail(D, res):
                               for x in res["next"].get(sl, [])]})
     return rows
 
+def cores():
+    """The CPU cores this process may use (fewer than the machine's under taskset)."""
+    try:
+        return len(os.sched_getaffinity(0))
+    except AttributeError:
+        return os.cpu_count() or 4
+
 def calibrate(S, sp, log):
     """Pick the iteration count for this build: 20,000, or fewer when its sim is slow (a warlock sim costs 25x a priest's),
     so a whole build fits one CI job. SIM_BUDGET is the CPU seconds one full sim may cost; SIM_FULL overrides."""
@@ -62,7 +69,7 @@ def calibrate(S, sp, log):
         t = time.time()
         S.run(base_gear(S.text), race=sp["race"], iters=n, bonus={"stamina": 1})  # bonus: never cached by a real sim
         took.append(time.time() - t)
-    per = max(took[1] - took[0], took[1] / 10) * (os.cpu_count() or 4) / 2000
+    per = max(took[1] - took[0], took[1] / 10) * cores() / 2000
     full = int(min(20000, max(3000, float(os.environ.get("SIM_BUDGET", "8")) / per)) // 1000 * 1000)
     search.set_iters(full)
     log(f"   {per * 1000:.2f} CPU ms per iteration -> {full:,} iterations per sim")

@@ -55,6 +55,11 @@ changes a preset enough that the checked-in file stops simming.
 
 ## How it updates
 
+**The automatic runs are paused** while the guide is being tested. For now builds are simmed on a PC and published with
+[`tools/sim-local.sh`](tools/sim-local.sh): `tools/sim-local.sh` for every build that needs it, `tools/sim-local.sh shadow-priest`
+for one, `QUICK=1` for a rough fast pass, `CORES=8-15` to keep it off the cores a game is using. What follows is the
+automatic job, which still runs by hand from the Actions tab.
+
 A GitHub Actions workflow ([`sim.yml`](.github/workflows/sim.yml)) runs daily. When WoWSims Forever has a new release
 (new items, hotfixes), each build gets its own job: it downloads that version's item database and `wowsimcli`
 (checksum-verified), re-runs every search, renders its page and commits it to the site's own private repo (`vanities/forever-bis-site`,

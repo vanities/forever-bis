@@ -1,13 +1,15 @@
-# Daily: if WoWSims Forever has a new release, re-sim every build (one job each) and publish its page to the site.
+# (Paused, see `on:`.) Daily: if WoWSims Forever has a new release, re-sim every build (one job each) and publish its page to the site.
 # The site is a separate, private repo (vanities/forever-bis-site) that Vercel serves behind a password; this job
 # writes to it with the SITE_DEPLOY_KEY secret (a deploy key of that repo). Nothing simmed is committed here.
 name: sim
 on:
-  push:                      # a change to the guide's code: sim the builds that need it
-    branches: [main]
-    paths: ["guide/**", ".github/workflows/sim.yml"]
-  schedule:
-    - cron: "23 13 * * *"
+  # Paused while the guide is being tested: builds are simmed on a PC with tools/sim-local.sh. To turn the automatic
+  # runs back on, uncomment these two triggers. Until then this only runs by hand, from the Actions tab.
+  # push:                      # a change to the guide's code: sim the builds that need it
+  #   branches: [main]
+  #   paths: ["guide/**", ".github/workflows/sim.yml"]
+  # schedule:
+  #   - cron: "23 13 * * *"
   workflow_dispatch:
     inputs:
       force:
