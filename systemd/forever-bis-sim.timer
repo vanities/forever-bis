@@ -1,0 +1,10 @@
+[Unit]
+Description=Forever BiS: sim at night (02:00, and again at 05:00 in case the game was still open)
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+OnCalendar=*-*-* 05:00:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

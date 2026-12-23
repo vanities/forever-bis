@@ -1,0 +1,16 @@
+[Unit]
+Description=Forever BiS: re-sim the builds that need it and publish them to the site
+After=network-online.target
+ConditionPathExists=%h/forever-bis-site/.git
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/shadow-guide
+# Not while the game is open: the sims use every core. The timer tries again later in the night.
+ExecCondition=/bin/sh -c '! pgrep -f "[W]ow[.]exe" > /dev/null'
+ExecStart=%h/shadow-guide/tools/sim-local.sh
+Nice=19
+CPUWeight=20
+IOSchedulingClass=idle
+# A full pass over every build takes hours; stopping it (systemctl --user stop forever-bis-sim) keeps the builds already published.
+TimeoutStartSec=infinity

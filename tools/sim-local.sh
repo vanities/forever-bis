@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Sim builds on this machine and publish them to the site (the private repo, then Vercel).
+# Sim builds on this machine and publish them to the site (the private repo, then Vercel), one build at a time.
+# systemd/forever-bis-sim.timer runs it every night.
 #
 #   tools/sim-local.sh                          every build that needs a re-sim
 #   tools/sim-local.sh shadow-priest            just this build (a comma list works), re-simmed even if up to date
@@ -13,7 +14,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 SITE=${SITE_REPO_DIR:-$HOME/forever-bis-site}
 [ -d "$SITE/.git" ] || { echo "no site repo at $SITE: git clone it there first" >&2; exit 1; }
-[ -n "${NO_PUBLISH:-}" ] || git -C "$SITE" pull -q --ff-only
+if [ -z "${NO_PUBLISH:-}" ]; then      # start from what's published: a run that was stopped half-way leaves a part-done build behind
+  git -C "$SITE" checkout -q -- public
+  git -C "$SITE" clean -fdq public
+  git -C "$SITE" pull -q --ff-only
+fi
 
 export SITE_DIR="$SITE/public"
 run=(nice -n 19)
@@ -33,14 +38,19 @@ else                                       # the same list the nightly job would
   [ -n "$builds" ] || { echo "every build is up to date"; exit 0; }
 fi
 echo "simming: $builds  (${SIM_WORKERS} at a time${QUICK:+, quick})"
-args=(--spec "$builds" --force)
-[ -z "${2:-}" ] || args=(--spec "$builds" --only "$2")
-"${run[@]}" python3 -m guide.run "${args[@]}"
-
-[ -z "${NO_PUBLISH:-}" ] || { echo "pages written to $SITE_DIR (not published)"; exit 0; }
-git -C "$SITE" add public
-if git -C "$SITE" diff --cached --quiet; then echo "nothing changed"; exit 0; fi
-git -C "$SITE" -c user.name="vanities" -c user.email="9370260+vanities@users.noreply.github.com" commit -q -m "Re-sim $builds (local)"
-git -C "$SITE" pull -q --rebase
-git -C "$SITE" push -q origin HEAD:main
-(cd "$SITE" && npx vercel deploy --prod --yes > /dev/null) && echo "published and deployed"
+publish() {       # one build's pages: commit, push, deploy. Each build goes out as it finishes.
+  [ -z "${NO_PUBLISH:-}" ] || return 0
+  git -C "$SITE" add public
+  if git -C "$SITE" diff --cached --quiet; then echo "$1: nothing changed"; return 0; fi
+  git -C "$SITE" -c user.name="vanities" -c user.email="9370260+vanities@users.noreply.github.com" commit -q -m "Re-sim $1 (local)"
+  git -C "$SITE" pull -q --rebase
+  git -C "$SITE" push -q origin HEAD:main
+  (cd "$SITE" && npx vercel deploy --prod --yes > /dev/null) && echo "$1: published and deployed"
+}
+for b in ${builds//,/ }; do
+  args=(--spec "$b" --force)
+  [ -z "${2:-}" ] || args=(--spec "$b" --only "$2")
+  "${run[@]}" python3 -m guide.run "${args[@]}"
+  publish "$b"
+done
+[ -z "${NO_PUBLISH:-}" ] || echo "pages written to $SITE_DIR (not published)"
