@@ -65,7 +65,7 @@ def section(v, top):
     diff = v["dps"] - top
     return (f'<section class="card" id="{v["key"]}"><h2>{esc(v["label"])}</h2>'
             f'<div><span class="big">{v["dps"]:.1f}</span> <span class="mute">DPS</span>'
-            f'{"" if v["key"] == "raid" else f" &nbsp;{delta(diff)} <small>vs Raid BiS</small>"}</div>'
+            f'{"" if v["key"] == "raid" else f" &nbsp;{delta(diff)} <small>vs best</small>"}</div>'
             f'<p>{" ".join(f"<span class=pill>{esc(p)}</span>" for p in pills)}</p><p class="mute">{esc(v["why"])}</p>'
             f'<table><thead><tr><th>Slot</th><th>Item</th><th class="hide-s">Where from</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>')
 
@@ -100,7 +100,7 @@ def page(R, sp):
 <p class="mute">Every set below is a full search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a> {esc(R["version"])}
 (updated {when(R)}). {"Not the top build of its spec, so it is no longer re-simmed for new WoWSims versions." if sp["unused"] else "Re-simmed automatically when WoWSims releases a new version."}</p>
 <nav class="top">{"".join(f'<a href="#{v["key"]}">{esc(v["label"])}</a>' for v in vs)}<a href="#method">How it's simmed</a></nav>
-<section class="card"><h2>Ranking</h2><table><thead><tr><th>Set</th><th class="n">DPS</th><th class="n">vs Raid BiS</th><th class="hide-s">What it is</th></tr></thead>
+<section class="card"><h2>Ranking</h2><table><thead><tr><th>Set</th><th class="n">DPS</th><th class="n">vs best</th><th class="hide-s">What it is</th></tr></thead>
 <tbody>{rank}</tbody></table></section>
 {"".join(section(v, top) for v in vs)}
 <section class="card" id="method"><h2>How it's simmed</h2><ul>
@@ -119,13 +119,10 @@ Drop sources for Forever's new raids and dungeons come from the FojjiCore dungeo
 {FOOT}"""
 
 def index(all_r):
-    """The front page: every build, by class, with its Raid BiS and pre-raid DPS."""
+    """The front page: every build, by class, with its best-in-slot and pre-raid DPS."""
     def dps(R, key):
         v = next((v for v in R["variants"] if v["key"] == key), None)
         return f'{v["dps"]:.0f}' if v else ""
-    def best(R):
-        t = [v for v in R["variants"] if v["key"].startswith("tier")]
-        return f'{max(v["dps"] for v in t):.0f}' if t else ""
     def table(specs):
         rows, last = [], None
         for sp in specs:
@@ -136,11 +133,11 @@ def index(all_r):
                 last = c["name"]
             if R:
                 rows.append(f'<tr><td><a style="color:{c["color"]}" href="{sp["key"]}/">{esc(sp["name"])}</a></td><td class="n">{dps(R, "raid")}</td>'
-                            f'<td class="n">{best(R)}</td><td class="n">{dps(R, "preraid")}</td>'
+                            f'<td class="n">{dps(R, "notier")}</td><td class="n">{dps(R, "preraid")}</td>'
                             f'<td class="mute hide-s">{esc(R["version"])}</td><td class="mute hide-s">{when(R)}</td></tr>')
             else:
                 rows.append(f'<tr><td class="mute">{esc(sp["name"])}</td><td class="mute" colspan="5">not simmed yet</td></tr>')
-        return ('<table><thead><tr><th>Build</th><th class="n">Raid BiS</th><th class="n">With tier</th><th class="n">Pre-raid</th>'
+        return ('<table><thead><tr><th>Build</th><th class="n">Best in slot</th><th class="n">No raid tier</th><th class="n">Pre-raid</th>'
                 f'<th class="hide-s">WoWSims</th><th class="hide-s">Updated</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
     old = [sp for sp in SPECS if sp["unused"] and sp["key"] in all_r]
     other = f"""<section class="card"><details><summary class="mute">Other builds ({len(old)}), no longer re-simmed</summary>
@@ -151,7 +148,7 @@ def index(all_r):
     return f"""{head}
 <h1>DPS BiS guides · WoW Forever</h1>
 <p class="mute">Best-in-slot gear for every DPS build, each one a full gear search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a>:
-raid BiS, with 2 and 4 tier pieces, outside Hyjal Summit, pre-raid, and per race. Re-simmed automatically when WoWSims releases a new version.</p>
+best in slot, without raid tier, with exactly 2 and 4 tier pieces, outside Hyjal Summit, pre-raid, and per race. Re-simmed automatically when WoWSims releases a new version.</p>
 <section class="card">{table([sp for sp in SPECS if not sp["unused"]])}
 <p class="mute">DPS on a 3 minute single-target fight in Hyjal Summit with each build's WoWSims preset (rotation, buffs, consumables).
 It compares gear sets within a build. Between builds it is only as fair as those presets are alike, so don't read it as a tier list.</p></section>

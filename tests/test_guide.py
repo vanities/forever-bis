@@ -1,5 +1,6 @@
 """Offline checks (no downloads, no sims): the parts that turn data into sims and pages."""
 import os, re, sys, tempfile, unittest
+from unittest import mock
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from guide import render, run
@@ -12,12 +13,12 @@ import journal, presets
 
 def result(key):
     return {"version": "v1.0.95", "rev": run.REV, "generated": 1797636600, "iterations": 20000, "spec": key, "variants": [
-        {"key": "raid", "label": "Raid BiS", "why": "Everything", "dps": 1054.8, "pieces": [], "race": BY_KEY[key]["race"], "hyjal": True,
+        {"key": "raid", "label": "Best in slot", "why": "Everything", "dps": 1054.8, "pieces": [], "race": BY_KEY[key]["race"], "hyjal": True,
          "preraid": False, "weights": {"spell_damage": 0.61, "hit_rating": 0.5},
          "rows": [{"slot": "shoulder", "id": 278946, "name": "Deepburn Mantle", "q": 4, "icon": "inv_shoulder_03",
                    "kind": "raid", "src": "Umbrinoth (Barrow Deeps)", "ench": "Shadow Mantle of the Dawn",
                    "next": [{"id": 1, "name": "Dreamless <Sky> Epaulets", "q": 4, "icon": "x", "src": "s", "delta": -9.3}]}]},
-        {"key": "tier4", "label": "Raid BiS, 4pc tier", "why": "Tier", "dps": 1060.0, "pieces": ["head"], "race": BY_KEY[key]["race"],
+        {"key": "notier", "label": "No raid tier", "why": "No tokens", "dps": 1040.0, "pieces": [], "race": BY_KEY[key]["race"],
          "hyjal": True, "preraid": False, "rows": []},
         {"key": "preraid", "label": "Pre-raid BiS", "why": "No raids", "dps": 980.0, "pieces": [], "race": BY_KEY[key]["race"], "hyjal": True,
          "preraid": True, "rows": []}]}
@@ -71,8 +72,9 @@ class Specs(unittest.TestCase):
         D.tier = {"head": 1, "chest": 2, "legs": 3, "feet": 4}
         vs = run.variants(BY_KEY["warrior-fury"], D)
         keys = [v[0] for v in vs]
-        self.assertEqual(keys[:5], ["raid", "tier2", "tier4", "nobiome", "preraid"])
-        self.assertEqual(len(keys), 5 + len(CLASSES["warrior"]["races"]) - 1)
+        self.assertEqual(keys[:6], ["raid", "notier", "tier2", "tier4", "nobiome", "preraid"])
+        self.assertEqual(vs[0][4], "best")
+        self.assertEqual(len(keys), 6 + len(CLASSES["warrior"]["races"]) - 1)
         self.assertNotIn("race_orc", keys)
         D.tier = {"head": 1, "chest": 2}
         self.assertNotIn("tier4", [v[0] for v in run.variants(BY_KEY["warrior-fury"], D)])
@@ -191,6 +193,45 @@ class Items(unittest.TestCase):
         self.assertAlmostEqual(old, new)
         self.assertGreater(new, 0)
 
+class Runs(unittest.TestCase):
+    def sets(self, dps):
+        """run_spec with a fake search that returns the given DPS per set; -> the order searched, and the results."""
+        order = []
+        class FakeSearch:
+            def __init__(self, D, S, race, log=None, **opts):
+                self.o = opts
+            def run(self, g0, reuse=None):
+                k = "notier" if self.o.get("tokens") is False else f"tier{self.o['tier']}" if self.o.get("tier") else \
+                    "preraid" if self.o.get("preraid") else "plain"
+                order.append((k, g0.get("from")))
+                return {"gear": {"from": k}, "dps": dps[k], "next": {}, "pieces": [], "cands": {}, "weights": {}}
+        D = fake("warrior-fury", [])
+        D.tier = {"head": 1, "chest": 2, "legs": 3, "feet": 4}
+        D.tier_ids = {1, 2, 3, 4}
+        sim = mock.Mock(text="")
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(run, "SITE", d), mock.patch.object(run, "Data", lambda v, sp: D), \
+             mock.patch.object(run, "Sim", lambda *a: sim), mock.patch.object(run, "cli", lambda v: ""), \
+             mock.patch.object(run, "calibrate", lambda *a: 1), mock.patch.object(run, "Search", FakeSearch), \
+             mock.patch.object(run, "base_gear", lambda t: {"from": "preset"}), \
+             mock.patch.object(run, "detail", lambda D, res: [{"id": {"tier4": 1}.get(res["gear"]["from"], 9)}]):
+            out = run.run_spec(BY_KEY["warrior-fury"], "v1", log=lambda *a: None)
+        return order, {v["key"]: v for v in out["variants"]}, [v["key"] for v in out["variants"]]
+
+    def test_best_in_slot_starts_from_the_best_set_and_never_sims_lower(self):
+        order, R, keys = self.sets({"notier": 1000, "tier2": 1010, "tier4": 1040, "plain": 1030, "preraid": 900})
+        self.assertEqual(order[:4], [("notier", "preset"), ("tier2", "notier"), ("tier4", "notier"), ("plain", "tier4")])
+        self.assertEqual(keys[:4], ["raid", "notier", "tier2", "tier4"])          # the page still leads with it
+        self.assertEqual(R["raid"]["dps"], 1040)                                    # the search lost to 4pc: 4pc's set is kept
+        self.assertEqual(R["raid"]["raw"], {"from": "tier4"})
+        self.assertIn("1 raid tier piece.", R["raid"]["why"])
+
+    def test_best_in_slot_keeps_its_own_set_when_it_wins(self):
+        order, R, _ = self.sets({"notier": 1050, "tier2": 1010, "tier4": 1040, "plain": 1055, "preraid": 900})
+        self.assertEqual(order[3], ("plain", "notier"))
+        self.assertEqual(R["raid"]["dps"], 1055)
+        self.assertIn("No raid tier pieces", R["raid"]["why"])
+        self.assertEqual(order[4][1], "plain")                                      # the later sets start from best in slot
+
 class Pages(unittest.TestCase):
     def test_page(self):
         h = render.page(result("shadow-priest"), BY_KEY["shadow-priest"])
@@ -208,7 +249,7 @@ class Pages(unittest.TestCase):
     def test_index(self):
         h = render.index({"shadow-priest": result("shadow-priest")})
         self.assertIn('href="shadow-priest/"', h)
-        self.assertIn(">1055<", h); self.assertIn(">1060<", h); self.assertIn(">980<", h)
+        self.assertIn(">1055<", h); self.assertIn(">1040<", h); self.assertIn(">980<", h)
         self.assertIn("not simmed yet", h)                           # the builds with no results
         for c in CLASSES.values():
             self.assertIn(c["name"], h)

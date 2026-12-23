@@ -6,8 +6,9 @@ Every set on a build's page is a full gear search with [WoWSims Forever](https:/
 
 | Set | What it is |
 |---|---|
-| Raid BiS | everything in the game now, Hyjal Summit fight, no tier pieces |
-| 2pc / 4pc tier | the best pieces of the build's Tier 1 set, other slots re-searched around them |
+| Best in slot | the highest-simming set of everything in the game now, Hyjal Summit fight; searched from the best of the three sets below, so it never sims lower than them |
+| No raid tier | the same without raid tier tokens (the crafted pieces of the set are allowed) |
+| 2pc / 4pc raid tier | exactly that many raid pieces of the build's Tier 1 set, other slots re-searched around them |
 | No area bonus | for fights outside Hyjal Summit (Forever items' forest/mountain bonuses off) |
 | Pre-raid BiS | no raid drops: dungeons, crafted, reputation, quests |
 | Per race | every other race the class can be |

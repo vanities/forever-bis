@@ -12,24 +12,28 @@ from . import search
 from .search import Search
 from . import render
 
-REV = 3      # bump when what gets searched changes (the drop list, the rules): every build is re-simmed
+REV = 4      # bump when what gets searched changes (the drop list, the rules): every build is re-simmed
 
 def out_path(key):
     return os.path.join(SITE, key, "results.json")
 
 def variants(sp, D):
-    """key, label, what it is, Search options, start from (another key, or "base": the preset's gear)."""
+    """key, label, what it is, Search options, start from (another key; "base": the preset's gear; "best": the
+    highest-simming of the no-tier and forced-tier sets). In page order; RUN_FIRST is the order they're simmed in."""
     race, tier = sp["race"], sp["tier"]
-    vs = [("raid", "Raid BiS", f"Every item that's in the game, Hyjal Summit fight, {RACE_NAME[race]}. Tier pieces only where they win.", dict(), "base")]
+    vs = [("raid", "Best in slot", f"The highest-simming set of every item that's in the game, Hyjal Summit fight, {RACE_NAME[race]}.", dict(), "best"),
+          ("notier", "No raid tier", "For when you have no tier tokens. The crafted pieces of the set are allowed.", dict(tokens=False), "base")]
     for n in (2, 4):
         if len(D.tier) >= n:
-            vs.append((f"tier{n}", f"Raid BiS, {n}pc tier", f"Best {n} {tier} pieces, every other slot re-searched.", dict(tier=n), "raid"))
-    vs += [("nobiome", "Raid BiS, no area bonus", "For fights outside Hyjal Summit: items' forest and mountain bonuses don't count.", dict(hyjal=False), "raid"),
+            vs.append((f"tier{n}", f"{n}pc raid tier", f"Exactly {n} raid pieces of {tier}, every other slot re-searched.", dict(tier=n), "notier"))
+    vs += [("nobiome", "Best in slot, no area bonus", "For fights outside Hyjal Summit: items' forest and mountain bonuses don't count.", dict(hyjal=False), "raid"),
            ("preraid", "Pre-raid BiS", "No raid drops or tier: dungeons, crafted, reputation, quests, world drops.", dict(preraid=True), "base")]
     for r in CLASSES[sp["cls"]]["races"]:
         if r != race:
-            vs.append((f"race_{r}", f"Raid BiS, {RACE_NAME[r]}", f"The raid BiS search for a {RACE_NAME[r]} (racials, and faction-only items).", dict(race=r), "raid"))
+            vs.append((f"race_{r}", f"Best in slot, {RACE_NAME[r]}", f"The best-in-slot search for a {RACE_NAME[r]} (racials, and faction-only items).", dict(race=r), "raid"))
     return vs
+
+RUN_FIRST = ("notier", "tier2", "tier4", "raid")      # the best-in-slot search starts from the best of the three before it
 
 def detail(D, res):
     """The page's rows: per slot the item, its source and enchant, and the next best options."""
@@ -83,18 +87,19 @@ def run_spec(sp, ver, only=None, log=print):
     done = {x["key"]: x for x in old.get("variants", [])} if only and old.get("version") == ver else {}
     start, results, cands = base_gear(S.text), {}, {}
     vs = variants(sp, D)
-    for key, label, why, opts, frm in vs:
+    for key, label, why, opts, frm in sorted(vs, key=lambda v: RUN_FIRST.index(v[0]) if v[0] in RUN_FIRST else len(RUN_FIRST)):
         if only and key not in only:
             if key in done:
                 results[key] = done[key]
             continue
         t = time.time()
         took = [x["secs"] for x in results.values() if x.get("secs")]
-        if deadline and took and t - t0 + max(took) > deadline:
+        if deadline and took and t - t0 + max(took) > deadline and key != "raid":
             log(f"== {sp['key']} {key}: skipped, out of time"); continue
         log(f"== {sp['key']} {key}: {label}")
         race = opts.pop("race", sp["race"])
-        g0 = start if frm == "base" or frm not in results else results[frm]["raw"]
+        seed = max((results[k] for k in RUN_FIRST[:3] if k in results), key=lambda x: x["dps"], default=None) if frm == "best" else None
+        g0 = seed["raw"] if seed else start if frm not in results else results[frm]["raw"]
         # a race search reuses the candidates screened for its faction (the items are the same; racials move the weights)
         reuse = cands.get(FACTION[race]) if key.startswith("race_") else None
         res = Search(D, S, race, log=log, **opts).run(g0, reuse)
@@ -103,6 +108,12 @@ def run_spec(sp, ver, only=None, log=print):
         results[key] = {"key": key, "label": label, "why": why, "dps": res["dps"], "pieces": res["pieces"], "race": race,
                         "hyjal": opts.get("hyjal", True), "preraid": opts.get("preraid", False), "weights": res["weights"],
                         "rows": detail(D, res), "raw": res["gear"], "secs": round(time.time() - t)}
+        if seed and seed["dps"] > res["dps"]:            # the search from the best set didn't beat it: that set is the best
+            log(f"   keeps {seed['key']}'s set ({seed['dps']:.1f} > {res['dps']:.1f})")
+            results[key].update(dps=seed["dps"], rows=seed["rows"], raw=seed["raw"])
+        if key == "raid":
+            n = sum(r["id"] in D.tier_ids for r in results[key]["rows"])
+            results[key]["why"] = why + (f" It has {n} raid tier piece{'s' * (n != 1)}." if n else " No raid tier pieces: they sim lower.")
         log(f"   {res['dps']:.1f} in {time.time() - t:.0f}s")
         out = {"version": ver, "generated": int(time.time()), "iterations": iters, "spec": sp["key"], "excluded": excluded(sp["key"]), "rev": REV,
                "variants": [results[k] for k, *_ in vs if k in results]}

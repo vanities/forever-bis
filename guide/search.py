@@ -40,8 +40,9 @@ def ench_other(e):
 
 
 class Search:
-    def __init__(self, D, S, race, hyjal=True, preraid=False, tier=0, log=print):
+    def __init__(self, D, S, race, hyjal=True, preraid=False, tier=0, tokens=True, log=print):
         self.D, self.S, self.race, self.hyjal, self.preraid, self.tier, self.log = D, S, race, hyjal, preraid, tier, log
+        self.tokens = tokens                # may the search pick this build's raid tier pieces as ordinary items
         self.kw = dict(race=race, hyjal=hyjal)
         self.by_eff = {e["effectId"]: e for e in D.db["enchants"]}
         self.w, self.pool, self.noise, self.fallback = {}, {}, NOISE, {}
@@ -81,7 +82,7 @@ class Search:
             return ()
         # the raid token pieces of this build's set are ordinary items in a plain raid search (they beat the crafted
         # pieces of the same set); a forced 2pc/4pc search holds exactly its locked pieces, and other roles' sets stay out
-        if i in D.tier_all and (self.tier or self.preraid or i not in D.tier_ids):
+        if i in D.tier_all and (self.tier or self.preraid or not self.tokens or i not in D.tier_ids):
             return ()
         return D.fits(it)
 
