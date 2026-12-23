@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import journal, presets
 
 def result(key):
-    return {"version": "v1.0.95", "generated": 1797636600, "iterations": 20000, "spec": key, "variants": [
+    return {"version": "v1.0.95", "rev": run.REV, "generated": 1797636600, "iterations": 20000, "spec": key, "variants": [
         {"key": "raid", "label": "Raid BiS", "why": "Everything", "dps": 1054.8, "pieces": [], "race": BY_KEY[key]["race"], "hyjal": True,
          "preraid": False, "weights": {"spell_damage": 0.61, "hit_rating": 0.5},
          "rows": [{"slot": "shoulder", "id": 278946, "name": "Deepburn Mantle", "q": 4, "icon": "inv_shoulder_03",
@@ -31,7 +31,7 @@ def fake(key, items):
     D.names = {"items": {v: k for k, v in D.slug.items()}, "enchants": {}}
     D.db = {"enchants": []}
     D.tier, D.tier_ids, D.tier_all = {}, set(), set()
-    D.excluded, D.journal, D.old_src, D.zone = set(), {}, {}, {}
+    D.excluded, D.later, D.journal, D.world, D.old_src, D.zone = set(), set(), {}, {}, {}, {}
     return D
 
 class Specs(unittest.TestCase):
@@ -135,6 +135,25 @@ class Items(unittest.TestCase):
         self.assertFalse(D.faction_ok(1, "orc")); self.assertTrue(D.faction_ok(2, "orc"))
         self.assertTrue(D.faction_ok(1, "dwarf")); self.assertFalse(D.faction_ok(2, "night_elf"))
 
+    def test_pvp_rank(self):
+        from guide.data import pvp_rank
+        self.assertEqual(pvp_rank("Marshal's Silk Leggings"), (12, "Marshal"))
+        self.assertEqual(pvp_rank("Field Marshal's Coronet"), (13, "Field Marshal"))
+        self.assertEqual(pvp_rank("Knight-Lieutenant's Silk Boots"), (7, "Knight-Lieutenant"))
+        self.assertEqual(pvp_rank("General's Chain Wristguards"), (12, "General"))
+        self.assertIsNone(pvp_rank("Don Julio's Band"))
+
+    def test_high_rank_pvp_gear_is_out(self):
+        D = fake("warrior-fury", [{"id": 1, "type": 7, "name": "Marshal's Plate Gauntlets", "sources": [{"pvp": {}}]},
+                                  {"id": 2, "type": 7, "name": "Lieutenant Commander's Plate Gauntlets", "sources": [{"pvp": {}}]}])
+        self.assertFalse(D.available(1)); self.assertTrue(D.available(2))
+
+    def test_unreleased_quest_rewards_are_out(self):
+        D = fake("warrior-fury", [{"id": 1, "type": 13, "name": "A", "sources": [{"quest": {"id": 8573}}]},
+                                  {"id": 2, "type": 13, "name": "B", "sources": [{"quest": {"id": 8573}}, {"drop": {}}]}])
+        D.later = {8573}
+        self.assertFalse(D.available(1)); self.assertTrue(D.available(2))
+
     def test_excluded_items(self):
         D = fake("warrior-fury", [{"id": 1, "type": 13, "name": "Earthstrike", "sources": [{"quest": {}}]}])
         self.assertTrue(D.available(1))
@@ -205,6 +224,25 @@ class Tools(unittest.TestCase):
         got = journal.parse(f.name, "raid")
         self.assertEqual(got[278946], ["Barrow Deeps", "Umbrinoth", "raid"])
         self.assertEqual(got[12345], ["Upper Blackrock Spire", "Gyth", "raid"])
+
+    def test_journal_name_on_a_later_line(self):
+        # the raid's name comes lines after its key; quest rewards and trash drops count too
+        lua = ('    { key = "raid_onyxia", name = "Onyxia\'s Lair", info = {\n'
+               '        Onyxia = { face = 1, loot = {17068} },\n'
+               '    }, rewards = { { title = "Head of Onyxia", items = {18406} } } },\n'
+               '    { key = "raid_barrow", mapInstance = 3052,\n'
+               '        floors = { { 1, "Vor\'danaar Prison" } },\n'
+               '        name = "Barrow Deeps", size = 10, info = {\n'
+               '        ["Umbrinoth"] = { secret = true, loot = {278990} },\n'
+               '    }, uncertain = {278972}, rewards = { { title = "The Darkened Glaive", items = {276786} } }, trash = {278991} },\n')
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(lua)
+        got = journal.parse(f.name, "raid")
+        self.assertEqual(got[17068], ["Onyxia's Lair", "Onyxia", "raid"])
+        self.assertEqual(got[278990], ["Barrow Deeps", "Umbrinoth", "raid"])
+        self.assertEqual(got[276786], ["Barrow Deeps", "Quest: The Darkened Glaive", "raid"])
+        self.assertEqual(got[278972][:2], ["Barrow Deeps", "Trash"]); self.assertEqual(got[278991][:2], ["Barrow Deeps", "Trash"])
+        self.assertEqual(got[18406][0], "Onyxia's Lair")
 
     def test_build_over_defaults(self):
         d = {"raidBuffs": {"a": True}, "player": {"race": "RaceOrc", "talentsString": "1", "consumables": {"flaskId": 1, "foodId": 2},

@@ -47,12 +47,67 @@ Wrath of Cenarius
 # In the game, but not viable in a raid: damage and healing use up its charges at once, which the sim doesn't model
 Talisman of Ascendance
 
+# Crafted with Fiery Core, Lava Core or Core Leather, which only drop in Molten Core
+Black Amnesty
+Black Dragonscale Boots
+Blackfury
+Blackguard
+Chromatic Gauntlets
+Core Marksman Rifle
+Corehound Belt
+Corehound Boots
+Dark Iron Boots
+Dark Iron Bracers
+Dark Iron Destroyer
+Dark Iron Gauntlets
+Dark Iron Helm
+Dark Iron Leggings
+Dark Iron Reaver
+Ebon Hand
+Fiery Chain Girdle
+Fiery Chain Shoulders
+Flarecore Gloves
+Flarecore Leggings
+Flarecore Mantle
+Flarecore Robe
+Flarecore Wraps
+Lava Belt
+Molten Belt
+Molten Helm
+Nightfall
+Sulfuron Hammer
+
+# Crafted in WoWSims' data, but the game's recipe list has no recipe for them
+Bleakwood Hew
+Blood Talon
+Bramblewood Belt
+Bramblewood Boots
+Bramblewood Helm
+Crusader's Boots
+Darkspear
+Dreamscale Breastplate
+Icy Scale Bracers
+Icy Scale Breastplate
+Icy Scale Gauntlets
+Inlaid Thorium Hammer
+Onyxia Scale Breastplate
+Polar Bracers
+Polar Gloves
+Polar Tunic
+Sandstalker Bracers
+Sandstalker Breastplate
+Sandstalker Gauntlets
+Spitfire Bracers
+Spitfire Breastplate
+Spitfire Gauntlets
+Thorium Greatsword
+
 # ---- Not sure: left IN until someone confirms they can't be had. Remove the leading '# ' to exclude.
 
 # Silithus wind stone bosses (Ahn'Qiraj war patch)
 # Elemental Focus Band
 
-# Ahn'Qiraj-era crafting patterns
+# Their plans drop only from Azuregos and the Emerald Dragons (the dragons aren't in the game; is Azuregos?)
 # Sageblade
 # Titanic Leggings
 

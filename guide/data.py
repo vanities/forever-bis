@@ -57,6 +57,7 @@ NOT_OUT = {"Molten Core", "Blackwing Lair", "Ahn'Qiraj", "Naxxramas", "Zul'Gurub
 # not in game yet: the Emerald Dragons' loot, the AQ war signets and Rockfury Bracers
 SKIP = {21186} | set(range(21196, 21211)) | {20577, 20578, 20579, 20580, 20581, 20582, 20599, 20600} | set(range(20615, 20640))
 R14 = ("High Warlord's", "Grand Marshal's")
+MAX_RANK = 10      # PvP rank gear above this (the rank 12-14 epics) is left out: few players ever hold those ranks
 # where the pages go: public/ of the private site repo, checked out as site/ (or wherever SITE_DIR says)
 SITE = os.environ.get("SITE_DIR") or os.path.join(ROOT, "site", "public")
 
@@ -77,6 +78,21 @@ PVP = {ALLIANCE: ("Knight's", "Knight-Lieutenant's", "Knight-Captain's", "Knight
                "Centurion's", "Champion's", "Lieutenant General's", "General's", "Warlord's")}
 
 
+RANKS = [("Private", "Scout"), ("Corporal", "Grunt"), ("Sergeant", "Sergeant"), ("Master Sergeant", "Senior Sergeant"),
+         ("Sergeant Major", "First Sergeant"), ("Knight", "Stone Guard"), ("Knight-Lieutenant", "Blood Guard"),
+         ("Knight-Captain", "Legionnaire"), ("Knight-Champion", "Centurion"), ("Lieutenant Commander", "Champion"),
+         ("Commander", "Lieutenant General"), ("Marshal", "General"), ("Field Marshal", "Warlord"), ("Grand Marshal", "High Warlord")]
+
+def pvp_rank(name):
+    """(rank number, title) a piece of rank gear is named for, e.g. "Marshal's Silk Leggings" -> (12, "Marshal")."""
+    best = None
+    for n, titles in enumerate(RANKS, 1):
+        for t in titles:
+            if name.startswith((t + "'s ", "Premier " + t + "'s ")) and (not best or len(t) > len(best[1])):
+                best = (n, t)
+    return best
+
+
 class Data:
     """The item database, seen by one build (guide/specs.py): what its class can wear, and its Tier 1 set."""
     def __init__(self, ver, spec):
@@ -91,7 +107,14 @@ class Data:
         self.npc = {n["id"]: n["name"] for n in self.db["npcs"]}
         self.faction = {f["id"]: f["name"] for f in self.db.get("factions", [])} if isinstance(self.db.get("factions"), list) else {}
         self.excluded = set(excluded(spec["key"]))
-        self.journal = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "guide", "sources.json"))).items()}
+        p = os.path.join(ROOT, "guide", "quests_later.json")        # quests of phases that aren't out (tools/journal.py)
+        self.later = set(json.load(open(p))) if os.path.exists(p) else set()
+        rows = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "guide", "sources.json"))).items()}
+        self.journal = {i: v for i, v in rows.items() if v[2] != "world"}       # boss loot: says where, over WoWSims
+        # only for items WoWSims has no source for; an unnamed "world drop" above pre-raid item level is a guess
+        # (it lists Ahn'Qiraj bracers), so those stay out
+        self.world = {i: v for i, v in rows.items() if v[2] == "world" and i in self.item and
+                      (v[1] != "World drop" or self.item[i]["scalingOptions"].get("0", {}).get("ilvl", 0) <= 66)}
         old = json.load(open(_file(OLD, "assets/database/db.json", "db.json")))
         self.old_src = {it["id"]: it["sources"] for it in old["items"] if it.get("sources")}
         # the Tier 1 token pieces of this build's set (the crafted pieces of the same name are ordinary items)
@@ -110,6 +133,9 @@ class Data:
         return {self.zone.get(v.get("zoneId")) for s in srcs for v in s.values() if isinstance(v, dict)}
 
     def is_raid(self, i):
+        """Only from a raid: a raid drop that a vendor also sells (Valiant's Waistguard) is pre-raid gear too."""
+        if any("soldBy" in s for s in self.item[i].get("sources") or []):
+            return False
         j = self.journal.get(i)
         return (j and j[2] == "raid") or i in self.tier_ids or bool(self.zones(self.item[i]) & RAIDS_OUT)
 
@@ -118,7 +144,12 @@ class Data:
         it = self.item[i]
         if i in SKIP or it["name"].lower() in self.excluded or any(r in it["name"] for r in R14) or self.zones(it) & NOT_OUT:
             return False
-        return bool(it.get("sources") or self.old_src.get(i) or i in self.journal or i in self.tier_ids)
+        if any("pvp" in s for s in it.get("sources") or []) and (pvp_rank(it["name"]) or (0,))[0] > MAX_RANK:
+            return False
+        srcs = (it.get("sources") or []) + self.old_src.get(i, [])
+        if srcs and i not in self.journal and all("quest" in s and s["quest"].get("id") in self.later for s in srcs):
+            return False            # a reward of quests that aren't released, and nothing else gives it
+        return bool(it.get("sources") or self.old_src.get(i) or i in self.journal or i in self.world or i in self.tier_ids)
 
     def enchant_ok(self, e):
         """An enchant that's in the game: none from Zul'Gurub (Presence of Sight, signets), AQ or Naxxramas (Power of the Scourge)."""
@@ -162,7 +193,11 @@ class Data:
             if k == "soldBy":
                 return "vendor", "Vendor: " + v.get("npcName", "")
             if k == "pvp":
-                return "pvp", "PvP"
+                r = pvp_rank(it["name"])
+                return "pvp", f"PvP rank {r[0]} ({r[1]})" if r else "PvP"
+        if i in self.world:
+            where, who, _ = self.world[i]
+            return "world", f"{who} ({where})" if where else who
         return "world", "?"
 
     def fits(self, it):

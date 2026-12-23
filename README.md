@@ -85,7 +85,12 @@ priority; `SIM_FULL=2000` sets the iterations per sim (for a quick look); `--pru
 
 - **Items, enchants, the simulator, each build's setup:** WoWSims Forever's release for that version.
 - **Which raids are out, and where Forever's new loot drops:** [`guide/sources.json`](guide/sources.json), read from the
-  FojjiCore dungeon journal addon with `tools/journal.py` (WoWSims' database leaves those sources empty).
+  FojjiCore dungeon journal addon with `tools/journal.py` (WoWSims' database leaves those sources empty): boss loot,
+  raid trash, raid quest rewards, and FojjiCore_BiS's world drops. **Re-run it when the addon updates** and bump `REV`
+  in `guide/run.py`, or new loot never gets searched.
+- **Quests that aren't released:** [`guide/quests_later.json`](guide/quests_later.json), from Questie's Forever
+  content phases (same tool). An item whose only sources are those quests is left out.
+- **Left out by rule:** PvP rank gear above rank 10, and everything in [`guide/exclude.txt`](guide/exclude.txt).
 - **Raids not out yet** (Molten Core, BWL, ZG, AQ, Naxx) are recognized from WoWSims v1.0.39's database, the last with their sources.
 - **What a class can wear, and which races it can be:** WoWSims' class tables, copied into `guide/specs.py`.
 

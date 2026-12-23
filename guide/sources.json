@@ -1,18 +1,153 @@
 {
+"647": [
+"",
+"World drop",
+"world"
+],
+"720": [
+"",
+"World drop",
+"world"
+],
+"754": [
+"",
+"World drop",
+"world"
+],
+"791": [
+"",
+"World drop",
+"world"
+],
+"809": [
+"",
+"World drop",
+"world"
+],
+"810": [
+"",
+"World drop",
+"world"
+],
+"811": [
+"",
+"World drop",
+"world"
+],
+"812": [
+"",
+"World drop",
+"world"
+],
+"833": [
+"",
+"World drop",
+"world"
+],
+"862": [
+"Zul'Farrak",
+"Trash mobs",
+"world"
+],
+"867": [
+"",
+"World drop",
+"world"
+],
+"868": [
+"",
+"World drop",
+"world"
+],
+"869": [
+"",
+"World drop",
+"world"
+],
+"870": [
+"",
+"Shore Crawler",
+"world"
+],
+"871": [
+"",
+"World drop",
+"world"
+],
 "872": [
 "The Deadmines",
 "Rhahk'Zor",
 "dungeon"
+],
+"873": [
+"",
+"World drop",
+"world"
 ],
 "888": [
 "Blackfathom Deeps",
 "Lady Sarevess",
 "dungeon"
 ],
+"890": [
+"",
+"World drop",
+"world"
+],
 "932": [
 "Shadowfang Keep",
 "Fel Steed / Shadow Charger",
 "dungeon"
+],
+"934": [
+"",
+"World drop",
+"world"
+],
+"935": [
+"",
+"World drop",
+"world"
+],
+"936": [
+"",
+"World drop",
+"world"
+],
+"937": [
+"",
+"World drop",
+"world"
+],
+"940": [
+"",
+"World drop",
+"world"
+],
+"942": [
+"",
+"World drop",
+"world"
+],
+"943": [
+"",
+"World drop",
+"world"
+],
+"944": [
+"",
+"World drop",
+"world"
+],
+"1076": [
+"The Stockade",
+"Trash",
+"dungeon"
+],
+"1121": [
+"",
+"World drop",
+"world"
 ],
 "1155": [
 "Blackfathom Deeps",
@@ -24,14 +159,64 @@
 "Gilnid",
 "dungeon"
 ],
+"1168": [
+"",
+"World drop",
+"world"
+],
+"1169": [
+"",
+"World drop",
+"world"
+],
 "1177": [
 "Uldaman",
 "Olaf",
 "dungeon"
 ],
+"1203": [
+"",
+"World drop",
+"world"
+],
+"1204": [
+"",
+"World drop",
+"world"
+],
+"1263": [
+"",
+"World drop",
+"world"
+],
+"1265": [
+"",
+"World drop",
+"world"
+],
 "1292": [
 "Shadowfang Keep",
 "Razorclaw the Butcher",
+"dungeon"
+],
+"1315": [
+"",
+"World drop",
+"world"
+],
+"1318": [
+"Shadowfang Keep",
+"Trash",
+"dungeon"
+],
+"1443": [
+"",
+"World drop",
+"world"
+],
+"1454": [
+"Blackfathom Deeps",
+"Trash",
 "dungeon"
 ],
 "1470": [
@@ -39,24 +224,279 @@
 "Gelihast",
 "dungeon"
 ],
+"1486": [
+"Blackfathom Deeps",
+"Trash",
+"dungeon"
+],
+"1604": [
+"",
+"World drop",
+"world"
+],
+"1607": [
+"",
+"World drop",
+"world"
+],
+"1678": [
+"",
+"World drop",
+"world"
+],
+"1713": [
+"",
+"World drop",
+"world"
+],
+"1714": [
+"",
+"World drop",
+"world"
+],
+"1715": [
+"",
+"World drop",
+"world"
+],
+"1716": [
+"",
+"World drop",
+"world"
+],
+"1717": [
+"",
+"World drop",
+"world"
+],
+"1718": [
+"",
+"World drop",
+"world"
+],
+"1720": [
+"",
+"World drop",
+"world"
+],
+"1721": [
+"",
+"World drop",
+"world"
+],
+"1722": [
+"",
+"World drop",
+"world"
+],
+"1726": [
+"",
+"World drop",
+"world"
+],
+"1728": [
+"",
+"World drop",
+"world"
+],
+"1929": [
+"The Deadmines",
+"Trash",
+"dungeon"
+],
+"1934": [
+"The Deadmines",
+"Trash",
+"dungeon"
+],
+"1936": [
+"The Deadmines",
+"Trash",
+"dungeon"
+],
 "1937": [
 "The Deadmines",
 "Sneed's Shredder",
 "dungeon"
+],
+"1951": [
+"The Deadmines",
+"Trash",
+"dungeon"
+],
+"1973": [
+"",
+"World drop",
+"world"
+],
+"1975": [
+"Razorfen Kraul",
+"Trash",
+"dungeon"
+],
+"1978": [
+"Razorfen Kraul",
+"Trash",
+"dungeon"
+],
+"1979": [
+"",
+"World drop",
+"world"
+],
+"1980": [
+"",
+"World drop",
+"world"
+],
+"1981": [
+"",
+"Cinderscale Warrior",
+"world"
+],
+"1982": [
+"",
+"World drop",
+"world"
+],
+"2011": [
+"",
+"World drop",
+"world"
+],
+"2034": [
+"Blackfathom Deeps",
+"Trash",
+"dungeon"
+],
+"2039": [
+"Razorfen Kraul",
+"Trash",
+"dungeon"
+],
+"2059": [
+"",
+"World drop",
+"world"
+],
+"2098": [
+"",
+"World drop",
+"world"
+],
+"2099": [
+"",
+"World drop",
+"world"
+],
+"2100": [
+"",
+"World drop",
+"world"
+],
+"2163": [
+"",
+"World drop",
+"world"
+],
+"2164": [
+"",
+"World drop",
+"world"
 ],
 "2169": [
 "The Deadmines",
 "Sneed's Shredder",
 "dungeon"
 ],
+"2194": [
+"",
+"World drop",
+"world"
+],
+"2236": [
+"",
+"World drop",
+"world"
+],
+"2243": [
+"",
+"World drop",
+"world"
+],
+"2244": [
+"",
+"World drop",
+"world"
+],
+"2245": [
+"",
+"World drop",
+"world"
+],
+"2246": [
+"",
+"World drop",
+"world"
+],
+"2256": [
+"",
+"World drop",
+"world"
+],
+"2271": [
+"Blackfathom Deeps",
+"Trash",
+"dungeon"
+],
+"2276": [
+"",
+"World drop",
+"world"
+],
+"2277": [
+"",
+"World drop",
+"world"
+],
+"2278": [
+"",
+"World drop",
+"world"
+],
 "2280": [
 "The Stockade",
 "Kam Deepfury",
 "dungeon"
 ],
+"2291": [
+"",
+"World drop",
+"world"
+],
+"2299": [
+"",
+"World drop",
+"world"
+],
 "2459": [
 "Uldaman",
 "Eric \\",
+"dungeon"
+],
+"2564": [
+"",
+"World drop",
+"world"
+],
+"2565": [
+"",
+"World drop",
+"world"
+],
+"2567": [
+"Blackfathom Deeps",
+"Trash",
 "dungeon"
 ],
 "2662": [
@@ -69,14 +509,89 @@
 "Guzzler",
 "dungeon"
 ],
+"2721": [
+"",
+"World drop",
+"world"
+],
+"2800": [
+"",
+"World drop",
+"world"
+],
+"2801": [
+"",
+"World drop",
+"world"
+],
+"2802": [
+"",
+"World drop",
+"world"
+],
+"2815": [
+"",
+"World drop",
+"world"
+],
 "2816": [
 "Razorfen Kraul",
 "Death Speaker Jargba",
 "dungeon"
 ],
+"2824": [
+"",
+"World drop",
+"world"
+],
+"2825": [
+"",
+"World drop",
+"world"
+],
 "2874": [
 "The Deadmines",
 "Edwin VanCleef",
+"dungeon"
+],
+"2877": [
+"",
+"World drop",
+"world"
+],
+"2878": [
+"",
+"World drop",
+"world"
+],
+"2879": [
+"",
+"Stormhide",
+"world"
+],
+"2909": [
+"The Stockade",
+"Dextren Ward",
+"dungeon"
+],
+"2911": [
+"",
+"World drop",
+"world"
+],
+"2912": [
+"",
+"World drop",
+"world"
+],
+"2915": [
+"",
+"World drop",
+"world"
+],
+"2926": [
+"The Stockade",
+"Bazil Thredd",
 "dungeon"
 ],
 "2941": [
@@ -89,6 +604,26 @@
 "Bruegal Ironknuckle",
 "dungeon"
 ],
+"2951": [
+"",
+"World drop",
+"world"
+],
+"3020": [
+"",
+"World drop",
+"world"
+],
+"3021": [
+"",
+"World drop",
+"world"
+],
+"3075": [
+"",
+"World drop",
+"world"
+],
 "3078": [
 "Blackfathom Deeps",
 "Lady Sarevess",
@@ -98,6 +633,16 @@
 "Shadowfang Keep",
 "Commander Springvale",
 "dungeon"
+],
+"3194": [
+"Shadowfang Keep",
+"Trash",
+"dungeon"
+],
+"3203": [
+"",
+"World drop",
+"world"
 ],
 "3228": [
 "The Stockade",
@@ -109,15 +654,60 @@
 "Fenrus the Devourer",
 "dungeon"
 ],
+"3413": [
+"Blackfathom Deeps",
+"Trash",
+"dungeon"
+],
+"3415": [
+"Blackfathom Deeps",
+"Trash",
+"dungeon"
+],
 "3456": [
 "Scarlet Monastery Library",
 "Houndmaster Loksey",
+"dungeon"
+],
+"3475": [
+"",
+"World drop",
+"world"
+],
+"3628": [
+"The Stockade",
+"Dextren Ward",
+"dungeon"
+],
+"3630": [
+"The Stockade",
+"Targorr the Dread",
+"dungeon"
+],
+"3637": [
+"The Deadmines",
+"Edwin VanCleef",
+"dungeon"
+],
+"3640": [
+"The Stockade",
+"Kam Deepfury",
 "dungeon"
 ],
 "3748": [
 "Shadowfang Keep",
 "Wolf Master Nandos",
 "dungeon"
+],
+"4090": [
+"",
+"World drop",
+"world"
+],
+"4091": [
+"",
+"World drop",
+"world"
 ],
 "4411": [
 "Gnomeregan",
@@ -133,6 +723,26 @@
 "Gnomeregan",
 "Mekgineer Thermaplugg",
 "dungeon"
+],
+"4438": [
+"Razorfen Kraul",
+"Trash",
+"dungeon"
+],
+"4446": [
+"",
+"World drop",
+"world"
+],
+"4454": [
+"",
+"World drop",
+"world"
+],
+"4696": [
+"",
+"World drop",
+"world"
 ],
 "5187": [
 "The Deadmines",
@@ -209,9 +819,39 @@
 "Rethilgore",
 "dungeon"
 ],
+"5257": [
+"",
+"World drop",
+"world"
+],
+"5266": [
+"",
+"World drop",
+"world"
+],
+"5267": [
+"",
+"World drop",
+"world"
+],
 "5404": [
 "Wailing Caverns",
 "Lady Anacondra",
+"dungeon"
+],
+"5423": [
+"",
+"World drop",
+"world"
+],
+"5426": [
+"",
+"World drop",
+"world"
+],
+"5442": [
+"Shadowfang Keep",
+"Archmage Arugal",
 "dungeon"
 ],
 "5443": [
@@ -224,14 +864,39 @@
 "Miner Johnson",
 "dungeon"
 ],
+"5792": [
+"Razorfen Kraul",
+"Charlga Razorflank",
+"dungeon"
+],
+"5793": [
+"Razorfen Kraul",
+"Charlga Razorflank",
+"dungeon"
+],
+"5881": [
+"Blackfathom Deeps",
+"Twilight Lord Kelris",
+"dungeon"
+],
 "5943": [
 "Shadowfang Keep",
 "Arugal's Voidwalker",
 "dungeon"
 ],
+"5952": [
+"Blackfathom Deeps",
+"Lady Sarevess",
+"dungeon"
+],
 "5970": [
 "Wailing Caverns",
 "Lord Serpentis",
+"dungeon"
+],
+"6212": [
+"Sunken Temple",
+"Jammal'an the Prophet",
 "dungeon"
 ],
 "6220": [
@@ -279,6 +944,21 @@
 "Archmage Arugal",
 "dungeon"
 ],
+"6327": [
+"",
+"World drop",
+"world"
+],
+"6331": [
+"",
+"World drop",
+"world"
+],
+"6332": [
+"",
+"World drop",
+"world"
+],
 "6340": [
 "Shadowfang Keep",
 "Fenrus the Devourer",
@@ -293,6 +973,11 @@
 "Shadowfang Keep",
 "Archmage Arugal",
 "dungeon"
+],
+"6423": [
+"",
+"World drop",
+"world"
 ],
 "6446": [
 "Wailing Caverns",
@@ -354,6 +1039,11 @@
 "Lord Pythas",
 "dungeon"
 ],
+"6622": [
+"",
+"World drop",
+"world"
+],
 "6627": [
 "Wailing Caverns",
 "Mutanus the Devourer",
@@ -392,6 +1082,16 @@
 "6642": [
 "Ruins of Lordaeron",
 "Lordaeron Captain",
+"dungeon"
+],
+"6660": [
+"",
+"World drop",
+"world"
+],
+"6672": [
+"Gnomeregan",
+"Mekgineer Thermaplugg",
 "dungeon"
 ],
 "6679": [
@@ -474,6 +1174,11 @@
 "Blind Hunter",
 "dungeon"
 ],
+"6841": [
+"Razorfen Kraul",
+"Roogug",
+"dungeon"
+],
 "6893": [
 "Gnomeregan",
 "Electrocutioner 6000",
@@ -534,14 +1239,54 @@
 "Aku'mai",
 "dungeon"
 ],
+"7146": [
+"Scarlet Monastery Library",
+"Doan's Strongbox",
+"dungeon"
+],
+"7192": [
+"Gnomeregan",
+"Mekgineer Thermaplugg",
+"dungeon"
+],
 "7230": [
 "The Deadmines",
 "Mr. Smite",
 "dungeon"
 ],
+"7332": [
+"",
+"World drop",
+"world"
+],
+"7468": [
+"",
+"World drop",
+"world"
+],
+"7482": [
+"",
+"World drop",
+"world"
+],
+"7552": [
+"",
+"World drop",
+"world"
+],
+"7666": [
+"Uldaman",
+"Trash",
+"dungeon"
+],
 "7670": [
 "Uldaman",
 "Grimlok",
+"dungeon"
+],
+"7672": [
+"Uldaman",
+"Archaedas",
 "dungeon"
 ],
 "7682": [
@@ -679,6 +1424,16 @@
 "Azshir the Sleepless",
 "dungeon"
 ],
+"7734": [
+"",
+"World drop",
+"world"
+],
+"7740": [
+"Uldaman",
+"Baelog's Chest",
+"dungeon"
+],
 "7741": [
 "Uldaman",
 "Revelosh",
@@ -694,10 +1449,25 @@
 "Houndmaster Loksey",
 "dungeon"
 ],
+"8006": [
+"",
+"World drop",
+"world"
+],
 "8053": [
 "Uldaman",
 "Obsidian Sentinel",
 "dungeon"
+],
+"8122": [
+"",
+"World drop",
+"world"
+],
+"8190": [
+"",
+"World drop",
+"world"
 ],
 "8444": [
 "Zul'Farrak",
@@ -714,6 +1484,16 @@
 "Sergeant Bly",
 "dungeon"
 ],
+"8707": [
+"Zul'Farrak",
+"Gahz'rilla",
+"dungeon"
+],
+"8708": [
+"",
+"World drop",
+"world"
+],
 "9234": [
 "Zul'Farrak",
 "Hydromancer Velratha",
@@ -729,9 +1509,49 @@
 "Stomper Kreeg",
 "dungeon"
 ],
+"9290": [
+"",
+"World drop",
+"world"
+],
+"9299": [
+"Gnomeregan",
+"Mekgineer Thermaplugg",
+"dungeon"
+],
+"9326": [
+"Gnomeregan",
+"Trash",
+"dungeon"
+],
+"9359": [
+"",
+"World drop",
+"world"
+],
+"9375": [
+"",
+"World drop",
+"world"
+],
+"9378": [
+"",
+"World drop",
+"world"
+],
 "9379": [
 "Zul'Farrak",
 "Antu'sul",
+"dungeon"
+],
+"9385": [
+"",
+"World drop",
+"world"
+],
+"9386": [
+"Uldaman",
+"Trash",
 "dungeon"
 ],
 "9387": [
@@ -759,6 +1579,16 @@
 "Eric \\",
 "dungeon"
 ],
+"9395": [
+"",
+"World drop",
+"world"
+],
+"9397": [
+"Uldaman",
+"Trash",
+"dungeon"
+],
 "9398": [
 "Uldaman",
 "Eric \\",
@@ -779,6 +1609,11 @@
 "Baelog",
 "dungeon"
 ],
+"9402": [
+"",
+"World drop",
+"world"
+],
 "9403": [
 "Uldaman",
 "Olaf",
@@ -788,6 +1623,11 @@
 "Uldaman",
 "Olaf",
 "dungeon"
+],
+"9405": [
+"",
+"World drop",
+"world"
 ],
 "9407": [
 "Uldaman",
@@ -848,6 +1688,26 @@
 "Uldaman",
 "Galgann Firehammer",
 "dungeon"
+],
+"9425": [
+"Uldaman",
+"Ironaya and Obsidian Sentinel",
+"dungeon"
+],
+"9433": [
+"",
+"World drop",
+"world"
+],
+"9434": [
+"",
+"World drop",
+"world"
+],
+"9435": [
+"",
+"World drop",
+"world"
 ],
 "9444": [
 "Gnomeregan",
@@ -984,6 +1844,16 @@
 "Ruuzlu",
 "dungeon"
 ],
+"9488": [
+"Gnomeregan",
+"Trash",
+"dungeon"
+],
+"9489": [
+"Gnomeregan",
+"Trash",
+"dungeon"
+],
 "9492": [
 "Gnomeregan",
 "Mekgineer Thermaplugg",
@@ -1009,14 +1879,79 @@
 "Antu'sul",
 "dungeon"
 ],
+"9738": [
+"Wailing Caverns",
+"Lord Cobrahn",
+"dungeon"
+],
+"9739": [
+"Wailing Caverns",
+"Lady Anacondra",
+"dungeon"
+],
+"9740": [
+"Wailing Caverns",
+"Lord Pythas",
+"dungeon"
+],
+"9741": [
+"Wailing Caverns",
+"Lord Serpentis",
+"dungeon"
+],
+"9899": [
+"",
+"World drop",
+"world"
+],
+"9930": [
+"",
+"World drop",
+"world"
+],
+"10088": [
+"",
+"World drop",
+"world"
+],
+"10096": [
+"",
+"World drop",
+"world"
+],
+"10198": [
+"",
+"World drop",
+"world"
+],
 "10330": [
 "Scarlet Monastery Armory",
 "Herod",
 "dungeon"
 ],
+"10374": [
+"",
+"World drop",
+"world"
+],
 "10399": [
 "The Deadmines",
 "Edwin VanCleef",
+"dungeon"
+],
+"10400": [
+"The Deadmines",
+"Trash",
+"dungeon"
+],
+"10401": [
+"The Deadmines",
+"Trash",
+"dungeon"
+],
+"10402": [
+"The Deadmines",
+"Trash",
 "dungeon"
 ],
 "10403": [
@@ -1039,6 +1974,16 @@
 "Lady Anacondra",
 "dungeon"
 ],
+"10413": [
+"Wailing Caverns",
+"Trash",
+"dungeon"
+],
+"10420": [
+"Razorfen Downs",
+"Amnennar the Coldbringer",
+"dungeon"
+],
 "10441": [
 "Wailing Caverns",
 "Mutanus the Devourer",
@@ -1049,6 +1994,21 @@
 "Shade of Eranikus",
 "dungeon"
 ],
+"10572": [
+"Razorfen Downs",
+"Trash",
+"dungeon"
+],
+"10582": [
+"Razorfen Downs",
+"Trash",
+"dungeon"
+],
+"10584": [
+"Razorfen Downs",
+"Trash",
+"dungeon"
+],
 "10660": [
 "Zul'Farrak",
 "Theka the Martyr",
@@ -1057,6 +2017,11 @@
 "10661": [
 "Zul'Farrak",
 "Hydromancer Velratha",
+"dungeon"
+],
+"10663": [
+"Sunken Temple",
+"Avatar of Hakkar",
 "dungeon"
 ],
 "10758": [
@@ -1147,6 +2112,21 @@
 "10777": [
 "Razorfen Downs",
 "Tuten'kash",
+"dungeon"
+],
+"10780": [
+"Sunken Temple",
+"Hakkari Urn",
+"dungeon"
+],
+"10781": [
+"Sunken Temple",
+"Hakkari Urn",
+"dungeon"
+],
+"10782": [
+"Sunken Temple",
+"Hakkari Urn",
 "dungeon"
 ],
 "10783": [
@@ -1314,6 +2294,11 @@
 "Shade of Eranikus",
 "dungeon"
 ],
+"10999": [
+"Blackrock Depths",
+"Fineous Darkvire",
+"dungeon"
+],
 "11086": [
 "Zul'Farrak",
 "Chief Ukorz Sandscalp",
@@ -1344,6 +2329,16 @@
 "Pyromancer Loregrain",
 "dungeon"
 ],
+"11268": [
+"Blackrock Depths",
+"Golem Lord Argelmach",
+"dungeon"
+],
+"11302": [
+"",
+"World drop",
+"world"
+],
 "11310": [
 "Uldaman",
 "Galgann Firehammer",
@@ -1354,9 +2349,34 @@
 "Galgann Firehammer",
 "dungeon"
 ],
+"11312": [
+"Blackrock Depths",
+"Guzzler",
+"dungeon"
+],
+"11313": [
+"Blackrock Depths",
+"Guzzler",
+"dungeon"
+],
 "11325": [
 "Blackrock Depths",
 "Guzzler",
+"dungeon"
+],
+"11446": [
+"Blackrock Depths",
+"Trash",
+"dungeon"
+],
+"11464": [
+"Blackrock Depths",
+"General Angerforge",
+"dungeon"
+],
+"11465": [
+"Blackrock Depths",
+"Golem Lord Argelmach",
 "dungeon"
 ],
 "11602": [
@@ -1539,11 +2559,6 @@
 "Guzzler",
 "dungeon"
 ],
-"11743": [
-"Blackrock Depths",
-"Phalanx",
-"dungeon"
-],
 "11744": [
 "Blackrock Depths",
 "Phalanx",
@@ -1615,11 +2630,6 @@
 "dungeon"
 ],
 "11767": [
-"Blackrock Depths",
-"Lord Incendius",
-"dungeon"
-],
-"11768": [
 "Blackrock Depths",
 "Lord Incendius",
 "dungeon"
@@ -1749,6 +2759,11 @@
 "Ok'thor the Breaker",
 "dungeon"
 ],
+"11827": [
+"Gnomeregan",
+"Crowd Pummeler 9-60",
+"dungeon"
+],
 "11828": [
 "Gnomeregan",
 "Mekgineer Thermaplugg",
@@ -1778,6 +2793,11 @@
 "Blackrock Depths",
 "Fineous Darkvire",
 "dungeon"
+],
+"11874": [
+"",
+"Ancient Spirit",
+"world"
 ],
 "11920": [
 "Blackrock Depths",
@@ -1874,10 +2894,20 @@
 "Dark Coffer",
 "dungeon"
 ],
+"11987": [
+"",
+"World drop",
+"world"
+],
 "12033": [
 "Blackrock Depths",
 "Emperor Dagran Thaurissan",
 "dungeon"
+],
+"12048": [
+"Stratholme",
+"Baron Rivendare",
+"world"
 ],
 "12103": [
 "Stratholme (Live)",
@@ -1949,10 +2979,30 @@
 "Dustwraith",
 "dungeon"
 ],
+"12527": [
+"Blackrock Depths",
+"Trash mobs",
+"world"
+],
 "12534": [
 "Lower Blackrock Spire",
 "Highlord Omokk",
 "dungeon"
+],
+"12550": [
+"Blackrock Depths",
+"Trash mobs",
+"world"
+],
+"12551": [
+"Blackrock Depths",
+"Trash mobs",
+"world"
+],
+"12552": [
+"Blackrock Depths",
+"Trash mobs",
+"world"
 ],
 "12553": [
 "Blackrock Depths",
@@ -1963,6 +3013,11 @@
 "Blackrock Depths",
 "Princess Moira Bronzebeard",
 "dungeon"
+],
+"12555": [
+"Blackrock Depths",
+"Trash mobs",
+"world"
 ],
 "12556": [
 "Blackrock Depths",
@@ -1985,11 +3040,6 @@
 "dungeon"
 ],
 "12587": [
-"Upper Blackrock Spire",
-"Warchief Rend Blackhand",
-"dungeon"
-],
-"12588": [
 "Upper Blackrock Spire",
 "Warchief Rend Blackhand",
 "dungeon"
@@ -2054,6 +3104,11 @@
 "Shadow Hunter Vosh'gajin",
 "dungeon"
 ],
+"12630": [
+"Upper Blackrock Spire",
+"Warchief Rend Blackhand",
+"dungeon"
+],
 "12634": [
 "Lower Blackrock Spire",
 "Bannok Grimaxe",
@@ -2089,9 +3144,14 @@
 "The Beast",
 "dungeon"
 ],
-"12731": [
-"Upper Blackrock Spire",
-"The Beast",
+"12717": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"12735": [
+"Stratholme (Undead)",
+"Ramstein the Gorger",
 "dungeon"
 ],
 "12780": [
@@ -2254,10 +3314,730 @@
 "The Beast",
 "dungeon"
 ],
+"12974": [
+"",
+"World drop",
+"world"
+],
+"12975": [
+"",
+"World drop",
+"world"
+],
+"12976": [
+"",
+"World drop",
+"world"
+],
+"12977": [
+"",
+"World drop",
+"world"
+],
+"12979": [
+"",
+"World drop",
+"world"
+],
+"12982": [
+"",
+"World drop",
+"world"
+],
+"12983": [
+"",
+"World drop",
+"world"
+],
+"12985": [
+"",
+"World drop",
+"world"
+],
+"12987": [
+"",
+"World drop",
+"world"
+],
+"12990": [
+"",
+"World drop",
+"world"
+],
+"12992": [
+"",
+"Lady Anacondra",
+"world"
+],
+"12994": [
+"",
+"World drop",
+"world"
+],
+"12996": [
+"",
+"World drop",
+"world"
+],
+"12997": [
+"",
+"World drop",
+"world"
+],
+"12999": [
+"",
+"World drop",
+"world"
+],
+"13000": [
+"",
+"World drop",
+"world"
+],
+"13001": [
+"",
+"World drop",
+"world"
+],
+"13002": [
+"",
+"World drop",
+"world"
+],
+"13003": [
+"",
+"World drop",
+"world"
+],
+"13004": [
+"",
+"World drop",
+"world"
+],
+"13005": [
+"",
+"World drop",
+"world"
+],
+"13006": [
+"",
+"World drop",
+"world"
+],
+"13007": [
+"",
+"World drop",
+"world"
+],
+"13008": [
+"",
+"World drop",
+"world"
+],
+"13009": [
+"",
+"World drop",
+"world"
+],
+"13010": [
+"",
+"World drop",
+"world"
+],
+"13011": [
+"",
+"World drop",
+"world"
+],
+"13012": [
+"",
+"World drop",
+"world"
+],
+"13013": [
+"",
+"World drop",
+"world"
+],
+"13014": [
+"",
+"World drop",
+"world"
+],
+"13015": [
+"",
+"World drop",
+"world"
+],
+"13016": [
+"",
+"World drop",
+"world"
+],
+"13017": [
+"",
+"World drop",
+"world"
+],
+"13018": [
+"",
+"World drop",
+"world"
+],
+"13019": [
+"",
+"World drop",
+"world"
+],
+"13020": [
+"",
+"World drop",
+"world"
+],
+"13021": [
+"",
+"World drop",
+"world"
+],
+"13022": [
+"",
+"World drop",
+"world"
+],
+"13023": [
+"",
+"World drop",
+"world"
+],
+"13024": [
+"",
+"World drop",
+"world"
+],
+"13025": [
+"",
+"World drop",
+"world"
+],
+"13026": [
+"",
+"World drop",
+"world"
+],
+"13027": [
+"",
+"World drop",
+"world"
+],
+"13028": [
+"",
+"World drop",
+"world"
+],
+"13029": [
+"",
+"World drop",
+"world"
+],
+"13030": [
+"",
+"World drop",
+"world"
+],
+"13031": [
+"",
+"World drop",
+"world"
+],
+"13032": [
+"",
+"World drop",
+"world"
+],
+"13033": [
+"",
+"World drop",
+"world"
+],
+"13034": [
+"",
+"World drop",
+"world"
+],
+"13035": [
+"",
+"World drop",
+"world"
+],
+"13036": [
+"",
+"World drop",
+"world"
+],
+"13037": [
+"",
+"World drop",
+"world"
+],
+"13038": [
+"",
+"World drop",
+"world"
+],
+"13039": [
+"",
+"World drop",
+"world"
+],
+"13040": [
+"",
+"World drop",
+"world"
+],
+"13041": [
+"",
+"World drop",
+"world"
+],
+"13042": [
+"",
+"World drop",
+"world"
+],
+"13043": [
+"",
+"World drop",
+"world"
+],
+"13044": [
+"",
+"World drop",
+"world"
+],
+"13045": [
+"",
+"World drop",
+"world"
+],
+"13046": [
+"",
+"World drop",
+"world"
+],
+"13047": [
+"",
+"World drop",
+"world"
+],
+"13048": [
+"",
+"World drop",
+"world"
+],
+"13049": [
+"",
+"World drop",
+"world"
+],
+"13051": [
+"",
+"World drop",
+"world"
+],
+"13052": [
+"",
+"World drop",
+"world"
+],
+"13053": [
+"",
+"World drop",
+"world"
+],
+"13054": [
+"",
+"World drop",
+"world"
+],
+"13055": [
+"",
+"World drop",
+"world"
+],
+"13056": [
+"",
+"World drop",
+"world"
+],
+"13057": [
+"",
+"World drop",
+"world"
+],
+"13058": [
+"",
+"World drop",
+"world"
+],
+"13059": [
+"",
+"World drop",
+"world"
+],
+"13060": [
+"",
+"World drop",
+"world"
+],
+"13062": [
+"",
+"World drop",
+"world"
+],
+"13063": [
+"",
+"World drop",
+"world"
+],
+"13064": [
+"",
+"World drop",
+"world"
+],
+"13065": [
+"",
+"World drop",
+"world"
+],
+"13066": [
+"",
+"World drop",
+"world"
+],
+"13067": [
+"",
+"World drop",
+"world"
+],
+"13068": [
+"",
+"World drop",
+"world"
+],
+"13070": [
+"",
+"World drop",
+"world"
+],
+"13071": [
+"",
+"World drop",
+"world"
+],
+"13072": [
+"",
+"World drop",
+"world"
+],
+"13073": [
+"",
+"World drop",
+"world"
+],
+"13074": [
+"",
+"World drop",
+"world"
+],
+"13075": [
+"",
+"World drop",
+"world"
+],
+"13076": [
+"",
+"World drop",
+"world"
+],
+"13077": [
+"",
+"World drop",
+"world"
+],
+"13079": [
+"",
+"World drop",
+"world"
+],
+"13081": [
+"",
+"World drop",
+"world"
+],
+"13082": [
+"",
+"World drop",
+"world"
+],
+"13083": [
+"",
+"World drop",
+"world"
+],
+"13084": [
+"",
+"World drop",
+"world"
+],
+"13085": [
+"",
+"World drop",
+"world"
+],
+"13087": [
+"",
+"World drop",
+"world"
+],
+"13088": [
+"",
+"World drop",
+"world"
+],
+"13089": [
+"",
+"World drop",
+"world"
+],
+"13091": [
+"",
+"World drop",
+"world"
+],
+"13093": [
+"",
+"World drop",
+"world"
+],
+"13094": [
+"",
+"World drop",
+"world"
+],
+"13095": [
+"",
+"World drop",
+"world"
+],
+"13096": [
+"",
+"World drop",
+"world"
+],
+"13097": [
+"",
+"World drop",
+"world"
+],
 "13098": [
 "Upper Blackrock Spire",
 "General Drakkisath",
 "dungeon"
+],
+"13099": [
+"",
+"World drop",
+"world"
+],
+"13100": [
+"",
+"World drop",
+"world"
+],
+"13101": [
+"",
+"World drop",
+"world"
+],
+"13102": [
+"",
+"World drop",
+"world"
+],
+"13103": [
+"",
+"World drop",
+"world"
+],
+"13105": [
+"",
+"World drop",
+"world"
+],
+"13106": [
+"",
+"World drop",
+"world"
+],
+"13107": [
+"",
+"World drop",
+"world"
+],
+"13108": [
+"",
+"World drop",
+"world"
+],
+"13109": [
+"",
+"World drop",
+"world"
+],
+"13110": [
+"",
+"World drop",
+"world"
+],
+"13111": [
+"",
+"World drop",
+"world"
+],
+"13112": [
+"",
+"World drop",
+"world"
+],
+"13113": [
+"",
+"World drop",
+"world"
+],
+"13114": [
+"",
+"World drop",
+"world"
+],
+"13115": [
+"",
+"World drop",
+"world"
+],
+"13116": [
+"",
+"World drop",
+"world"
+],
+"13117": [
+"",
+"World drop",
+"world"
+],
+"13118": [
+"",
+"World drop",
+"world"
+],
+"13119": [
+"",
+"World drop",
+"world"
+],
+"13120": [
+"",
+"World drop",
+"world"
+],
+"13121": [
+"",
+"World drop",
+"world"
+],
+"13122": [
+"",
+"World drop",
+"world"
+],
+"13123": [
+"",
+"World drop",
+"world"
+],
+"13124": [
+"",
+"World drop",
+"world"
+],
+"13125": [
+"",
+"World drop",
+"world"
+],
+"13126": [
+"",
+"World drop",
+"world"
+],
+"13127": [
+"",
+"World drop",
+"world"
+],
+"13128": [
+"",
+"World drop",
+"world"
+],
+"13129": [
+"",
+"World drop",
+"world"
+],
+"13130": [
+"",
+"World drop",
+"world"
+],
+"13131": [
+"",
+"Thicket Lurker",
+"world"
+],
+"13132": [
+"",
+"World drop",
+"world"
+],
+"13133": [
+"",
+"World drop",
+"world"
+],
+"13134": [
+"",
+"World drop",
+"world"
+],
+"13135": [
+"",
+"World drop",
+"world"
+],
+"13137": [
+"",
+"World drop",
+"world"
+],
+"13138": [
+"",
+"World drop",
+"world"
+],
+"13139": [
+"",
+"World drop",
+"world"
 ],
 "13141": [
 "Upper Blackrock Spire",
@@ -2274,10 +4054,20 @@
 "Overlord Wyrmthalak",
 "dungeon"
 ],
-"13148": [
-"Lower Blackrock Spire",
-"Overlord Wyrmthalak",
-"dungeon"
+"13144": [
+"",
+"World drop",
+"world"
+],
+"13145": [
+"",
+"World drop",
+"world"
+],
+"13146": [
+"",
+"World drop",
+"world"
 ],
 "13161": [
 "Lower Blackrock Spire",
@@ -2324,12 +4114,12 @@
 "Highlord Omokk",
 "dungeon"
 ],
-"13173": [
-"Lower Blackrock Spire",
-"War Master Voone",
+"13172": [
+"Stratholme (Live)",
+"Ezra Grimm",
 "dungeon"
 ],
-"13175": [
+"13173": [
 "Lower Blackrock Spire",
 "War Master Voone",
 "dungeon"
@@ -2378,6 +4168,11 @@
 "Lower Blackrock Spire",
 "Ghok Bashguud",
 "dungeon"
+],
+"13199": [
+"",
+"World drop",
+"world"
 ],
 "13203": [
 "Lower Blackrock Spire",
@@ -2447,6 +4242,11 @@
 "13250": [
 "Stratholme (Live)",
 "Balnazzar",
+"dungeon"
+],
+"13251": [
+"Stratholme (Undead)",
+"Baron Rivendare",
 "dungeon"
 ],
 "13252": [
@@ -2579,6 +4379,16 @@
 "Baron Rivendare",
 "dungeon"
 ],
+"13350": [
+"Stratholme (Undead)",
+"Black Guard Swordsmith",
+"dungeon"
+],
+"13351": [
+"Stratholme (Live)",
+"Crimson Hammersmith",
+"dungeon"
+],
 "13353": [
 "Stratholme (Live)",
 "Balnazzar",
@@ -2612,6 +4422,11 @@
 "13369": [
 "Stratholme (Live)",
 "Balnazzar",
+"dungeon"
+],
+"13371": [
+"Upper Blackrock Spire",
+"Father Flame",
 "dungeon"
 ],
 "13372": [
@@ -2796,7 +4611,7 @@
 ],
 "13483": [
 "Blackrock Depths",
-"Guzzler",
+"Plugger Spazzring",
 "dungeon"
 ],
 "13498": [
@@ -2939,6 +4754,16 @@
 "Baroness Anastari",
 "dungeon"
 ],
+"13626": [
+"Scholomance",
+"Ras Frostwhisper",
+"dungeon"
+],
+"13725": [
+"Scholomance",
+"Jandice Barov",
+"dungeon"
+],
 "13873": [
 "Scholomance",
 "Rattlegore",
@@ -2955,11 +4780,6 @@
 "dungeon"
 ],
 "13944": [
-"Scholomance",
-"Darkmaster Gandling",
-"dungeon"
-],
-"13950": [
 "Scholomance",
 "Darkmaster Gandling",
 "dungeon"
@@ -3114,6 +4934,11 @@
 "Rattlegore",
 "dungeon"
 ],
+"14536": [
+"Scholomance",
+"Trash",
+"dungeon"
+],
 "14537": [
 "Scholomance",
 "Rattlegore",
@@ -3129,12 +4954,12 @@
 "Rattlegore",
 "dungeon"
 ],
-"14541": [
-"Scholomance",
-"Jandice Barov",
+"14540": [
+"Ragefire Chasm",
+"Taragaman the Hungerer",
 "dungeon"
 ],
-"14543": [
+"14541": [
 "Scholomance",
 "Jandice Barov",
 "dungeon"
@@ -3148,6 +4973,46 @@
 "Scholomance",
 "Jandice Barov",
 "dungeon"
+],
+"14549": [
+"",
+"World drop",
+"world"
+],
+"14551": [
+"",
+"World drop",
+"world"
+],
+"14552": [
+"",
+"World drop",
+"world"
+],
+"14553": [
+"",
+"World drop",
+"world"
+],
+"14554": [
+"",
+"World drop",
+"world"
+],
+"14555": [
+"",
+"World drop",
+"world"
+],
+"14557": [
+"",
+"World drop",
+"world"
+],
+"14558": [
+"",
+"World drop",
+"world"
 ],
 "14576": [
 "Scholomance",
@@ -3276,7 +5141,22 @@
 ],
 "15759": [
 "Blackrock Depths",
-"Guzzler",
+"Plugger Spazzring",
+"dungeon"
+],
+"15880": [
+"Stratholme (Undead)",
+"Ramstein the Gorger",
+"dungeon"
+],
+"16039": [
+"",
+"World drop",
+"world"
+],
+"16663": [
+"Upper Blackrock Spire",
+"General Drakkisath",
 "dungeon"
 ],
 "16665": [
@@ -3307,6 +5187,11 @@
 "16670": [
 "Lower Blackrock Spire",
 "Highlord Omokk",
+"dungeon"
+],
+"16671": [
+"Scholomance",
+"Trash",
 "dungeon"
 ],
 "16672": [
@@ -3344,6 +5229,16 @@
 "Overlord Wyrmthalak",
 "dungeon"
 ],
+"16680": [
+"Upper Blackrock Spire",
+"Trash mobs (BoE)",
+"world"
+],
+"16681": [
+"Upper Blackrock Spire / Stratholme",
+"Trash mobs (BoE)",
+"world"
+],
 "16682": [
 "Stratholme (Live)",
 "Hearthsinger Forresten",
@@ -3353,6 +5248,11 @@
 "Scholomance",
 "Doctor Theolen Krastinov",
 "dungeon"
+],
+"16685": [
+"Blackrock Spire, Stratholme, Scholomance",
+"Trash mobs (BoE)",
+"world"
 ],
 "16686": [
 "Scholomance",
@@ -3402,6 +5302,11 @@
 "16695": [
 "Upper Blackrock Spire",
 "Solakar Flamewreath",
+"dungeon"
+],
+"16697": [
+"Stratholme (Live)",
+"Trash",
 "dungeon"
 ],
 "16698": [
@@ -3469,6 +5374,16 @@
 "Shadow Hunter Vosh'gajin",
 "dungeon"
 ],
+"16713": [
+"Blackrock Spire",
+"Trash mobs (BoE)",
+"world"
+],
+"16714": [
+"Scholomance",
+"Trash",
+"dungeon"
+],
 "16715": [
 "Lower Blackrock Spire",
 "Mother Smolderweb",
@@ -3508,6 +5423,11 @@
 "Scholomance",
 "Lord Alexei Barov",
 "dungeon"
+],
+"16723": [
+"Stratholme",
+"Trash mobs (BoE)",
+"world"
 ],
 "16724": [
 "Stratholme (Live)",
@@ -3564,6 +5484,11 @@
 "Kirtonos the Herald",
 "dungeon"
 ],
+"16735": [
+"Blackrock Spire",
+"Trash mobs (BoE)",
+"world"
+],
 "16737": [
 "Stratholme (Undead)",
 "Ramstein the Gorger",
@@ -3573,6 +5498,16 @@
 "Blackfathom Deeps",
 "Baron Aquanis",
 "dungeon"
+],
+"16790": [
+"Blackfathom Deeps",
+"Trash",
+"dungeon"
+],
+"17007": [
+"",
+"World drop",
+"world"
 ],
 "17008": [
 "Razorfen Kraul",
@@ -3604,6 +5539,11 @@
 "Onyxia",
 "raid"
 ],
+"17322": [
+"Upper Blackrock Spire",
+"Pyroguard Emberseer",
+"dungeon"
+],
 "17413": [
 "Onyxia's Lair",
 "Onyxia",
@@ -3623,6 +5563,16 @@
 "Onyxia's Lair",
 "Onyxia",
 "raid"
+],
+"17702": [
+"Maraudon",
+"Noxxion",
+"dungeon"
+],
+"17703": [
+"Maraudon",
+"Lord Vyletongue",
+"dungeon"
 ],
 "17707": [
 "Maraudon",
@@ -3919,6 +5869,16 @@
 "Knot Thimblejack's Cache",
 "dungeon"
 ],
+"18259": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"18261": [
+"Dire Maul East",
+"Pusillin",
+"dungeon"
+],
 "18266": [
 "Dire Maul North",
 "Guard Fengus",
@@ -3954,6 +5914,21 @@
 "Stomper Kreeg",
 "dungeon"
 ],
+"18289": [
+"Dire Maul East",
+"Trash",
+"dungeon"
+],
+"18291": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"18299": [
+"Dire Maul East",
+"Hydrospawn",
+"dungeon"
+],
 "18301": [
 "Dire Maul East",
 "Lethtendris",
@@ -3962,6 +5937,16 @@
 "18302": [
 "Dire Maul East",
 "Lethtendris",
+"dungeon"
+],
+"18303": [
+"Dire Maul East",
+"Pusillin",
+"dungeon"
+],
+"18304": [
+"Dire Maul East",
+"Pusillin",
 "dungeon"
 ],
 "18305": [
@@ -4039,6 +6024,11 @@
 "Zevrim Thornhoof",
 "dungeon"
 ],
+"18320": [
+"Dire Maul East",
+"Pusillin",
+"dungeon"
+],
 "18321": [
 "Dire Maul East",
 "Alzzin the Wildshaper",
@@ -4079,6 +6069,21 @@
 "Alzzin the Wildshaper",
 "dungeon"
 ],
+"18332": [
+"Dire Maul East",
+"Trash",
+"dungeon"
+],
+"18333": [
+"Dire Maul East",
+"Hydrospawn",
+"dungeon"
+],
+"18334": [
+"Dire Maul North",
+"King Gordok",
+"dungeon"
+],
 "18345": [
 "Dire Maul West",
 "Tsu'zee",
@@ -4117,6 +6122,56 @@
 "18353": [
 "Dire Maul West",
 "Tendris Warpwood",
+"dungeon"
+],
+"18354": [
+"Dire Maul East",
+"Pimgib",
+"dungeon"
+],
+"18356": [
+"Dire Maul East",
+"Alzzin the Wildshaper",
+"dungeon"
+],
+"18357": [
+"Dire Maul East",
+"Hydrospawn",
+"dungeon"
+],
+"18358": [
+"Dire Maul East",
+"Zevrim Thornhoof",
+"dungeon"
+],
+"18359": [
+"Dire Maul East",
+"Zevrim Thornhoof",
+"dungeon"
+],
+"18360": [
+"Dire Maul East",
+"A Dusty Tome",
+"dungeon"
+],
+"18361": [
+"Dire Maul East",
+"Zevrim Thornhoof",
+"dungeon"
+],
+"18362": [
+"Dire Maul East",
+"Hydrospawn",
+"dungeon"
+],
+"18363": [
+"Dire Maul East",
+"Hydrospawn",
+"dungeon"
+],
+"18364": [
+"Dire Maul East",
+"A Dusty Tome",
 "dungeon"
 ],
 "18370": [
@@ -4259,6 +6314,26 @@
 "Magister Kalendris",
 "dungeon"
 ],
+"18401": [
+"Dire Maul East",
+"A Dusty Tome",
+"dungeon"
+],
+"18403": [
+"Onyxia's Lair",
+"Quest: Head of Onyxia",
+"raid"
+],
+"18404": [
+"Onyxia's Lair",
+"Quest: Head of Onyxia",
+"raid"
+],
+"18406": [
+"Onyxia's Lair",
+"Quest: Head of Onyxia",
+"raid"
+],
 "18414": [
 "Dire Maul North",
 "Knot Thimblejack's Cache",
@@ -4297,6 +6372,11 @@
 "18425": [
 "Dire Maul North",
 "Stomper Kreeg",
+"dungeon"
+],
+"18426": [
+"Dire Maul East",
+"Lethtendris",
 "dungeon"
 ],
 "18450": [
@@ -4339,6 +6419,46 @@
 "Guard Mol'dar",
 "dungeon"
 ],
+"18475": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18476": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18477": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18478": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18479": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18480": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18481": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18482": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
 "18483": [
 "Dire Maul North",
 "Cho'Rush the Observer",
@@ -4369,6 +6489,11 @@
 "Guard Mol'dar",
 "dungeon"
 ],
+"18495": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
 "18496": [
 "Dire Maul North",
 "Guard Mol'dar",
@@ -4382,6 +6507,16 @@
 "18498": [
 "Dire Maul North",
 "Guard Mol'dar",
+"dungeon"
+],
+"18499": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18500": [
+"Dire Maul North",
+"Gordok Tribute",
 "dungeon"
 ],
 "18502": [
@@ -4474,9 +6609,54 @@
 "King Gordok",
 "dungeon"
 ],
+"18528": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18529": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18530": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18531": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18532": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18533": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18534": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18537": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
+"18538": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
 "18592": [
 "Blackrock Depths",
-"Guzzler",
+"A Binding Contract",
 "dungeon"
 ],
 "18600": [
@@ -4489,10 +6669,35 @@
 "Guzzler",
 "dungeon"
 ],
+"18655": [
+"Dire Maul North",
+"Gordok Tribute",
+"dungeon"
+],
 "18657": [
 "Upper Blackrock Spire",
 "Solakar Flamewreath",
 "dungeon"
+],
+"18671": [
+"Un'Goro Crater",
+"Baron Charr",
+"world"
+],
+"18673": [
+"",
+"Avalanchion",
+"world"
+],
+"18676": [
+"Silithus",
+"The Windreaver",
+"world"
+],
+"18678": [
+"Winterspring",
+"Princess Tempestria",
+"world"
 ],
 "18680": [
 "Scholomance",
@@ -4564,10 +6769,40 @@
 "Ras Frostwhisper",
 "dungeon"
 ],
+"18700": [
+"Scholomance",
+"Trash mobs",
+"world"
+],
+"18702": [
+"Scholomance",
+"Trash mobs",
+"world"
+],
 "18705": [
 "Onyxia's Lair",
 "Onyxia",
 "raid"
+],
+"18709": [
+"",
+"World drop",
+"world"
+],
+"18710": [
+"",
+"World drop",
+"world"
+],
+"18711": [
+"",
+"World drop",
+"world"
+],
+"18712": [
+"",
+"World drop",
+"world"
 ],
 "18716": [
 "Stratholme (Live)",
@@ -4664,6 +6899,31 @@
 "Nerub'enkan",
 "dungeon"
 ],
+"18742": [
+"Stratholme",
+"Trash mobs",
+"world"
+],
+"18754": [
+"Dire Maul West",
+"Lord Hel'nurath",
+"dungeon"
+],
+"18755": [
+"Dire Maul West",
+"Lord Hel'nurath",
+"dungeon"
+],
+"18756": [
+"Dire Maul West",
+"Lord Hel'nurath",
+"dungeon"
+],
+"18757": [
+"Dire Maul West",
+"Lord Hel'nurath",
+"dungeon"
+],
 "18758": [
 "Scholomance",
 "Death Knight Darkreaver",
@@ -4714,10 +6974,20 @@
 "Urok Doomhowl",
 "dungeon"
 ],
+"18807": [
+"",
+"World drop",
+"world"
+],
 "18813": [
 "Onyxia's Lair",
 "Onyxia",
 "raid"
+],
+"19109": [
+"",
+"Lokholar the Ice Lord",
+"world"
 ],
 "19227": [
 "Upper Blackrock Spire",
@@ -4739,6 +7009,36 @@
 "Darkmaster Gandling",
 "dungeon"
 ],
+"19287": [
+"Darkmoon Faire",
+"Darkmoon Warlords Deck",
+"world"
+],
+"19288": [
+"Darkmoon Faire",
+"Darkmoon Beast Deck",
+"world"
+],
+"19289": [
+"Darkmoon Faire",
+"Darkmoon Elementals Deck",
+"world"
+],
+"19290": [
+"Darkmoon Faire",
+"Darkmoon Portals Deck",
+"world"
+],
+"19426": [
+"Gelvas Grimegate",
+"Darkmoon Faire, 1200 tickets",
+"world"
+],
+"19491": [
+"Gelvas Grimegate",
+"Darkmoon Faire, 1200 tickets",
+"world"
+],
 "19507": [
 "Scarlet Monastery Cathedral",
 "High Inquisitor Fairbanks",
@@ -4753,6 +7053,21 @@
 "Scarlet Monastery Cathedral",
 "High Inquisitor Fairbanks",
 "dungeon"
+],
+"20025": [
+"Sunken Temple",
+"Morphaz",
+"dungeon"
+],
+"20085": [
+"Sunken Temple",
+"Morphaz",
+"dungeon"
+],
+"20133": [
+"",
+"World drop",
+"world"
 ],
 "20606": [
 "Sunken Temple",
@@ -4769,6 +7084,26 @@
 "Balcony Minibosses",
 "dungeon"
 ],
+"20682": [
+"Silithus",
+"Prince Skaldrenox",
+"world"
+],
+"20695": [
+"",
+"World drop",
+"world"
+],
+"20706": [
+"",
+"World drop",
+"world"
+],
+"20721": [
+"",
+"World drop",
+"world"
+],
 "21106": [
 "Onyxia's Lair",
 "Onyxia",
@@ -4778,6 +7113,11 @@
 "Onyxia's Lair",
 "Onyxia",
 "raid"
+],
+"21587": [
+"",
+"World drop",
+"world"
 ],
 "22204": [
 "Blackrock Depths",
@@ -4914,6 +7254,36 @@
 "Guzzler",
 "dungeon"
 ],
+"22301": [
+"Stratholme (Live)",
+"Jarien and Sothos",
+"dungeon"
+],
+"22302": [
+"Upper Blackrock Spire",
+"Lord Valthalak",
+"dungeon"
+],
+"22303": [
+"Scholomance",
+"Kormok",
+"dungeon"
+],
+"22304": [
+"Dire Maul East",
+"Isalien",
+"dungeon"
+],
+"22305": [
+"Blackrock Depths",
+"Theldren",
+"dungeon"
+],
+"22306": [
+"Lower Blackrock Spire",
+"Mor Grayhoof",
+"dungeon"
+],
 "22309": [
 "Dire Maul West",
 "Magister Kalendris",
@@ -4929,14 +7299,129 @@
 "Halycon",
 "dungeon"
 ],
+"22314": [
+"Dire Maul East",
+"Isalien",
+"dungeon"
+],
+"22315": [
+"Dire Maul East",
+"Isalien",
+"dungeon"
+],
+"22317": [
+"Blackrock Depths",
+"Theldren",
+"dungeon"
+],
+"22318": [
+"Blackrock Depths",
+"Theldren",
+"dungeon"
+],
+"22319": [
+"Lower Blackrock Spire",
+"Mor Grayhoof",
+"dungeon"
+],
 "22321": [
 "Lower Blackrock Spire",
 "Overlord Wyrmthalak",
 "dungeon"
 ],
+"22322": [
+"Lower Blackrock Spire",
+"Mor Grayhoof",
+"dungeon"
+],
+"22325": [
+"Lower Blackrock Spire",
+"Mor Grayhoof",
+"dungeon"
+],
+"22326": [
+"Scholomance",
+"Kormok",
+"dungeon"
+],
+"22327": [
+"Stratholme (Live)",
+"Jarien and Sothos",
+"dungeon"
+],
+"22328": [
+"Stratholme (Live)",
+"Jarien and Sothos",
+"dungeon"
+],
+"22329": [
+"Stratholme (Live)",
+"Jarien and Sothos",
+"dungeon"
+],
+"22330": [
+"Blackrock Depths",
+"Theldren",
+"dungeon"
+],
+"22331": [
+"Scholomance",
+"Kormok",
+"dungeon"
+],
+"22332": [
+"Scholomance",
+"Kormok",
+"dungeon"
+],
+"22333": [
+"Scholomance",
+"Kormok",
+"dungeon"
+],
 "22334": [
 "Stratholme (Live)",
 "Balnazzar",
+"dungeon"
+],
+"22335": [
+"Upper Blackrock Spire",
+"Lord Valthalak",
+"dungeon"
+],
+"22336": [
+"Upper Blackrock Spire",
+"Lord Valthalak",
+"dungeon"
+],
+"22337": [
+"Upper Blackrock Spire",
+"Lord Valthalak",
+"dungeon"
+],
+"22339": [
+"Upper Blackrock Spire",
+"Lord Valthalak",
+"dungeon"
+],
+"22340": [
+"Upper Blackrock Spire",
+"Lord Valthalak",
+"dungeon"
+],
+"22342": [
+"Upper Blackrock Spire",
+"Lord Valthalak",
+"dungeon"
+],
+"22343": [
+"Upper Blackrock Spire",
+"Lord Valthalak",
+"dungeon"
+],
+"22345": [
+"Dire Maul East",
+"Isalien",
 "dungeon"
 ],
 "22393": [
@@ -4959,9 +7444,19 @@
 "Lord Roccor",
 "dungeon"
 ],
+"22398": [
+"Lower Blackrock Spire",
+"Mor Grayhoof",
+"dungeon"
+],
 "22400": [
 "Blackrock Depths",
 "Magmus",
+"dungeon"
+],
+"22401": [
+"Dire Maul East",
+"Isalien",
 "dungeon"
 ],
 "22403": [
@@ -5019,15 +7514,50 @@
 "Darkmaster Gandling",
 "dungeon"
 ],
+"22444": [
+"Sunken Temple",
+"Atal'alarion",
+"dungeon"
+],
+"22472": [
+"Dire Maul East",
+"Isalien",
+"dungeon"
+],
+"22890": [
+"Onyxia's Lair",
+"Onyxia",
+"raid"
+],
+"22891": [
+"Onyxia's Lair",
+"Onyxia",
+"raid"
+],
 "22897": [
 "Stratholme (Live)",
 "Archivist Galford",
 "dungeon"
 ],
+"23125": [
+"Stratholme",
+"Balzaphon",
+"world"
+],
+"23197": [
+"",
+"World drop",
+"world"
+],
 "23198": [
 "Stratholme (Undead)",
 "Magistrate Barthilas",
 "dungeon"
+],
+"23199": [
+"",
+"World drop",
+"world"
 ],
 "23200": [
 "Scholomance",
@@ -5039,6 +7569,11 @@
 "Instructor Malicia",
 "dungeon"
 ],
+"23203": [
+"",
+"World drop",
+"world"
+],
 "23320": [
 "Blackrock Depths",
 "Ambassador Flamelash",
@@ -5048,6 +7583,41 @@
 "Upper Blackrock Spire",
 "The Beast",
 "dungeon"
+],
+"24222": [
+"",
+"World drop",
+"world"
+],
+"211940": [
+"",
+"World drop",
+"world"
+],
+"217497": [
+"",
+"World drop",
+"world"
+],
+"221344": [
+"",
+"World drop",
+"world"
+],
+"221518": [
+"",
+"World drop",
+"world"
+],
+"227911": [
+"Upper Blackrock Spire",
+"Warchief Rend Blackhand",
+"dungeon"
+],
+"227935": [
+"",
+"World drop",
+"world"
 ],
 "228162": [
 "Onyxia's Lair",
@@ -5063,6 +7633,21 @@
 "Onyxia's Lair",
 "Onyxia",
 "raid"
+],
+"234819": [
+"",
+"World drop",
+"world"
+],
+"235044": [
+"",
+"World drop",
+"world"
+],
+"249519": [
+"Lower Blackrock Spire",
+"Mor Grayhoof",
+"dungeon"
 ],
 "249520": [
 "Upper Blackrock Spire",
@@ -5089,9 +7674,94 @@
 "Withermaw",
 "dungeon"
 ],
-"251361": [
+"249698": [
+"Blackmaw Hold",
+"Impaan the Imprisoner",
+"dungeon"
+],
+"251340": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"251341": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"251342": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"251343": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"251344": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"251345": [
 "Wailing Caverns",
-"Kresh",
+"Lord Pythas",
+"dungeon"
+],
+"251346": [
+"Wailing Caverns",
+"Lord Pythas",
+"dungeon"
+],
+"251347": [
+"Wailing Caverns",
+"Lord Pythas",
+"dungeon"
+],
+"251348": [
+"Wailing Caverns",
+"Lord Pythas",
+"dungeon"
+],
+"251349": [
+"Wailing Caverns",
+"Lord Pythas",
+"dungeon"
+],
+"251350": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"251351": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"251352": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"251353": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"251354": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"251360": [
+"Ragefire Chasm",
+"Jergosh the Invoker",
+"dungeon"
+],
+"251361": [
+"Ragefire Chasm",
+"Taragaman the Hungerer",
 "dungeon"
 ],
 "251362": [
@@ -5100,8 +7770,8 @@
 "dungeon"
 ],
 "251363": [
-"The Deadmines",
-"Rhahk'Zor",
+"Ragefire Chasm",
+"Taragaman the Hungerer",
 "dungeon"
 ],
 "251376": [
@@ -5134,6 +7804,21 @@
 "Obsidian Sentinel",
 "dungeon"
 ],
+"251453": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"251961": [
+"City of Dalaran",
+"Shade of the Archmage",
+"dungeon"
+],
+"251983": [
+"City of Dalaran",
+"Fel Ancient",
+"dungeon"
+],
 "252455": [
 "Blackfathom Deeps",
 "Gelihast",
@@ -5159,6 +7844,36 @@
 "Twilight Lord Kelris",
 "dungeon"
 ],
+"252771": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"252772": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"252773": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"252774": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"252775": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"252776": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
 "252777": [
 "The Deadmines",
 "Captain Greenskin",
@@ -5175,13 +7890,43 @@
 "dungeon"
 ],
 "252781": [
-"The Deadmines",
-"Cookie",
+"Ragefire Chasm",
+"Oggleflint",
 "dungeon"
 ],
 "252782": [
+"Ragefire Chasm",
+"Oggleflint",
+"dungeon"
+],
+"252792": [
 "Wailing Caverns",
-"Lady Anacondra",
+"Lord Pythas",
+"dungeon"
+],
+"252793": [
+"Wailing Caverns",
+"Lord Pythas",
+"dungeon"
+],
+"252794": [
+"Wailing Caverns",
+"Lord Pythas",
+"dungeon"
+],
+"252795": [
+"Wailing Caverns",
+"Lord Pythas",
+"dungeon"
+],
+"252796": [
+"Wailing Caverns",
+"Lord Pythas",
+"dungeon"
+],
+"252797": [
+"Wailing Caverns",
+"Lord Pythas",
 "dungeon"
 ],
 "252798": [
@@ -5197,6 +7942,36 @@
 "252802": [
 "Blackfathom Deeps",
 "Ghamoo-ra",
+"dungeon"
+],
+"252814": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"252815": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"252816": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"252817": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"252818": [
+"Blackfathom Deeps",
+"Gelihast",
+"dungeon"
+],
+"252819": [
+"Shadowfang Keep",
+"Fel Steed / Shadow Charger",
 "dungeon"
 ],
 "252821": [
@@ -5235,8 +8010,18 @@
 "dungeon"
 ],
 "253906": [
-"The Deadmines",
-"Mr. Smite",
+"Ragefire Chasm",
+"Jergosh the Invoker",
+"dungeon"
+],
+"253908": [
+"Ragefire Chasm",
+"Bazzalan",
+"dungeon"
+],
+"253910": [
+"Ragefire Chasm",
+"Bazzalan",
 "dungeon"
 ],
 "253912": [
@@ -5274,20 +8059,145 @@
 "Old Serra'kis",
 "dungeon"
 ],
+"260183": [
+"",
+"World drop",
+"world"
+],
+"260184": [
+"",
+"World drop",
+"world"
+],
+"260185": [
+"",
+"World drop",
+"world"
+],
+"260210": [
+"",
+"World drop",
+"world"
+],
+"260211": [
+"",
+"World drop",
+"world"
+],
+"260212": [
+"",
+"World drop",
+"world"
+],
+"260216": [
+"",
+"World drop",
+"world"
+],
+"260217": [
+"",
+"World drop",
+"world"
+],
+"260218": [
+"",
+"World drop",
+"world"
+],
+"260219": [
+"",
+"World drop",
+"world"
+],
+"263992": [
+"Alcaz Prison",
+"Overseer Wrex",
+"dungeon"
+],
 "266151": [
 "Hyjal Summit",
 "Nythus the Dreambound",
 "raid"
+],
+"266152": [
+"Hyjal Summit",
+"Quest: Taldramir quest chain",
+"raid"
+],
+"266153": [
+"Hyjal Summit",
+"Quest: Taldramir quest chain",
+"raid"
+],
+"266436": [
+"Hyjal Summit",
+"Undying Leaves (all bosses)",
+"raid"
+],
+"267086": [
+"Krol'dok Stronghold",
+"Overlord Mugg",
+"dungeon"
+],
+"267104": [
+"Krol'dok Stronghold",
+"Nar'gurk",
+"dungeon"
 ],
 "267234": [
 "Krol'dok Stronghold",
 "Twilight Commander Zarmok",
 "dungeon"
 ],
+"268518": [
+"Ruins of Lordaeron",
+"The Baron",
+"dungeon"
+],
+"268873": [
+"",
+"World drop",
+"world"
+],
 "269027": [
 "Barrow Deeps",
 "Sonya Darkhallow",
 "raid"
+],
+"270117": [
+"",
+"World drop",
+"world"
+],
+"270118": [
+"",
+"World drop",
+"world"
+],
+"270120": [
+"",
+"World drop",
+"world"
+],
+"270121": [
+"",
+"World drop",
+"world"
+],
+"270124": [
+"",
+"World drop",
+"world"
+],
+"270125": [
+"",
+"World drop",
+"world"
+],
+"270180": [
+"Excavation Site: Wetlands",
+"Highland Horror",
+"dungeon"
 ],
 "270227": [
 "Hall of Thanes",
@@ -5327,6 +8237,11 @@
 "270261": [
 "Hall of Thanes",
 "Durgen Dirgehammer",
+"dungeon"
+],
+"270865": [
+"Excavation Site: Wetlands",
+"Relic Guardian",
 "dungeon"
 ],
 "270866": [
@@ -5444,10 +8359,60 @@
 "Viktor the Vile",
 "dungeon"
 ],
+"271716": [
+"",
+"World drop",
+"world"
+],
 "271718": [
 "The Drowned City",
 "Zul'Alai",
 "dungeon"
+],
+"271719": [
+"",
+"World drop",
+"world"
+],
+"271720": [
+"",
+"World drop",
+"world"
+],
+"271721": [
+"Krol'dok Stronghold",
+"Overlord Mugg",
+"dungeon"
+],
+"271801": [
+"",
+"World drop",
+"world"
+],
+"271803": [
+"",
+"World drop",
+"world"
+],
+"271805": [
+"",
+"World drop",
+"world"
+],
+"271810": [
+"",
+"World drop",
+"world"
+],
+"271811": [
+"",
+"World drop",
+"world"
+],
+"271812": [
+"",
+"World drop",
+"world"
 ],
 "272017": [
 "Upper Blackrock Spire",
@@ -5489,6 +8454,16 @@
 "Baron Rivendare",
 "dungeon"
 ],
+"272025": [
+"Stratholme (Live)",
+"Balnazzar",
+"dungeon"
+],
+"272026": [
+"Sunken Temple",
+"Shade of Eranikus",
+"dungeon"
+],
 "272027": [
 "Blackmaw Hold",
 "Varrox Bleakhoof",
@@ -5498,6 +8473,16 @@
 "The Shaper's Terrace",
 "Nanaya",
 "dungeon"
+],
+"272186": [
+"",
+"World drop",
+"world"
+],
+"272187": [
+"",
+"World drop",
+"world"
 ],
 "272403": [
 "Hyjal Summit",
@@ -5674,6 +8659,11 @@
 "Shade of the Archmage",
 "dungeon"
 ],
+"273050": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
 "273051": [
 "City of Dalaran",
 "Shade of the Archmage",
@@ -5765,8 +8755,8 @@
 "dungeon"
 ],
 "273103": [
-"City of Dalaran",
-"Shade of the Archmage",
+"Ruins of Lordaeron",
+"Rath'mael",
 "dungeon"
 ],
 "273105": [
@@ -6074,6 +9064,11 @@
 "Crowd Pummeler 9-60",
 "dungeon"
 ],
+"274092": [
+"The Stockade",
+"Trash",
+"dungeon"
+],
 "274149": [
 "Razorfen Kraul",
 "Roogug",
@@ -6159,6 +9154,21 @@
 "Glutton",
 "dungeon"
 ],
+"274417": [
+"",
+"World drop",
+"world"
+],
+"274418": [
+"",
+"World drop",
+"world"
+],
+"274420": [
+"",
+"World drop",
+"world"
+],
 "274425": [
 "Uldaman",
 "Obsidian Sentinel",
@@ -6182,6 +9192,21 @@
 "274432": [
 "Uldaman",
 "Archaedas",
+"dungeon"
+],
+"274444": [
+"",
+"World drop",
+"world"
+],
+"274445": [
+"",
+"World drop",
+"world"
+],
+"274463": [
+"Razorfen Kraul",
+"Charlga Razorflank",
 "dungeon"
 ],
 "274484": [
@@ -6459,10 +9484,80 @@
 "Overlord Mugg",
 "dungeon"
 ],
+"275043": [
+"",
+"World drop",
+"world"
+],
+"275044": [
+"",
+"World drop",
+"world"
+],
+"275045": [
+"",
+"World drop",
+"world"
+],
+"275443": [
+"Ruins of Lordaeron",
+"Witherfang",
+"dungeon"
+],
+"275708": [
+"",
+"World drop",
+"world"
+],
+"275711": [
+"",
+"World drop",
+"world"
+],
+"275736": [
+"",
+"World drop",
+"world"
+],
+"275737": [
+"",
+"World drop",
+"world"
+],
+"275738": [
+"",
+"World drop",
+"world"
+],
+"275739": [
+"",
+"World drop",
+"world"
+],
+"275740": [
+"",
+"World drop",
+"world"
+],
+"275741": [
+"",
+"World drop",
+"world"
+],
+"275824": [
+"",
+"World drop",
+"world"
+],
 "275864": [
 "Maraudon",
 "Lord Vyletongue",
 "dungeon"
+],
+"275985": [
+"Barrow Deeps",
+"Trash",
+"raid"
 ],
 "276069": [
 "Scholomance",
@@ -6544,6 +9639,16 @@
 "Black Guard Swordsmith",
 "dungeon"
 ],
+"276631": [
+"",
+"World drop",
+"world"
+],
+"276632": [
+"",
+"Scroll of Wit used on a Witchblade",
+"world"
+],
 "276732": [
 "Alcaz Prison",
 "Overseer Wrex",
@@ -6619,6 +9724,16 @@
 "Blazeroar",
 "dungeon"
 ],
+"276754": [
+"",
+"World drop",
+"world"
+],
+"276786": [
+"Barrow Deeps",
+"Quest: The Darkened Glaive",
+"raid"
+],
 "276877": [
 "Blackrock Depths",
 "Guzzler",
@@ -6642,6 +9757,31 @@
 "276893": [
 "Blackmaw Hold",
 "Elder Shaman Bloodmane",
+"dungeon"
+],
+"276894": [
+"The Drowned City",
+"Deathless Marrow",
+"dungeon"
+],
+"276897": [
+"",
+"World drop",
+"world"
+],
+"276898": [
+"",
+"World drop",
+"world"
+],
+"276899": [
+"",
+"World drop",
+"world"
+],
+"277112": [
+"Zul'Farrak",
+"Witch Doctor Zum'rah",
 "dungeon"
 ],
 "277117": [
@@ -6678,6 +9818,66 @@
 "Barrow Deeps",
 "Amethrax",
 "raid"
+],
+"277202": [
+"",
+"World drop",
+"world"
+],
+"277213": [
+"",
+"World drop",
+"world"
+],
+"277236": [
+"",
+"World drop",
+"world"
+],
+"277243": [
+"",
+"World drop",
+"world"
+],
+"277244": [
+"",
+"World drop",
+"world"
+],
+"277245": [
+"",
+"World drop",
+"world"
+],
+"277248": [
+"",
+"World drop",
+"world"
+],
+"277250": [
+"",
+"World drop",
+"world"
+],
+"277257": [
+"",
+"World drop",
+"world"
+],
+"277259": [
+"",
+"World drop",
+"world"
+],
+"277559": [
+"",
+"World drop",
+"world"
+],
+"277717": [
+"",
+"World drop",
+"world"
 ],
 "278202": [
 "Hyjal Summit",
@@ -7166,7 +10366,7 @@
 ],
 "278408": [
 "Hyjal Summit",
-"Council of Thorns",
+"Nythus the Dreambound",
 "raid"
 ],
 "278409": [
@@ -7181,7 +10381,7 @@
 ],
 "278411": [
 "Hyjal Summit",
-"Tracker Stillwind",
+"Council of Thorns",
 "raid"
 ],
 "278412": [
@@ -7367,6 +10567,11 @@
 "278451": [
 "Hyjal Summit",
 "Tracker Stillwind",
+"raid"
+],
+"278452": [
+"Hyjal Summit",
+"Nythus the Dreambound",
 "raid"
 ],
 "278453": [
@@ -7689,6 +10894,11 @@
 "Ravus and Darlissa",
 "raid"
 ],
+"278570": [
+"",
+"World drop",
+"world"
+],
 "278607": [
 "Barrow Deeps",
 "Chillhowl",
@@ -7704,6 +10914,11 @@
 "Chillhowl",
 "raid"
 ],
+"278613": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
 "278614": [
 "Barrow Deeps",
 "Amethrax",
@@ -7717,6 +10932,11 @@
 "278616": [
 "Barrow Deeps",
 "Chillhowl",
+"raid"
+],
+"278655": [
+"Barrow Deeps",
+"Umbrinoth",
 "raid"
 ],
 "278656": [
@@ -7804,6 +11024,11 @@
 "Umbrinoth",
 "raid"
 ],
+"278685": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
 "278913": [
 "Barrow Deeps",
 "Umbrinoth",
@@ -7814,9 +11039,19 @@
 "Amethrax",
 "raid"
 ],
+"278915": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
 "278916": [
 "Barrow Deeps",
 "Ravus and Darlissa",
+"raid"
+],
+"278917": [
+"Barrow Deeps",
+"Umbrinoth",
 "raid"
 ],
 "278918": [
@@ -7839,12 +11074,27 @@
 "Amethrax",
 "raid"
 ],
+"278922": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
+"278923": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
 "278924": [
 "Barrow Deeps",
 "Umbrinoth",
 "raid"
 ],
 "278925": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
+"278926": [
 "Barrow Deeps",
 "Umbrinoth",
 "raid"
@@ -7954,7 +11204,17 @@
 "Elder Tangleclaw",
 "raid"
 ],
+"278948": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
 "278951": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
+"278956": [
 "Barrow Deeps",
 "Umbrinoth",
 "raid"
@@ -8034,6 +11294,21 @@
 "Del'lynar Songwood",
 "raid"
 ],
+"278972": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"278973": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
+"278974": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
 "278975": [
 "Barrow Deeps",
 "Del'lynar Songwood",
@@ -8074,9 +11349,39 @@
 "Umbrinoth",
 "raid"
 ],
+"278986": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
+"278987": [
+"Barrow Deeps",
+"Sonya Darkhallow",
+"raid"
+],
 "278988": [
 "Barrow Deeps",
 "Umbrinoth",
+"raid"
+],
+"278989": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
+"278990": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
+"278991": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"278992": [
+"Barrow Deeps",
+"Trash",
 "raid"
 ],
 "279024": [
@@ -8174,6 +11479,156 @@
 "Onyxia",
 "raid"
 ],
+"279295": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279296": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279297": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279298": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279299": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279300": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279301": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279302": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279303": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279304": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279305": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279306": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279307": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279308": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279309": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279310": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279311": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279312": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279313": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279314": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279315": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279316": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279317": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279318": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279319": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279320": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279321": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279322": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279392": [
+"",
+"World drop",
+"world"
+],
+"279393": [
+"",
+"World drop",
+"world"
+],
 "279482": [
 "Hyjal Summit",
 "The Wild King",
@@ -8264,6 +11719,51 @@
 "Sonya Darkhallow",
 "raid"
 ],
+"279511": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279512": [
+"Barrow Deeps",
+"Trash",
+"raid"
+],
+"279513": [
+"Hyjal Summit",
+"Trash",
+"raid"
+],
+"279514": [
+"Hyjal Summit",
+"Trash",
+"raid"
+],
+"279515": [
+"Hyjal Summit",
+"Trash",
+"raid"
+],
+"279516": [
+"Hyjal Summit",
+"Trash",
+"raid"
+],
+"279517": [
+"Hyjal Summit",
+"Trash",
+"raid"
+],
+"279518": [
+"Hyjal Summit",
+"Trash",
+"raid"
+],
+"279519": [
+"Hyjal Summit",
+"Trash",
+"raid"
+],
 "279857": [
 "Krol'dok Stronghold",
 "Kroog",
@@ -8273,6 +11773,21 @@
 "Krol'dok Stronghold",
 "Kroog",
 "dungeon"
+],
+"279901": [
+"",
+"World drop",
+"world"
+],
+"279931": [
+"",
+"World drop",
+"world"
+],
+"279932": [
+"",
+"World drop",
+"world"
 ],
 "280009": [
 "The Shaper's Terrace",
@@ -8361,12 +11876,12 @@
 ],
 "280026": [
 "The Shaper's Terrace",
-"Snowtalon",
+"King Op",
 "dungeon"
 ],
 "280027": [
 "The Shaper's Terrace",
-"Snowtalon",
+"King Op",
 "dungeon"
 ],
 "280028": [
@@ -8529,6 +12044,16 @@
 "Mopes",
 "dungeon"
 ],
+"280083": [
+"Blackmaw Hold",
+"Sabella No-Eyes",
+"dungeon"
+],
+"280084": [
+"Blackmaw Hold",
+"Sabella No-Eyes",
+"dungeon"
+],
 "280085": [
 "Blackmaw Hold",
 "Tunnelweb Matriarch",
@@ -8584,20 +12109,375 @@
 "The Wild King",
 "raid"
 ],
+"280438": [
+"Ruins of Lordaeron",
+"The Baron",
+"dungeon"
+],
+"280573": [
+"Barrow Deeps",
+"Umbrinoth",
+"raid"
+],
+"280603": [
+"Hyjal Summit",
+"The Wild King",
+"raid"
+],
+"280605": [
+"",
+"World drop",
+"world"
+],
+"280607": [
+"",
+"World drop",
+"world"
+],
+"280696": [
+"",
+"World drop",
+"world"
+],
+"281314": [
+"",
+"World drop",
+"world"
+],
+"281320": [
+"",
+"World drop",
+"world"
+],
+"281321": [
+"",
+"World drop",
+"world"
+],
+"281586": [
+"",
+"World drop",
+"world"
+],
+"281587": [
+"",
+"World drop",
+"world"
+],
+"281588": [
+"",
+"World drop",
+"world"
+],
+"281628": [
+"",
+"World drop",
+"world"
+],
+"281636": [
+"",
+"World drop",
+"world"
+],
+"281637": [
+"",
+"World drop",
+"world"
+],
+"281648": [
+"",
+"Gul'gash",
+"world"
+],
+"281650": [
+"",
+"Scaldaron",
+"world"
+],
+"281657": [
+"",
+"Mad Marrius",
+"world"
+],
+"281665": [
+"",
+"Twilight Forgemaster",
+"world"
+],
+"282007": [
+"",
+"World drop",
+"world"
+],
+"282008": [
+"",
+"World drop",
+"world"
+],
+"282027": [
+"Blasted Lands",
+"Teremus the Devourer",
+"world"
+],
+"282085": [
+"Burning Steppes",
+"Hematos",
+"world"
+],
+"282283": [
+"",
+"World drop",
+"world"
+],
+"282558": [
+"",
+"Zaricotl",
+"world"
+],
+"282560": [
+"",
+"Anathemus",
+"world"
+],
+"282561": [
+"",
+"Siege Golem",
+"world"
+],
+"282633": [
+"",
+"World drop",
+"world"
+],
+"282639": [
+"",
+"Emogg the Crusher",
+"world"
+],
+"282704": [
+"",
+"World drop",
+"world"
+],
+"282705": [
+"",
+"Ruul Onestone",
+"world"
+],
+"282706": [
+"",
+"Foulbelly",
+"world"
+],
 "282712": [
 "Dire Maul West",
 "Immol'thar",
 "dungeon"
+],
+"282778": [
+"",
+"World drop",
+"world"
+],
+"284042": [
+"Zephras Isle",
+"Altairus",
+"world"
+],
+"284064": [
+"",
+"World drop",
+"world"
+],
+"284079": [
+"",
+"World drop",
+"world"
+],
+"284086": [
+"",
+"World drop",
+"world"
+],
+"284091": [
+"",
+"World drop",
+"world"
+],
+"284097": [
+"",
+"World drop",
+"world"
+],
+"284100": [
+"",
+"World drop",
+"world"
+],
+"284101": [
+"",
+"World drop",
+"world"
+],
+"284102": [
+"",
+"World drop",
+"world"
+],
+"284215": [
+"",
+"World drop",
+"world"
+],
+"284231": [
+"Winterspring",
+"Lady Hederine",
+"world"
+],
+"284253": [
+"",
+"World drop",
+"world"
+],
+"284257": [
+"",
+"World drop",
+"world"
+],
+"284261": [
+"",
+"World drop",
+"world"
+],
+"284282": [
+"",
+"World drop",
+"world"
+],
+"284383": [
+"",
+"Nal'taszar",
+"world"
+],
+"284386": [
+"",
+"Taskmaster Whipfang",
+"world"
+],
+"284399": [
+"",
+"Sister Riven",
+"world"
+],
+"284400": [
+"",
+"Foreman Rigger",
+"world"
+],
+"284401": [
+"",
+"Sorrow Wing",
+"world"
+],
+"284403": [
+"",
+"World drop",
+"world"
+],
+"284459": [
+"",
+"Brother Ravenoak",
+"world"
+],
+"284587": [
+"Scholomance",
+"Trash",
+"dungeon"
+],
+"284667": [
+"",
+"World drop",
+"world"
 ],
 "284715": [
 "The Deadmines",
 "Mr. Smite",
 "dungeon"
 ],
+"284716": [
+"",
+"World drop",
+"world"
+],
+"284866": [
+"Feralas",
+"Arash-ethis",
+"world"
+],
+"285063": [
+"",
+"Brimgore",
+"world"
+],
+"285177": [
+"",
+"World drop",
+"world"
+],
 "285292": [
 "The Deadmines",
 "Sneed's Shredder",
 "dungeon"
+],
+"285328": [
+"",
+"Hagg Taurenbane",
+"world"
+],
+"285331": [
+"",
+"Humar the Pridelord",
+"world"
+],
+"285332": [
+"",
+"Swinegart Spearhide",
+"world"
+],
+"285344": [
+"",
+"Captain Gerogg Hammertoe",
+"world"
+],
+"285352": [
+"",
+"World drop",
+"world"
+],
+"285353": [
+"",
+"World drop",
+"world"
+],
+"285951": [
+"The Shaper's Terrace",
+"Direhorn Matriarch",
+"dungeon"
+],
+"285952": [
+"The Shaper's Terrace",
+"Nanaya",
+"dungeon"
+],
+"285962": [
+"Scholomance",
+"Darkmaster Gandling",
+"dungeon"
+],
+"286408": [
+"",
+"World drop",
+"world"
 ],
 "286415": [
 "Blackmaw Hold",
@@ -8618,6 +12498,46 @@
 "Krol'dok Stronghold",
 "Bossman Toof",
 "dungeon"
+],
+"286540": [
+"",
+"Azzere the Skyblade",
+"world"
+],
+"286552": [
+"",
+"World drop",
+"world"
+],
+"286554": [
+"",
+"World drop",
+"world"
+],
+"286556": [
+"",
+"World drop",
+"world"
+],
+"286590": [
+"Silithus",
+"Zora",
+"world"
+],
+"286613": [
+"",
+"World drop",
+"world"
+],
+"286614": [
+"",
+"Gruff",
+"world"
+],
+"286639": [
+"",
+"Ambassador Bloodrage",
+"world"
 ],
 "286646": [
 "The Drowned City",
@@ -8649,9 +12569,244 @@
 "Umbra",
 "dungeon"
 ],
+"286977": [
+"Ruins of Lordaeron",
+"Trash",
+"dungeon"
+],
+"286978": [
+"Ruins of Lordaeron",
+"Trash",
+"dungeon"
+],
+"286979": [
+"Ruins of Lordaeron",
+"Trash",
+"dungeon"
+],
+"286980": [
+"Ruins of Lordaeron",
+"Trash",
+"dungeon"
+],
+"286981": [
+"Ruins of Lordaeron",
+"Trash",
+"dungeon"
+],
+"286982": [
+"Excavation Site: Wetlands",
+"Trash",
+"dungeon"
+],
+"286983": [
+"Excavation Site: Wetlands",
+"Trash",
+"dungeon"
+],
+"286984": [
+"Excavation Site: Wetlands",
+"Trash",
+"dungeon"
+],
+"286985": [
+"Excavation Site: Wetlands",
+"Trash",
+"dungeon"
+],
+"286986": [
+"Excavation Site: Wetlands",
+"Trash",
+"dungeon"
+],
+"286987": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286988": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286989": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286990": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286991": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286992": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286993": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286994": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286995": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286996": [
+"City of Dalaran",
+"Trash",
+"dungeon"
+],
+"286997": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"286998": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"286999": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"287000": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"287001": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"287002": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"287003": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"287004": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"287005": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"287006": [
+"The Drowned City",
+"Trash",
+"dungeon"
+],
+"287007": [
+"Krol'dok Stronghold",
+"Trash",
+"dungeon"
+],
+"287008": [
+"Krol'dok Stronghold",
+"Trash",
+"dungeon"
+],
+"287009": [
+"Krol'dok Stronghold",
+"Trash",
+"dungeon"
+],
+"287010": [
+"Krol'dok Stronghold",
+"Trash",
+"dungeon"
+],
+"287011": [
+"Krol'dok Stronghold",
+"Trash",
+"dungeon"
+],
+"287012": [
+"Krol'dok Stronghold",
+"Trash",
+"dungeon"
+],
 "287013": [
 "Krol'dok Stronghold",
 "Kroog",
+"dungeon"
+],
+"287014": [
+"Krol'dok Stronghold",
+"Trash",
+"dungeon"
+],
+"287015": [
+"Krol'dok Stronghold",
+"Trash",
+"dungeon"
+],
+"287016": [
+"Krol'dok Stronghold",
+"Trash",
+"dungeon"
+],
+"287017": [
+"Alcaz Prison",
+"Trash",
+"dungeon"
+],
+"287018": [
+"Alcaz Prison",
+"Trash",
+"dungeon"
+],
+"287019": [
+"Alcaz Prison",
+"Trash",
+"dungeon"
+],
+"287020": [
+"Alcaz Prison",
+"Trash",
+"dungeon"
+],
+"287021": [
+"Alcaz Prison",
+"Trash",
+"dungeon"
+],
+"287022": [
+"Alcaz Prison",
+"Trash",
+"dungeon"
+],
+"287023": [
+"Alcaz Prison",
+"Trash",
+"dungeon"
+],
+"287024": [
+"Alcaz Prison",
+"Trash",
 "dungeon"
 ],
 "287025": [
@@ -8659,9 +12814,209 @@
 "Tidemistress Ca'zass",
 "dungeon"
 ],
+"287026": [
+"Alcaz Prison",
+"Trash",
+"dungeon"
+],
+"287028": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"287029": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"287030": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"287031": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"287032": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"287033": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"287034": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"287035": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"287036": [
+"Blackmaw Hold",
+"Trash",
+"dungeon"
+],
+"287037": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287038": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287039": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287040": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287041": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287042": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287043": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287044": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287045": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287046": [
+"The Shaper's Terrace",
+"Trash",
+"dungeon"
+],
+"287068": [
+"Excavation Site: Wetlands",
+"Trash",
+"dungeon"
+],
+"287070": [
+"",
+"Southsea Freebooter",
+"world"
+],
+"287620": [
+"",
+"World drop",
+"world"
+],
+"287621": [
+"",
+"World drop",
+"world"
+],
+"287622": [
+"",
+"World drop",
+"world"
+],
+"287623": [
+"",
+"World drop",
+"world"
+],
+"287624": [
+"",
+"World drop",
+"world"
+],
+"287625": [
+"",
+"World drop",
+"world"
+],
+"287626": [
+"",
+"World drop",
+"world"
+],
+"287627": [
+"",
+"World drop",
+"world"
+],
+"287628": [
+"",
+"World drop",
+"world"
+],
+"287648": [
+"",
+"World drop",
+"world"
+],
+"288900": [
+"",
+"World drop",
+"world"
+],
+"288926": [
+"",
+"World drop",
+"world"
+],
+"288927": [
+"",
+"World drop",
+"world"
+],
+"288928": [
+"",
+"World drop",
+"world"
+],
+"288929": [
+"",
+"World drop",
+"world"
+],
+"288930": [
+"",
+"World drop",
+"world"
+],
+"288931": [
+"",
+"World drop",
+"world"
+],
 "291869": [
 "Hyjal Summit",
 "The Wild King",
+"raid"
+],
+"294110": [
+"Hyjal Summit",
+"Quest: The Wild King Must Die",
 "raid"
 ]
 }
