@@ -142,10 +142,13 @@ class Items(unittest.TestCase):
         self.assertFalse(D.available(1))
 
     def test_exclude_file(self):
+        from unittest import mock
         from guide.data import excluded
         self.assertIn("earthstrike", excluded("warrior-fury"))
-        self.assertIn("talisman of ascendance", excluded("shadow-priest"))        # only for the builds named on its line
-        self.assertNotIn("talisman of ascendance", excluded("mage-fire"))
+        self.assertIn("talisman of ascendance", excluded("mage-fire"))
+        with mock.patch("builtins.open", mock.mock_open(read_data="A Thing | shadow-priest, mage-fire  # why\nOther\n")):
+            self.assertEqual(excluded("shadow-priest"), ["a thing", "other"])        # only for the builds named on its line
+            self.assertEqual(excluded("warrior-fury"), ["other"])
 
     def test_stale(self):
         import json

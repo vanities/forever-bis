@@ -44,8 +44,8 @@ Might of Cenarius
 Rockfury Bracers
 Wrath of Cenarius
 
-# Works, but not for this build: Vampiric Embrace's healing uses up its charges at once, which the sim doesn't model
-Talisman of Ascendance | shadow-priest
+# In the game, but not viable in a raid: damage and healing use up its charges at once, which the sim doesn't model
+Talisman of Ascendance
 
 # ---- Not sure: left IN until someone confirms they can't be had. Remove the leading '# ' to exclude.
 
