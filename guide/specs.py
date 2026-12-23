@@ -53,14 +53,14 @@ SPECS = [
     _s("hunter-survival-weave", "hunter", "Survival Hunter (melee weave)", "hunter", "orc", "Wildstalker Armor", [H + "defaults.siml", H + "builds/sv_weave.siml"], phys=True, dual=True),
     _s("hunter-survival-melee", "hunter", "Survival Hunter (melee)", "hunter", "orc", "Wildstalker Armor", [H + "defaults.siml", H + "builds/sv_melee.siml"], phys=True, dual=True),
     _s("mage-fire", "mage", "Fire Mage", "mage", "troll", "Manaflare Regalia", None),
-    _s("mage", "Frostfire Mage", "mage", "troll", "Manaflare Regalia", None),
+    _s("mage-frostfire", "mage", "Frostfire Mage", "mage", "troll", "Manaflare Regalia", None),
     _s("mage-arcane", "mage", "Arcane Mage", "mage", "troll", "Manaflare Regalia", None),
     _s("mage-arcane-fire", "mage", "Arcane Fire Mage", "mage", "troll", "Manaflare Regalia", None),
-    _s("mage", "Frost Mage (Incineration)", "mage", "troll", "Manaflare Regalia", None),
+    _s("mage-frost", "mage", "Frost Mage (Incineration)", "mage", "troll", "Manaflare Regalia", None),
     _s("mage-frost-meditation", "mage", "Frost Mage (Meditation)", "mage", "troll", "Manaflare Regalia", None),
     _s("ret-paladin", "paladin", "Retribution Paladin (Unsealed Wrath)", "retribution_paladin", "undead", "Justice Battlegear", [R + "defaults.siml"], phys=True, apl=R + "apls/default.apl.siml"),
     _s("ret-paladin-holy-shock", "paladin", "Retribution Paladin (Holy Shock)", "retribution_paladin", "undead", "Justice Battlegear", [R + "defaults.siml", R + "builds/holy_shock.siml"], phys=True, apl=R + "apls/holy_shock.apl.siml"),
-    _s("rogue", "Combat Rogue (Sinister Strike)", "rogue", "orc", "Grimstitch Armor", None, phys=True, dual=True, hands="dw"),
+    _s("rogue-combat-swords", "rogue", "Combat Rogue (Sinister Strike)", "rogue", "orc", "Grimstitch Armor", None, phys=True, dual=True, hands="dw"),
     _s("rogue-combat-daggers", "rogue", "Combat Rogue (Backstab)", "rogue", "orc", "Grimstitch Armor", None, phys=True, dual=True, hands="dw"),
     _s("rogue-combat-venom", "rogue", "Combat Rogue (Venom)", "rogue", "orc", "Grimstitch Armor", None, phys=True, dual=True, hands="dw"),
     _s("rogue-mutilate", "rogue", "Assassination Rogue (Mutilate)", "rogue", "orc", "Grimstitch Armor", None, phys=True, dual=True, hands="dw"),
@@ -78,8 +78,8 @@ SPECS = [
 ]
 # Builds kept on the site (at the bottom of the front page) but no longer re-simmed: every build clearly behind its spec's
 # top Raid BiS DPS (v1.0.130 run); close ones stay. To bring one back, take it out of here.
-UNUSED = {"hunter-survival", "hunter-survival-melee", "mage-frostfire", "mage-arcane", "mage-frost", "ret-paladin-holy-shock",
-          "rogue-combat-swords", "rogue-combat-daggers", "rogue-hemo", "warlock-demonology-shadow", "warrior-fury-2h"}
+UNUSED = {"hunter-survival", "hunter-survival-melee", "mage-arcane", "ret-paladin-holy-shock",
+          "rogue-combat-daggers", "rogue-hemo", "warlock-demonology-shadow", "warrior-fury-2h"}
 for _sp in SPECS:
     _sp["unused"] = _sp["key"] in UNUSED
 BY_KEY = {s["key"]: s for s in SPECS}
