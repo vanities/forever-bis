@@ -1,11 +1,11 @@
-"""Sim every variant of every build on a WoWSims Forever version: docs/<build>/results.json, then the pages.
+"""Sim every variant of every build on a WoWSims Forever version: <site>/<build>/results.json, then the pages.
     python3 -m guide.run                       # latest WoWSims release; skips builds already on it
     python3 -m guide.run --force               # re-sim anyway
     python3 -m guide.run --spec mage-fire,warrior-fury --only raid,preraid --version v1.0.128
     python3 -m guide.run --list                # the builds, as JSON (the workflow's matrix)
 """
-import argparse, json, os, shutil, time
-from .data import Data, cli, latest_version, ROOT, DATA, OLD, ORDER
+import argparse, json, os, re, shutil, time
+from .data import Data, cli, latest_version, excluded, ROOT, SITE, DATA, OLD, ORDER
 from .specs import SPECS, BY_KEY, CLASSES, FACTION, RACE_NAME
 from .sim import Sim, base_gear, CACHE
 from . import search
@@ -13,7 +13,7 @@ from .search import Search
 from . import render
 
 def out_path(key):
-    return os.path.join(ROOT, "docs", key, "results.json")
+    return os.path.join(SITE, key, "results.json")
 
 def variants(sp, D):
     """key, label, what it is, Search options, start from (another key, or "base": the preset's gear)."""
@@ -95,12 +95,25 @@ def run_spec(sp, ver, only=None, log=print):
                         "hyjal": opts.get("hyjal", True), "preraid": opts.get("preraid", False), "weights": res["weights"],
                         "rows": detail(D, res), "raw": res["gear"], "secs": round(time.time() - t)}
         log(f"   {res['dps']:.1f} in {time.time() - t:.0f}s")
-        out = {"version": ver, "generated": int(time.time()), "iterations": iters, "spec": sp["key"],
+        out = {"version": ver, "generated": int(time.time()), "iterations": iters, "spec": sp["key"], "excluded": excluded(),
                "variants": [results[k] for k, *_ in vs if k in results]}
         os.makedirs(os.path.dirname(path), exist_ok=True)
         json.dump(out, open(path + ".tmp", "w"), indent=1)      # after every set: a job that runs out of time keeps what it has
         os.replace(path + ".tmp", path)
     return out
+
+def stale(key, ver):
+    """Does this build need a re-sim: a new WoWSims version, or guide/exclude.txt changed in a way that touches it."""
+    path = out_path(key)
+    if not os.path.exists(path):
+        return True
+    text = open(path).read()
+    R = json.loads(text)
+    if R.get("version") != ver:
+        return True
+    was, now = set(R.get("excluded", [])), set(excluded())
+    names = {str(n).lower() for n in re.findall(r'"name": "([^"]+)"', text)}
+    return bool(was - now) or bool((now - was) & names)      # one came back, or a newly excluded item is on the page
 
 def prune(ver):
     """Sims are cached per WoWSims version: drop other versions' downloads and their cached sims."""
@@ -116,21 +129,27 @@ def prune(ver):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version"); ap.add_argument("--force", action="store_true"); ap.add_argument("--only")
-    ap.add_argument("--spec"); ap.add_argument("--list", action="store_true"); ap.add_argument("--prune", action="store_true", help="delete other versions' downloads and cached sims")
+    ap.add_argument("--spec"); ap.add_argument("--list", action="store_true"); ap.add_argument("--plan", help="print the version and the builds to sim; a comma list narrows it"); ap.add_argument("--prune", action="store_true", help="delete other versions' downloads and cached sims")
     a = ap.parse_args()
     if a.list:
         print(json.dumps([s["key"] for s in SPECS])); return
     ver = a.version or latest_version()
+    if a.plan is not None:      # the daily job's list: the builds to sim (unused ones only when named)
+        only = [k.strip() for k in a.plan.split(",") if k.strip()]
+        print("version=" + ver)
+        print("builds=" + json.dumps([s["key"] for s in SPECS if (s["key"] in only if only or s["unused"] else True)
+                                      and (a.force or stale(s["key"], ver))]))
+        return
     if a.prune:
         prune(ver)
     log = lambda m: print(m, flush=True)   # noqa: E731
     for key in (a.spec.split(",") if a.spec else [s["key"] for s in SPECS]):
         path = out_path(key)
-        if os.path.exists(path) and json.load(open(path)).get("version") == ver and not a.force and not a.only:
+        if not stale(key, ver) and not a.force and not a.only:
             log(f"{key}: already on {ver}"); continue
         run_spec(BY_KEY[key], ver, set(a.only.split(",")) if a.only else None, log)
     render.write_all()
-    print("wrote docs/")
+    print("wrote the pages")
 
 if __name__ == "__main__":
     main()

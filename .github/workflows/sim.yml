@@ -1,7 +1,9 @@
-# Daily: if WoWSims Forever has a new release, re-sim every build (one job each, each publishing its own page) (docs/ on GitHub Pages).
+# Daily: if WoWSims Forever has a new release, re-sim every build (one job each) and publish its page to the site.
+# The site is a separate, private repo (vanities/forever-bis-site) that Vercel serves behind a password; this job
+# writes to it with the SITE_DEPLOY_KEY secret (a deploy key of that repo). Nothing simmed is committed here.
 name: sim
 on:
-  push:                      # a change to the guide's code: sim the builds that aren't on the latest WoWSims yet
+  push:                      # a change to the guide's code: sim the builds that need it
     branches: [main]
     paths: ["guide/**", ".github/workflows/sim.yml"]
   schedule:
@@ -17,10 +19,12 @@ on:
         type: string
         default: ""
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: sim
   cancel-in-progress: false
+env:
+  SITE_REPO: vanities/forever-bis-site
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -29,30 +33,21 @@ jobs:
       version: ${{ steps.plan.outputs.version }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SITE_REPO }}
+          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
+          path: site
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python -m unittest tests/test_guide.py
-      - id: plan
+      - id: plan      # one WoWSims version for every job; the builds that need a re-sim (new version, or guide/exclude.txt)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          FORCE: ${{ inputs.force && '1' || '' }}
+          SITE_DIR: site/public
           ONLY: ${{ inputs.spec }}
-        run: |      # one WoWSims version for every job; the builds not on it yet
-          python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
-          from guide.data import latest_version
-          from guide.specs import SPECS
-          ver = latest_version()
-          only = [k.strip() for k in os.environ["ONLY"].split(",") if k.strip()]
-          def stale(k):
-              p = f"docs/{k}/results.json"
-              return os.environ["FORCE"] or not os.path.exists(p) or json.load(open(p)).get("version") != ver
-          # an unused build is simmed only when asked for by name
-          builds = [s["key"] for s in SPECS if (s["key"] in only if only or s["unused"] else True) and stale(s["key"])]
-          print("version=" + ver)
-          print("builds=" + json.dumps(builds))
-          PY
+        run: python -m guide.run --plan "$ONLY" ${{ inputs.force && '--force' || '' }} >> "$GITHUB_OUTPUT"
   sim:
     needs: plan
     if: needs.plan.outputs.builds != '[]'
@@ -70,25 +65,32 @@ jobs:
       - name: Sim
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SITE_DIR: ${{ runner.temp }}/out
           SIM_WORKERS: "4"
           SIM_DEADLINE_MIN: "320"      # stop starting new sets before the job's time limit; what's done is published
-        run: python -m guide.run --spec ${{ matrix.build }} --version ${{ needs.plan.outputs.version }} --force
+        run: python -m guide.run --spec ${{ matrix.build }} --version ${{ needs.plan.outputs.version }} --force > "$RUNNER_TEMP/sim.log" 2>&1 || { tail -40 "$RUNNER_TEMP/sim.log"; exit 1; }
+      - uses: actions/checkout@v4
+        if: always()
+        with:
+          repository: ${{ env.SITE_REPO }}
+          ssh-key: ${{ secrets.SITE_DEPLOY_KEY }}
+          path: site
       - name: Publish this build      # straight away, so a slow build never holds the others back
         if: always()
         run: |
-          f="docs/${{ matrix.build }}/results.json"
+          f="$RUNNER_TEMP/out/${{ matrix.build }}/results.json"
           [ -f "$f" ] || { echo "no results"; exit 0; }
-          cp "$f" "$RUNNER_TEMP/results.json"
           for i in 1 2 3 4 5 6 7 8 9 10; do      # other builds push too: take theirs, add ours, try again
-            git fetch -q origin "${{ github.ref_name }}"
-            git reset -q --hard FETCH_HEAD
-            mkdir -p "docs/${{ matrix.build }}"; cp "$RUNNER_TEMP/results.json" "$f"
-            python -m guide.render
-            git add docs
-            if git diff --cached --quiet; then echo "no change"; exit 0; fi
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            git -C site fetch -q origin main
+            git -C site reset -q --hard FETCH_HEAD
+            mkdir -p "site/public/${{ matrix.build }}"; cp "$f" "site/public/${{ matrix.build }}/results.json"
+            SITE_DIR=site/public python -m guide.render > /dev/null
+            git -C site add public
+            if git -C site diff --cached --quiet; then echo "no change"; exit 0; fi
+            # the site's owner as author: Vercel only deploys a private repo's commits from its own account
+            git -C site -c user.name="vanities" -c user.email="9370260+vanities@users.noreply.github.com" \
               commit -q -m "Re-sim ${{ matrix.build }}: ${{ needs.plan.outputs.version }}"
-            if git push -q origin "HEAD:${{ github.ref_name }}"; then exit 0; fi
+            if git -C site push -q origin HEAD:main; then exit 0; fi
             sleep $((RANDOM % 20 + 5))
           done
           exit 1

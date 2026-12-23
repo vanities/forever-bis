@@ -1,6 +1,6 @@
-"""docs/<build>/results.json -> docs/<build>/index.html and docs/index.html: static pages, Wowhead tooltips on every item."""
+"""<site>/<build>/results.json -> <site>/<build>/index.html and <site>/index.html: static pages, Wowhead tooltips on every item."""
 import datetime, html, json, os
-from .data import ROOT
+from .data import ROOT, SITE
 from .specs import SPECS, BY_KEY, CLASSES, RACE_NAME
 
 SLOT = {"finger1": "ring", "finger2": "ring", "trinket1": "trinket", "trinket2": "trinket", "main_hand": "weapon",
@@ -161,7 +161,7 @@ It compares gear sets within a build. Between builds it is only as fair as those
 def load_all():
     out = {}
     for sp in SPECS:
-        p = os.path.join(ROOT, "docs", sp["key"], "results.json")
+        p = os.path.join(SITE, sp["key"], "results.json")
         if os.path.exists(p):
             out[sp["key"]] = json.load(open(p))
     return out
@@ -169,8 +169,8 @@ def load_all():
 def write_all():
     all_r = load_all()
     for key, R in all_r.items():
-        open(os.path.join(ROOT, "docs", key, "index.html"), "w").write(page(R, BY_KEY[key]))
-    open(os.path.join(ROOT, "docs", "index.html"), "w").write(index(all_r))
+        open(os.path.join(SITE, key, "index.html"), "w").write(page(R, BY_KEY[key]))
+    open(os.path.join(SITE, "index.html"), "w").write(index(all_r))
     return len(all_r)
 
 if __name__ == "__main__":

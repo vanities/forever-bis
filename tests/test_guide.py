@@ -31,6 +31,7 @@ def fake(key, items):
     D.names = {"items": {v: k for k, v in D.slug.items()}, "enchants": {}}
     D.db = {"enchants": []}
     D.tier, D.tier_ids, D.tier_all = {}, set(), set()
+    D.excluded, D.journal, D.old_src, D.zone = set(), {}, {}, {}
     return D
 
 class Specs(unittest.TestCase):
@@ -133,6 +134,27 @@ class Items(unittest.TestCase):
                                          {"id": 2, "type": 1, "name": "Warlord's Chain Helmet", "sources": [{"pvp": {}}]}])
         self.assertFalse(D.faction_ok(1, "orc")); self.assertTrue(D.faction_ok(2, "orc"))
         self.assertTrue(D.faction_ok(1, "dwarf")); self.assertFalse(D.faction_ok(2, "night_elf"))
+
+    def test_excluded_items(self):
+        D = fake("warrior-fury", [{"id": 1, "type": 13, "name": "Earthstrike", "sources": [{"quest": {}}]}])
+        self.assertTrue(D.available(1))
+        D.excluded = {"earthstrike"}
+        self.assertFalse(D.available(1))
+
+    def test_stale(self):
+        import json
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(run, "SITE", d):
+            self.assertTrue(run.stale("shadow-priest", "v1.0.95"))                 # never simmed
+            os.makedirs(os.path.join(d, "shadow-priest"))
+            json.dump(result("shadow-priest"), open(run.out_path("shadow-priest"), "w"))
+            with mock.patch.object(run, "excluded", lambda: []):
+                self.assertFalse(run.stale("shadow-priest", "v1.0.95"))
+                self.assertTrue(run.stale("shadow-priest", "v1.0.96"))             # a new WoWSims
+            with mock.patch.object(run, "excluded", lambda: ["earthstrike"]):
+                self.assertFalse(run.stale("shadow-priest", "v1.0.95"))            # excluded, but not on this page
+            with mock.patch.object(run, "excluded", lambda: ["deepburn mantle"]):
+                self.assertTrue(run.stale("shadow-priest", "v1.0.95"))             # excluded and on the page
 
     def test_area_stats_both_formats(self):
         w = {"5": .5}

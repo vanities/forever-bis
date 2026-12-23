@@ -1,0 +1,65 @@
+# Items WoWSims has that are NOT in the game on Forever yet. One exact item name per line (any slot, not just trinkets).
+# Adding a name re-sims the builds whose pages show it; removing one re-sims every build.
+# A line starting with # is ignored: take the # off a name to exclude it.
+
+# Nefarian's head (Blackwing Lair is not out): The Lord of Blackrock
+Master Dragonslayer's Medallion
+Master Dragonslayer's Orb
+Master Dragonslayer's Ring
+
+# Opening the gates of Ahn'Qiraj: Treasure of the Timeless One
+Fang of Korialstrasz
+Ravencrest's Legacy
+Runesword of the Red
+Shadowsong's Sorrow
+
+# Needs Zul'Gurub and Ruins of Ahn'Qiraj boss drops: The Perfect Poison
+Doomulus Prime
+Fahrad's Reloading Repeater
+Ravenholdt Slicer
+Shivsprocket's Shiv
+Simone's Cultivating Hammer
+The Thunderwood Poker
+
+# Crafted from Bloodvine, which only grows in Zul'Gurub
+Bloodvine Boots
+Bloodvine Goggles
+Bloodvine Leggings
+Bloodvine Lens
+Bloodvine Vest
+
+# Cenarion Circle field duty rewards (Ahn'Qiraj war patch): Earthstrike and the rest, reported not in the game
+Band of Earthen Might
+Band of Earthen Wrath
+Deeprock Bracers
+Earthcalm Orb
+Earthpower Vest
+Earthstrike
+Earthweave Cloak
+Fist of Cenarius
+Gloves of Earthen Power
+Grace of Earth
+Might of Cenarius
+Rockfury Bracers
+Wrath of Cenarius
+
+# ---- Not sure: left IN until someone confirms they can't be had. Remove the leading '# ' to exclude.
+
+# Silithus wind stone bosses (Ahn'Qiraj war patch)
+# Elemental Focus Band
+
+# Ahn'Qiraj-era crafting patterns
+# Sageblade
+# Titanic Leggings
+
+# Scourge Invasion (Naxxramas patch)
+# Totem of the Storm
+# Libram of Fervor
+
+# Argent Dawn insignia quests (Naxxramas patch; the quest is reported to be in the game)
+# Amulet of the Dawn
+# Bracers of Hope
+# Bracers of Subterfuge
+# Medallion of the Dawn
+# Talisman of Ascendance
+# The Purifier

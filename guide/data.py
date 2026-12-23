@@ -57,6 +57,13 @@ NOT_OUT = {"Molten Core", "Blackwing Lair", "Ahn'Qiraj", "Naxxramas", "Zul'Gurub
 # not in game yet: the Emerald Dragons' loot, the AQ war signets and Rockfury Bracers
 SKIP = {21186} | set(range(21196, 21211)) | {20577, 20578, 20579, 20580, 20581, 20582, 20599, 20600} | set(range(20615, 20640))
 R14 = ("High Warlord's", "Grand Marshal's")
+# where the pages go: public/ of the private site repo, checked out as site/ (or wherever SITE_DIR says)
+SITE = os.environ.get("SITE_DIR") or os.path.join(ROOT, "site", "public")
+
+def excluded():
+    """guide/exclude.txt: names of items WoWSims has that aren't in the game, one a line, lower-cased."""
+    p = os.path.join(ROOT, "guide", "exclude.txt")
+    return sorted({l.split("#")[0].strip().lower() for l in open(p)} - {""}) if os.path.exists(p) else []
 # PvP rank gear carries no faction in the database: its name does
 PVP = {ALLIANCE: ("Knight's", "Knight-Lieutenant's", "Knight-Captain's", "Knight-Champion's", "Lieutenant Commander's", "Commander's",
                   "Marshal's", "Field Marshal's", "Sergeant Major's", "Master Sergeant's", "Private's", "Corporal's"),
@@ -77,6 +84,7 @@ class Data:
         self.zone = {z["id"]: z["name"] for z in self.db["zones"]}
         self.npc = {n["id"]: n["name"] for n in self.db["npcs"]}
         self.faction = {f["id"]: f["name"] for f in self.db.get("factions", [])} if isinstance(self.db.get("factions"), list) else {}
+        self.excluded = set(excluded())
         self.journal = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "guide", "sources.json"))).items()}
         old = json.load(open(_file(OLD, "assets/database/db.json", "db.json")))
         self.old_src = {it["id"]: it["sources"] for it in old["items"] if it.get("sources")}
@@ -102,7 +110,7 @@ class Data:
     def available(self, i):
         """In the game now: not from a raid that isn't out, not a rank 14 piece, and known somewhere if it has no source."""
         it = self.item[i]
-        if i in SKIP or any(r in it["name"] for r in R14) or self.zones(it) & NOT_OUT:
+        if i in SKIP or it["name"].lower() in self.excluded or any(r in it["name"] for r in R14) or self.zones(it) & NOT_OUT:
             return False
         return bool(it.get("sources") or self.old_src.get(i) or i in self.journal or i in self.tier_ids)
 
