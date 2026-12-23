@@ -60,10 +60,16 @@ R14 = ("High Warlord's", "Grand Marshal's")
 # where the pages go: public/ of the private site repo, checked out as site/ (or wherever SITE_DIR says)
 SITE = os.environ.get("SITE_DIR") or os.path.join(ROOT, "site", "public")
 
-def excluded():
-    """guide/exclude.txt: names of items WoWSims has that aren't in the game, one a line, lower-cased."""
-    p = os.path.join(ROOT, "guide", "exclude.txt")
-    return sorted({l.split("#")[0].strip().lower() for l in open(p)} - {""}) if os.path.exists(p) else []
+def excluded(key=None):
+    """guide/exclude.txt: names (lower-cased) of items left out of a build's searches. A line is an item's exact name,
+    for every build, or 'name | build, build' for those builds only (an item that works, but not for them)."""
+    p, out = os.path.join(ROOT, "guide", "exclude.txt"), set()
+    for line in open(p) if os.path.exists(p) else []:
+        name, _, builds = line.split("#")[0].partition("|")
+        if name.strip() and (not builds.strip() or key in [b.strip() for b in builds.split(",")]):
+            out.add(name.strip().lower())
+    return sorted(out)
+
 # PvP rank gear carries no faction in the database: its name does
 PVP = {ALLIANCE: ("Knight's", "Knight-Lieutenant's", "Knight-Captain's", "Knight-Champion's", "Lieutenant Commander's", "Commander's",
                   "Marshal's", "Field Marshal's", "Sergeant Major's", "Master Sergeant's", "Private's", "Corporal's"),
@@ -84,7 +90,7 @@ class Data:
         self.zone = {z["id"]: z["name"] for z in self.db["zones"]}
         self.npc = {n["id"]: n["name"] for n in self.db["npcs"]}
         self.faction = {f["id"]: f["name"] for f in self.db.get("factions", [])} if isinstance(self.db.get("factions"), list) else {}
-        self.excluded = set(excluded())
+        self.excluded = set(excluded(spec["key"]))
         self.journal = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "guide", "sources.json"))).items()}
         old = json.load(open(_file(OLD, "assets/database/db.json", "db.json")))
         self.old_src = {it["id"]: it["sources"] for it in old["items"] if it.get("sources")}

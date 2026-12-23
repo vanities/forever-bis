@@ -1,5 +1,6 @@
 # Items WoWSims has that are NOT in the game on Forever yet. One exact item name per line (any slot, not just trinkets).
 # Adding a name re-sims the builds whose pages show it; removing one re-sims every build.
+# 'Name | build, build' leaves it out for those builds only (keys from guide/specs.py): it exists, but doesn't work for them.
 # A line starting with # is ignored: take the # off a name to exclude it.
 
 # Nefarian's head (Blackwing Lair is not out): The Lord of Blackrock
@@ -43,6 +44,9 @@ Might of Cenarius
 Rockfury Bracers
 Wrath of Cenarius
 
+# Works, but not for this build: Vampiric Embrace's healing uses up its charges at once, which the sim doesn't model
+Talisman of Ascendance | shadow-priest
+
 # ---- Not sure: left IN until someone confirms they can't be had. Remove the leading '# ' to exclude.
 
 # Silithus wind stone bosses (Ahn'Qiraj war patch)
@@ -61,5 +65,4 @@ Wrath of Cenarius
 # Bracers of Hope
 # Bracers of Subterfuge
 # Medallion of the Dawn
-# Talisman of Ascendance
 # The Purifier

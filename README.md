@@ -61,7 +61,7 @@ A GitHub Actions workflow ([`sim.yml`](.github/workflows/sim.yml)) runs daily. W
 served by Vercel behind a password) as soon as it finishes; the `SITE_DEPLOY_KEY` secret is that repo's deploy key. Run it by hand from the Actions tab, with **force** and/or a list of build keys.
 
 **Items that aren't in the game.** WoWSims lists gear Forever doesn't have yet. Put the item's exact name on a line of
-[`guide/exclude.txt`](guide/exclude.txt) and push: the builds whose pages show it are re-simmed without it.
+[`guide/exclude.txt`](guide/exclude.txt) and push: the builds whose pages show it are re-simmed without it. `Name | build-key` leaves it out for that build only.
 
 Only the top-DPS build of each spec, and any build close to it, is re-simmed. The others (`UNUSED` in [`guide/specs.py`](guide/specs.py)) keep their
 last page, listed at the bottom of the front page, and are simmed only when named in a manual run.

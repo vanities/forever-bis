@@ -141,6 +141,12 @@ class Items(unittest.TestCase):
         D.excluded = {"earthstrike"}
         self.assertFalse(D.available(1))
 
+    def test_exclude_file(self):
+        from guide.data import excluded
+        self.assertIn("earthstrike", excluded("warrior-fury"))
+        self.assertIn("talisman of ascendance", excluded("shadow-priest"))        # only for the builds named on its line
+        self.assertNotIn("talisman of ascendance", excluded("mage-fire"))
+
     def test_stale(self):
         import json
         from unittest import mock
@@ -148,12 +154,12 @@ class Items(unittest.TestCase):
             self.assertTrue(run.stale("shadow-priest", "v1.0.95"))                 # never simmed
             os.makedirs(os.path.join(d, "shadow-priest"))
             json.dump(result("shadow-priest"), open(run.out_path("shadow-priest"), "w"))
-            with mock.patch.object(run, "excluded", lambda: []):
+            with mock.patch.object(run, "excluded", lambda k: []):
                 self.assertFalse(run.stale("shadow-priest", "v1.0.95"))
                 self.assertTrue(run.stale("shadow-priest", "v1.0.96"))             # a new WoWSims
-            with mock.patch.object(run, "excluded", lambda: ["earthstrike"]):
+            with mock.patch.object(run, "excluded", lambda k: ["earthstrike"]):
                 self.assertFalse(run.stale("shadow-priest", "v1.0.95"))            # excluded, but not on this page
-            with mock.patch.object(run, "excluded", lambda: ["deepburn mantle"]):
+            with mock.patch.object(run, "excluded", lambda k: ["deepburn mantle"]):
                 self.assertTrue(run.stale("shadow-priest", "v1.0.95"))             # excluded and on the page
 
     def test_area_stats_both_formats(self):

@@ -95,7 +95,7 @@ def run_spec(sp, ver, only=None, log=print):
                         "hyjal": opts.get("hyjal", True), "preraid": opts.get("preraid", False), "weights": res["weights"],
                         "rows": detail(D, res), "raw": res["gear"], "secs": round(time.time() - t)}
         log(f"   {res['dps']:.1f} in {time.time() - t:.0f}s")
-        out = {"version": ver, "generated": int(time.time()), "iterations": iters, "spec": sp["key"], "excluded": excluded(),
+        out = {"version": ver, "generated": int(time.time()), "iterations": iters, "spec": sp["key"], "excluded": excluded(sp["key"]),
                "variants": [results[k] for k, *_ in vs if k in results]}
         os.makedirs(os.path.dirname(path), exist_ok=True)
         json.dump(out, open(path + ".tmp", "w"), indent=1)      # after every set: a job that runs out of time keeps what it has
@@ -111,7 +111,7 @@ def stale(key, ver):
     R = json.loads(text)
     if R.get("version") != ver:
         return True
-    was, now = set(R.get("excluded", [])), set(excluded())
+    was, now = set(R.get("excluded", [])), set(excluded(key))
     names = {str(n).lower() for n in re.findall(r'"name": "([^"]+)"', text)}
     return bool(was - now) or bool((now - was) & names)      # one came back, or a newly excluded item is on the page
 
