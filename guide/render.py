@@ -1,6 +1,7 @@
-"""docs/results.json -> docs/index.html: a static page, Wowhead tooltips on every item."""
-import datetime, html, os
-from .data import ROOT, RACE_NAME
+"""docs/<build>/results.json -> docs/<build>/index.html and docs/index.html: static pages, Wowhead tooltips on every item."""
+import datetime, html, json, os
+from .data import ROOT
+from .specs import SPECS, BY_KEY, CLASSES, RACE_NAME
 
 SLOT = {"finger1": "ring", "finger2": "ring", "trinket1": "trinket", "trinket2": "trinket", "main_hand": "weapon",
         "off_hand": "off hand", "ranged": "wand"}
@@ -68,40 +69,102 @@ def section(v, top):
             f'<p>{" ".join(f"<span class=pill>{esc(p)}</span>" for p in pills)}</p><p class="mute">{esc(v["why"])}</p>'
             f'<table><thead><tr><th>Slot</th><th>Item</th><th class="hide-s">Where from</th></tr></thead><tbody>{"".join(rows)}</tbody></table></section>')
 
-def page(R):
-    vs = R["variants"]
+HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}">
+<style>{css}:root{{--acc:{color};--raid:{color}}}</style><script>const whTooltips={{colorLinks:false,iconizeLinks:false,renameLinks:false}};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js"></script></head><body><main>"""
+FOOT = ("""<footer>Not affiliated with Blizzard Entertainment. Item data and icons: WoWSims, Wowhead. """
+        """Source: <a href="https://github.com/vanities/shadow-guide">github.com/vanities/shadow-guide</a></footer></main></body></html>""")
+
+def when(R):
+    return datetime.datetime.fromtimestamp(R["generated"], datetime.timezone.utc).strftime("%b %d %Y, %H:%M UTC")
+
+def page(R, sp):
+    """One build's page."""
+    vs, name = R["variants"], sp["name"]
     top = next((v["dps"] for v in vs if v["key"] == "raid"), vs[0]["dps"])
-    when = datetime.datetime.fromtimestamp(R["generated"], datetime.timezone.utc).strftime("%b %d %Y, %H:%M UTC")
+    race = RACE_NAME.get(next((v["race"] for v in vs if v["key"] == "raid"), sp["race"]), sp["race"])
     rank = "".join(
         f'<tr{" class=main" if v["key"] == "raid" else ""}><td><a href="#{v["key"]}">{esc(v["label"])}</a></td>'
         f'<td class="n">{v["dps"]:.1f}</td><td class="n">{"" if v["key"] == "raid" else delta(v["dps"] - top)}</td>'
         f'<td class="mute hide-s">{esc(v["why"])}</td></tr>' for v in vs)
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shadow Priest BiS · WoW Forever</title><meta name="description" content="Simmed best-in-slot gear for Shadow Priests in World of Warcraft: Forever.">
-<style>{CSS}</style><script>const whTooltips={{colorLinks:false,iconizeLinks:false,renameLinks:false}};</script>
-<script src="https://wow.zamimg.com/js/tooltips.js"></script></head><body><main>
-<h1>Shadow Priest BiS · WoW Forever</h1>
+    w = next((v.get("weights") for v in vs if v["key"] == "raid" and v.get("weights")), None)
+    weights = ("<li><b>What each stat is worth here</b> (DPS per point, measured by the sim on the starting set; used only to "
+               "choose which items get simmed): " + ", ".join(f"{esc(k.replace('_', ' '))} {x:.2f}" for k, x in sorted(w.items(), key=lambda kv: -kv[1]))
+               + ".</li>") if w else ""
+    head = HEAD.format(title=f"{esc(name)} BiS · WoW Forever", css=CSS, color=CLASSES[sp["cls"]]["color"],
+                       desc=f"Simmed best-in-slot gear for {esc(name)} in World of Warcraft: Forever.")
+    return f"""{head}
+<p><a href="../">← every spec</a></p>
+<h1>{esc(name)} BiS · WoW Forever</h1>
 <p class="mute">Every set below is a full search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a> {esc(R["version"])}
-(updated {when}). Re-simmed automatically when WoWSims releases a new version.</p>
+(updated {when(R)}). Re-simmed automatically when WoWSims releases a new version.</p>
 <nav class="top">{"".join(f'<a href="#{v["key"]}">{esc(v["label"])}</a>' for v in vs)}<a href="#method">How it's simmed</a></nav>
 <section class="card"><h2>Ranking</h2><table><thead><tr><th>Set</th><th class="n">DPS</th><th class="n">vs Raid BiS</th><th class="hide-s">What it is</th></tr></thead>
 <tbody>{rank}</tbody></table></section>
 {"".join(section(v, top) for v in vs)}
 <section class="card" id="method"><h2>How it's simmed</h2><ul>
-<li>WoWSims Forever {esc(R["version"])}, {R["iterations"]:,} iterations per sim, 3 minute fight (±5 s) against a level 63 boss, full raid buffs and consumables
-(Flask of Supreme Power, Elixir of Shadow Power, Greater Arcane Elixir, wizard oil, Demonic Runes, Major Mana Potions), Shadowform, Undead unless the set says otherwise.</li>
+<li>WoWSims Forever {esc(R["version"])}, {R["iterations"]:,} iterations per sim, 3 minute fight (±5 s) against a level 63 boss. Talents, rotation, raid buffs
+and consumables are WoWSims' own preset for this build (<a href="https://github.com/vanities/shadow-guide/blob/main/guide/specs/{sp["key"]}.siml">the exact setup</a>). {esc(race)} unless the set says otherwise.</li>
 <li><b>Hyjal Summit</b>: the fight counts as forest/grassland + mountainous, so Forever items with area bonuses get them. The <a href="#nobiome">no area bonus</a> set is for everywhere else.</li>
-<li><b>The search</b>: every item a priest can use is screened slot by slot with short sims (the top by rough stat value, every item with an effect, and every raid drop),
-then the best few per slot are swapped in with full sims until nothing beats the set by more than {0.3} DPS. Enchants are picked the same way. "Next best" is each slot's runners-up simmed in the finished set.</li>
+<li><b>The search</b>: every item the class can use is screened slot by slot with short sims (the top by rough stat value, every item with an effect, raid drops,
+and for physical specs the hardest-hitting weapons), then the best few per slot are swapped in with full sims until nothing beats the set by more than the sim's noise.
+Enchants are picked the same way. "Next best" is each slot's runners-up simmed in the finished set.</li>
+{weights}
 <li><b>What's in the game</b>: Hyjal Summit, Barrow Deeps and Onyxia's Lair. Molten Core, Blackwing Lair, Zul'Gurub, AQ and Naxxramas loot, the Emerald Dragons' loot and rank 14 PvP gear are left out.
 Drop sources for Forever's new raids and dungeons come from the FojjiCore dungeon journal.</li>
-<li>Random-enchantment ("of Shadow Wrath") items aren't searched: which suffix you get is random.</li>
-<li>The sim's numbers are only as good as its model of each item: a proc the sim doesn't model counts as nothing.</li>
+<li>Tier 1 token pieces only appear in the tier sets. Random-enchantment ("of the Tiger") items aren't searched: which suffix you get is random.</li>
+<li>The sim's numbers are only as good as its model of each item and rotation: a proc the sim doesn't model counts as nothing.</li>
 </ul></section>
-<footer>Not affiliated with Blizzard Entertainment. Item data and icons: WoWSims, Wowhead. Source: <a href="https://github.com/vanities/shadow-guide">github.com/vanities/shadow-guide</a></footer>
-</main></body></html>"""
+{FOOT}"""
 
-def write(R):
-    p = os.path.join(ROOT, "docs", "index.html")
-    open(p, "w").write(page(R))
-    return p
+def index(all_r):
+    """The front page: every build, by class, with its Raid BiS and pre-raid DPS."""
+    def dps(R, key):
+        v = next((v for v in R["variants"] if v["key"] == key), None)
+        return f'{v["dps"]:.0f}' if v else ""
+    def best(R):
+        t = [v for v in R["variants"] if v["key"].startswith("tier")]
+        return f'{max(v["dps"] for v in t):.0f}' if t else ""
+    rows, last = [], None
+    for sp in SPECS:
+        R = all_r.get(sp["key"])
+        c = CLASSES[sp["cls"]]
+        if c["name"] != last:
+            rows.append(f'<tr><th colspan="6" style="color:{c["color"]};padding-top:14px">{esc(c["name"])}</th></tr>')
+            last = c["name"]
+        if R:
+            rows.append(f'<tr><td><a style="color:{c["color"]}" href="{sp["key"]}/">{esc(sp["name"])}</a></td><td class="n">{dps(R, "raid")}</td>'
+                        f'<td class="n">{best(R)}</td><td class="n">{dps(R, "preraid")}</td>'
+                        f'<td class="mute hide-s">{esc(R["version"])}</td><td class="mute hide-s">{when(R)}</td></tr>')
+        else:
+            rows.append(f'<tr><td class="mute">{esc(sp["name"])}</td><td class="mute" colspan="5">not simmed yet</td></tr>')
+    head = HEAD.format(title="DPS BiS guides · WoW Forever", css=CSS, color="#b48cf0",
+                       desc="Simmed best-in-slot gear for every DPS spec in World of Warcraft: Forever.")
+    return f"""{head}
+<h1>DPS BiS guides · WoW Forever</h1>
+<p class="mute">Best-in-slot gear for every DPS build, each one a full gear search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a>:
+raid BiS, with 2 and 4 tier pieces, outside Hyjal Summit, pre-raid, and per race. Re-simmed automatically when WoWSims releases a new version.</p>
+<section class="card"><table><thead><tr><th>Build</th><th class="n">Raid BiS</th><th class="n">With tier</th><th class="n">Pre-raid</th>
+<th class="hide-s">WoWSims</th><th class="hide-s">Updated</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+<p class="mute">DPS on a 3 minute single-target fight in Hyjal Summit with each build's WoWSims preset (rotation, buffs, consumables).
+It compares gear sets within a build. Between builds it is only as fair as those presets are alike, so don't read it as a tier list.</p></section>
+{FOOT}"""
+
+def load_all():
+    out = {}
+    for sp in SPECS:
+        p = os.path.join(ROOT, "docs", sp["key"], "results.json")
+        if os.path.exists(p):
+            out[sp["key"]] = json.load(open(p))
+    return out
+
+def write_all():
+    all_r = load_all()
+    for key, R in all_r.items():
+        open(os.path.join(ROOT, "docs", key, "index.html"), "w").write(page(R, BY_KEY[key]))
+    open(os.path.join(ROOT, "docs", "index.html"), "w").write(index(all_r))
+    return len(all_r)
+
+if __name__ == "__main__":
+    print(f"wrote {write_all()} build pages and the index")

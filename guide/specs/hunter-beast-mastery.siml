@@ -1,0 +1,146 @@
+// Beast Mastery Hunter: WoWSims Forever v1.0.128 preset, written by tools/presets.py. The guide replaces gear:, race and iterations.
+siml 1
+spec hunter
+talents "5320001505101251-00530502014"
+
+settings:
+  race orc
+  profession1 engineering
+  profession2 blacksmithing
+  reaction_time 150ms 350ms
+  channel_clip_delay 100ms 250ms
+  distance_from_target 12
+  quiver_bonus ancient_sinew_wrapped_lamina
+  ammo thorium_headed_arrow
+  pet_type cat
+  pet_uptime 1
+  pet_attack_speed faster_attack_ii
+  missed_weaves 0.1
+
+gear:
+  head       black_dragonscale_helm + lesser_arcane_amalgamation_1508
+  neck       pendant_of_celerity + necklace_agility
+  shoulder   bone_golem_shoulders
+  back       cape_of_the_black_baron + cloak_agility
+  chest      dawn_armor + chest_greater_stats
+  wrist      beastmasters_bindings_ilvl65 + bracer_agility_7656
+  hands      devilsaur_gauntlets + gloves_greater_agility
+  waist      rangers_belt
+  legs       devilsaur_leggings + lesser_arcane_amalgamation_1508
+  feet       windreaver_greaves + boots_minor_speed
+  finger1    cutthroats_signet
+  finger2    don_julios_band
+  trinket1   blackhands_breadth
+  trinket2   heart_of_wyrmthalak
+  main_hand  legionite_glaive + enchant_2h_weapon_agility
+  ranged     bloodseeker + sniper_scope
+
+consumables:
+  flask flask_of_natural_aggression
+  food swiftstrike_steak
+  conjured demonic_rune
+  explosive ez_thro_dynamite_ii
+  mh_imbue lesser_mana_oil
+  extra goblin_sapper_charge, juju_might, dragonbreath_chili, ground_scorpok_assay
+  elixir elixir_of_the_mongoose, elixir_of_greater_strength, greater_mageblood_elixir
+  resource_pot major_mana_potion
+  offensive_pot major_frenzy_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_might 1
+  greater_blessing_of_wisdom 1
+
+raid_buffs:
+  arcane_intellect, prayer_of_spirit, mark_of_the_wild
+  strength_of_earth_totem 1
+  grace_of_air_totem 1
+  windfury_totem
+  battle_shout 1
+  leader_of_the_pack
+
+debuffs:
+  judgement_of_light, judgement_of_wisdom, curse_of_elements, curse_of_recklessness, faerie_fire
+  expose_armor, sunder_armor, gift_of_arthas, insect_swarm
+
+encounter:
+  duration 180
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      mob_type=dragonkin,
+      stats(attack_power=320, block_value=54, armor=3731, health=1428900),
+      min_base_damage=2601,
+      damage_spread=0.5,
+      swing_speed=2,
+      parry_haste,
+      can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
+
+sim: iterations 25000
+
+apl:
+  var ${Use Aimed Shot} = true
+  var ${Use Multi-Shot} = false
+  var ${Use Arcane Shot} = true
+  var ${Use Sniper Shot} = true
+  var ${Use Summon Hawk} = true
+  var ${Shoot spot} = 12
+  var ${Pull range} = 25
+  var ${Windup close} =
+      auto_time_to_next(ranged_auto) <= input_delay
+      or auto_time_to_next(ranged_auto) >= auto_swing_time(ranged) - auto_time_since_last(ranged_auto)
+  var ${Just shot} = auto_time_since_last(ranged_auto) < input_delay
+
+prepull:
+  -24s group "Track the target"
+  -22s cast hunters_mark
+  -20s cast aspect_of_the_hawk
+  -19s move $pull_range
+  (spell(sniper_shot).cast_time * -1) cast sniper_shot if $use_sniper_shot
+
+priority:
+  autocast_other_cooldowns if current_time >= 5s
+  cast hunters_mark if not target.aura(hunters_mark).is_active
+  /// Four or more targets: Volley.
+  channel volley if number_targets >= 4
+  /// Two or more targets, or Multi-Shot with Aimed Shot off: Multi-Shot first.
+  cast multi_shot if number_targets >= 2 or $use_multi_shot and not $use_aimed_shot
+  /// Serpent Sting on up to three targets.
+  multidot(serpent_sting, max_dots=3, max_overlap=0ms)
+  /// Too little mana for Serpent Sting: Rank 4 costs a third as much.
+  cast serpent_sting_rank4
+      if not (dot(serpent_sting).is_active or dot(serpent_sting_rank4).is_active)
+  /// With hawks out: Summon Hawk twice, then Arcane Shot.
+  reset_sequence("HHA") if ($use_summon_hawk and $use_arcane_shot) and sequence("HHA").is_complete
+  sequence "HHA" [cast summon_hawk, cast summon_hawk, cast arcane_shot]
+      if $use_summon_hawk
+      and $use_arcane_shot
+  cast summon_hawk if $use_summon_hawk and not $use_arcane_shot
+  cast arcane_shot if $use_arcane_shot and not $use_summon_hawk
+  cast aimed_shot if $use_aimed_shot and not current_mana_percent < remaining_time_percent - 20%
+  /// Mana behind the boss: Aimed Shot Rank 1 costs a quarter as much.
+  cast aimed_shot_rank1 if $use_aimed_shot
+  /// The least damage per second of casting, so it waits until none of the shots above is ready.
+  cast sniper_shot if $use_sniper_shot
+  /// Start of the fight: get to my spot without losing an Auto Shot.
+  group "Walk in" if self.unit_distance != $shoot_spot
+
+group "Walk in":
+  /// Walk to my spot, looking again every reaction time. Stop while my Auto Shot's windup is close or running, and react to each shot before walking on.
+  move $shoot_spot recheck if not (spell(arcane_shot).in_range and ($windup_close or $just_shot))
+  /// Standing for my Auto Shot.
+  wait input_delay
+
+group "Track the target":
+  cast track_beasts
+  cast track_demons
+  cast track_dragonkin
+  cast track_elementals
+  cast track_giants
+  cast track_humanoids
+  cast track_undead

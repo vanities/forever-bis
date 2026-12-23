@@ -1,0 +1,253 @@
+// Arms Warrior: WoWSims Forever v1.0.128 preset, written by tools/presets.py. The guide replaces gear:, race and iterations.
+siml 1
+spec dps_warrior
+talents "30303213132215201-05050005012-1"
+
+settings:
+  race orc
+  profession1 engineering
+  profession2 blacksmithing
+  reaction_time 150ms 350ms
+  distance_from_target 25
+  default_stance berserker
+  starting_rage 50
+  stance_snapshot, use_battle_shout
+  queue_delay 250
+
+gear:
+  head       thaloruun_crown_of_the_wild_king + arcanum_of_rapidity
+  neck       locket_of_forbidden_love + necklace_strength
+  shoulder   shoulders_of_glory_ilvl65
+  back       cloak_of_the_unerring + cloak_agility
+  chest      vest_of_the_lightless_sky + chest_greater_stats
+  wrist      nightwarden_bindings + bracer_superior_strength
+  hands      grips_of_fading_life + gloves_greater_strength
+  waist      moonsplitter_cord
+  legs       mortal_king_legguards + arcanum_of_rapidity
+  feet       greaves_of_glory_ilvl65 + boots_greater_agility
+  finger1    ring_of_last_light
+  finger2    band_of_fallen_ambition
+  trinket1   hand_of_justice
+  trinket2   heart_of_wyrmthalak
+  main_hand  premier_high_warlords_greatsword + weapon_crusader
+  ranged     crystalstring_hornbow
+
+consumables:
+  flask flask_of_natural_aggression
+  food smoked_desert_dumplings
+  explosive saf_t_clever_dynamite
+  mh_imbue elemental_sharpening_stone
+  extra goblin_sapper_charge, juju_power, juju_might, bogling_root, r_o_i_d_s, dragonbreath_chili
+  elixir elixir_of_the_mongoose
+  resource_pot mighty_rage_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_might 1
+
+party_buffs:
+
+raid_buffs:
+  mark_of_the_wild, power_word_fortitude
+  strength_of_earth_totem 1
+  grace_of_air_totem 1
+  windfury_totem, leader_of_the_pack
+
+debuffs: curse_of_recklessness, faerie_fire, expose_armor, sunder_armor, gift_of_arthas
+
+encounter:
+  duration 180
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      stats(attack_power=320, block_value=54, armor=3731, health=1428900),
+      min_base_damage=2601,
+      damage_spread=0.5,
+      swing_speed=2,
+      parry_haste,
+      can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
+
+sim: iterations 25000
+
+apl:
+  var ${Battle Shout: No Raid Buff} =
+      not (aura(battle_shout_11551_external).is_known or aura(battle_shout_external).is_known)
+  var ${Delay Check} =
+      spell(mortal_strike).time_to_ready >= spell(mortal_strike).gcd_hasted_duration
+      and (number_targets < 2 or spell(whirlwind).time_to_ready >= spell(whirlwind).gcd_hasted_duration)
+  var ${Battle Stance: Swap Ready} =
+      action_group_used("Stance Dance ON/OFF")
+      and not is_execute_phase(e20)
+      and aura(berserker_stance).is_active
+      and spell(battle_stance).time_to_ready <= 0s
+  var ${Whirlwind Weave} = number_targets >= 2
+  var ${Whirlwind Weave: Ready} = $whirlwind_weave and spell(whirlwind).is_ready
+  var ${Recklessness: Used} =
+      action_group_used("Recklessness ON/OFF")
+      and action_group_used("Stance Dance ON/OFF")
+  var ${Resource Potion: Rage} =
+      selected_potion(item.rage_potion, slot=resource_potion)
+      or selected_potion(item.great_rage_potion, slot=resource_potion)
+      or selected_potion(item.mighty_rage_potion, slot=resource_potion)
+  var ${Offensive Potion: Rage} =
+      selected_potion(item.rage_potion, slot=offensive_potion)
+      or selected_potion(item.great_rage_potion, slot=offensive_potion)
+      or selected_potion(item.mighty_rage_potion, slot=offensive_potion)
+
+prepull:
+  -4.5s cast berserker_rage
+  -4s group "Pre-pull: Stance"
+  -3s cast bloodrage
+  -3s cast battle_shout
+  -1.5s cast reckless_swings
+  -0.9s group "Pre-pull: Move"
+
+priority:
+  # group "Recklessness ON/OFF"
+  group "Stance Dance ON/OFF"
+  group "Hamstring Weave ON/OFF"
+  group "Engineering"
+  group "CD: Trinkets"
+  group "Sunder Armor" if number_targets == 1
+  # group "Sunder Armor: Refresh" if number_targets == 1
+  cast other.offensive_potion
+      if not $offensive_potion_rage
+      and multiple_cd_usages(target_spell_id=other.offensive_potion, offset=0ms, align_cd_end=true)
+  cast other.resource_potion
+      if not $resource_potion_rage
+      or number_targets == 1 and current_rage <= 15
+  cast other.offensive_potion if $offensive_potion_rage and current_rage <= 15
+  group "CD: Racials"
+  cast death_wish if multiple_cd_usages(target_spell_id=death_wish, offset=0ms, align_cd_end=true)
+  strict_sequence(cast berserker_stance, cast recklessness)
+      if $recklessness_used
+      and aura(berserker_stance).is_inactive
+      and spell(berserker_stance).time_to_ready <= 0s
+      and spell(recklessness).time_to_ready <= 0s
+      and multiple_cd_usages(target_spell_id=recklessness, offset=0ms, align_cd_end=true)
+  cast recklessness
+      if $recklessness_used
+      and multiple_cd_usages(target_spell_id=recklessness, offset=0ms, align_cd_end=true)
+  cast sweeping_strikes if and(number_targets > 1)
+  strict_sequence(cast battle_stance, cast overpower)
+      if $battle_stance_swap_ready
+      and aura(overpower).is_active(include_reaction_time=true)
+      and aura(overpower).remaining_time > gcd_time_to_ready
+      and current_rage >= 5
+      and spell(overpower).time_to_ready <= 0s
+  cast overpower if aura(battle_stance).is_active
+  cast berserker_stance
+      if $whirlwind_weave_ready
+      and (number_targets >= 4 or current_rage >= 25 and current_rage <= 40)
+      and gcd_is_ready
+      and aura(berserker_stance).is_inactive
+  cast whirlwind if $whirlwind_weave
+  cast slam if talent_is_known(improved_slam)
+  cast mortal_strike
+  cast execute if is_execute_phase(e20)
+  strict_sequence(cast battle_stance, cast rend)
+      if $battle_stance_swap_ready
+      and dot(rend).remaining_time <= spell(rend).gcd_hasted_duration
+      and current_rage >= 10
+  cast rend
+      if not is_execute_phase(e20)
+      and aura(battle_stance).is_active
+      and dot(rend).remaining_time <= spell(rend).gcd_hasted_duration
+  cast slam
+      if not is_execute_phase(e20)
+      and not talent_is_known(improved_slam)
+      and auto_time_since_last(main_hand_auto) <= input_delay + 300ms
+  cast spearing_strike if aura(battle_stance).is_active
+  cast battle_stance if aura(battle_stance).is_inactive and not $whirlwind_weave_ready
+  cast hamstring
+      if action_group_used("Hamstring Weave ON/OFF")
+      and aura(windfury_totem_proc).is_known
+      and not is_execute_phase(e20)
+      and not spell(slam).is_casting
+      and number_targets < 2
+  cast cleave if number_targets > 1 and or(current_rage >= 30)
+  cast heroic_strike if not is_execute_phase(e20) and current_rage >= 80
+  cast berserker_stance
+      if $whirlwind_weave_ready
+      and number_targets >= 2
+      and aura(berserker_stance).is_inactive
+      and gcd_is_ready
+  cast other.resource_potion if $resource_potion_rage and number_targets > 1 and current_rage <= 15
+  cast bloodrage if current_rage < 90
+  cast reckless_swings if auto_time_to_next(main_hand_auto) <= 1s and current_rage < 50
+  cast battle_shout
+      if $delay_check
+      and $battle_shout_no_raid_buff
+      and aura(battle_shout).remaining_time <= 10s
+  # cast recklessness if false
+  # cast retaliation if false
+  # cast shield_wall if false
+  autocast_other_cooldowns
+
+group "Pre-pull: Stance":
+  cast battle_stance
+
+group "Pre-pull: Move":
+  cast charge if aura(battle_stance).is_active
+  cast intercept if aura(berserker_stance).is_active
+
+group "Recklessness ON/OFF":
+  none
+
+group "Stance Dance ON/OFF":
+  none
+
+group "Hamstring Weave ON/OFF":
+  none
+
+group "Engineering":
+  cast item.goblin_sapper_charge
+  cast item.crystal_charge
+  cast item.saf_t_clever_dynamite
+  cast item.ez_thro_dynamite_ii
+
+group "CD: Racials":
+  cast blood_fury if multiple_cd_usages(target_spell_id=blood_fury, offset=0ms, align_cd_end=true)
+  cast berserking if multiple_cd_usages(target_spell_id=berserking, offset=0ms, align_cd_end=true)
+  cast eureka if multiple_cd_usages(target_spell_id=eureka, offset=0ms, align_cd_end=true)
+  cast elunes_light
+      if not $recklessness_used
+      and multiple_cd_usages(target_spell_id=elunes_light, offset=0ms, align_cd_end=true)
+  cast elunes_light
+      if $recklessness_used
+      and aura(recklessness).is_inactive
+      and remaining_time > 15s
+      and (remaining_time > 195s or remaining_time <= 30s)
+
+group "Sunder Armor":
+  cast sunder_armor
+      if not (target.aura(sunder_armor).num_stacks(include_reaction_time=true) >= 5 or target.aura(expose_armor).is_active or target.aura(`{"spellId":11198}`).is_active)
+
+group "Sunder Armor: Refresh":
+  cast sunder_armor
+      if not (not ($delay_check and target.aura(sunder_armor).remaining_time <= 10s) or target.aura(expose_armor).is_active or target.aura(`{"spellId":11198}`).is_active)
+
+group "CD: Trinkets":
+  cast_all_stat_buff_cooldowns(stat_type2=attack_power, stat_type3=haste_rating)
+  cast_all_stat_buff_cooldowns(crit_rating, stat_type2=armor_penetration, stat_type3=-1)
+  cast item.badge_of_the_swarmguard
+  cast item.slayers_crest
+  cast item.kiss_of_the_spider
+  cast jom_gabbar
+  cast item.shard_of_the_fallen_star
+  cast item.everlook_pathcarver
+  cast item.blackhands_breadth
+      if not $recklessness_used
+      and (remaining_time <= 20s or remaining_time > 310s)
+  cast item.blackhands_breadth
+      if $recklessness_used
+      and aura(recklessness).is_inactive
+      and remaining_time > 15s
+      and (remaining_time > 320s or remaining_time <= 35s)
+  cast item.gnomish_battle_chicken
+      if multiple_cd_usages(target_spell_id=item.gnomish_battle_chicken, offset=0ms, align_cd_end=true)

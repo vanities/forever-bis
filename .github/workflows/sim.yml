@@ -1,43 +1,107 @@
-# Daily: if WoWSims Forever has a new release, re-sim every set and publish the page (docs/ on GitHub Pages).
+# Daily: if WoWSims Forever has a new release, re-sim every build (one job each) and publish the pages (docs/ on GitHub Pages).
 name: sim
 on:
+  push:                      # TEMPORARY, this branch only: a trial run of a few builds before merging
+    branches: [all-dps-specs]
   schedule:
     - cron: "23 13 * * *"
   workflow_dispatch:
     inputs:
       force:
-        description: "Re-sim even if the page is already on the latest WoWSims"
+        description: "Re-sim even if a build is already on the latest WoWSims"
         type: boolean
         default: false
+      spec:
+        description: "Only these builds (comma-separated keys from guide/specs.py); empty = all"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
   group: sim
   cancel-in-progress: false
 jobs:
-  sim:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    outputs:
+      builds: ${{ steps.plan.outputs.builds }}
+      version: ${{ steps.plan.outputs.version }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python -m unittest tests/test_guide.py
-      - uses: actions/cache@v4
+      - id: plan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+          ONLY: ${{ inputs.spec || (github.event_name == 'push' && 'shadow-priest,warrior-fury,warlock-destruction,hunter-marksmanship,feral-cat,ret-paladin,rogue-mutilate' || '') }}
+        run: |      # one WoWSims version for every job; the builds not on it yet
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from guide.data import latest_version
+          from guide.specs import SPECS
+          ver = latest_version()
+          only = [k.strip() for k in os.environ["ONLY"].split(",") if k.strip()]
+          def stale(k):
+              p = f"docs/{k}/results.json"
+              return os.environ["FORCE"] or not os.path.exists(p) or json.load(open(p)).get("version") != ver
+          builds = [s["key"] for s in SPECS if (not only or s["key"] in only) and stale(s["key"])]
+          print("version=" + ver)
+          print("builds=" + json.dumps(builds))
+          PY
+  sim:
+    needs: plan
+    if: needs.plan.outputs.builds != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        build: ${{ fromJSON(needs.plan.outputs.builds) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          path: data
-          key: wowsims-${{ github.run_id }}
-          restore-keys: wowsims-
+          python-version: "3.12"
       - name: Sim
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SIM_WORKERS: "4"
-        run: python -m guide.run ${{ inputs.force && '--force' || '' }}
+          SIM_DEADLINE_MIN: "320"      # stop starting new sets before the job's time limit; what's done is published
+        run: python -m guide.run --spec ${{ matrix.build }} --version ${{ needs.plan.outputs.version }} --force
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.build }}
+          path: docs/${{ matrix.build }}/results.json
+          if-no-files-found: ignore
+  publish:
+    needs: [plan, sim]
+    if: always() && needs.plan.outputs.builds != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: results-*
       - name: Publish
         run: |
+          for d in artifacts/results-*; do
+            [ -f "$d/results.json" ] || continue
+            k="${d#artifacts/results-}"; mkdir -p "docs/$k"; cp "$d/results.json" "docs/$k/results.json"
+          done
+          rm -rf artifacts
+          python -m guide.render
           git add docs
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "Re-sim: $(python -c 'import json;print(json.load(open("docs/results.json"))["version"])')"
+            commit -m "Re-sim: ${{ needs.plan.outputs.version }}"
           git push

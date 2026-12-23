@@ -1,0 +1,172 @@
+// Retribution Paladin (Holy Shock): WoWSims Forever v1.0.128 preset, written by tools/presets.py. The guide replaces gear:, race and iterations.
+siml 1
+spec retribution_paladin
+talents "05025210221001--0523330110130035"
+
+settings:
+  race undead
+  profession1 engineering
+  profession2 blacksmithing
+  reaction_time 150ms 350ms
+  distance_from_target 25
+
+gear:
+  head       stalwart_helm + arcanum_of_rapidity
+  neck       nacreous_shell_necklace + necklace_spell_power
+  shoulder   soulforge_spaulders_ilvl65
+  back       arcanoweave_cloak + cloak_agility
+  chest      soulforge_breastplate_ilvl60 + chest_greater_stats
+  wrist      soulforge_bracers_ilvl65 + bracer_greater_spellpower
+  hands      soulforge_gauntlets_ilvl55 + gloves_holy_power
+  waist      soulforge_belt_ilvl65
+  legs       pristine_scorpid_leggings + arcanum_of_rapidity
+  feet       soulforge_warboots + mystic_rugged_armor_kit
+  finger1    channelers_ring
+  finger2    don_julios_band
+  trinket1   smolderwebs_eye
+  trinket2   heart_of_wyrmthalak
+  main_hand  destiny + enchant_2h_weapon_spellblasting
+  ranged     libram_of_fervor
+
+consumables:
+  flask flask_of_supreme_power
+  food lobster_stew
+  conjured demonic_rune
+  explosive holy_hand_grenade_of_alterac
+  mh_imbue shadow_oil
+  extra r_o_i_d_s,
+      goblin_sapper_charge,
+      dragonbreath_chili,
+      gordok_green_grog,
+      juju_might,
+      juju_power
+  elixir elixir_of_holy_power,
+      elixir_of_the_mongoose,
+      elixir_of_the_phalanx,
+      greater_arcane_elixir,
+      greater_mageblood_elixir
+  swap_mh_imbue frost_oil
+  resource_pot major_mana_potion
+  offensive_pot major_spellblasting_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_might 1
+  greater_blessing_of_wisdom 1
+
+party_buffs: mana_spring_totem
+
+raid_buffs:
+  arcane_intellect, prayer_of_spirit, mark_of_the_wild, power_word_fortitude
+  strength_of_earth_totem 1
+  grace_of_air_totem 1
+  windfury_totem
+  battle_shout 1
+  leader_of_the_pack
+
+debuffs:
+  judgement_of_light, judgement_of_wisdom, curse_of_elements, curse_of_recklessness, faerie_fire
+  expose_armor, sunder_armor
+
+encounter:
+  duration 180
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      stats(attack_power=320, block_value=54, armor=3731, health=1428900),
+      min_base_damage=2601,
+      damage_spread=0.5,
+      swing_speed=2,
+      parry_haste,
+      can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
+
+sim: iterations 25000
+
+apl:
+  var ${Has assigned judgement} = true
+  var ${Use Seal of Righteousness} = false
+  var ${Use Seal of Command} = true
+  var ${Delay Major CDs} = 0s
+  var ${Pull range} = 25
+  var ${Melee range} = 5
+  var ${Should swap} =
+      spell(item.manual_crowd_pummeler).is_known
+      and aura(haste).is_inactive(include_reaction_time=true)
+      and auto_time_since_last(main_hand_auto) <= 0.1s
+  var ${Should swap from MCP} =
+      $should_swap
+      and active_item_swap_set(swap1)
+      and spell(item.manual_crowd_pummeler).time_to_ready > 40s
+  var ${Should swap to MCP} =
+      $should_swap
+      and active_item_swap_set(main)
+      and spell(item.manual_crowd_pummeler).time_to_ready <= 32s
+      and remaining_time > 35s
+  var ${Should refresh SoR} =
+      aura(seal_of_righteousness_20293).is_inactive
+      or aura(seal_of_righteousness_20293).remaining_time <= 10s and spell(consecration).time_to_ready >= spell(seal_of_righteousness).gcd_hasted_duration and spell(holy_shock).time_to_ready >= spell(seal_of_righteousness).gcd_hasted_duration and spell(holy_strike).time_to_ready >= spell(seal_of_righteousness).gcd_hasted_duration and (not target_is_mob_type(undead) and not target_is_mob_type(demon) or spell(exorcism).time_to_ready >= spell(seal_of_righteousness).gcd_hasted_duration)
+  var ${Should refresh SoC} =
+      aura(seal_of_command_20920).is_inactive
+      or aura(seal_of_command_20920).remaining_time <= 10s and spell(consecration).time_to_ready >= spell(seal_of_command).gcd_hasted_duration and spell(holy_shock).time_to_ready >= spell(seal_of_command).gcd_hasted_duration and spell(holy_strike).time_to_ready >= spell(seal_of_command).gcd_hasted_duration and (not target_is_mob_type(undead) and not target_is_mob_type(demon) or spell(exorcism).time_to_ready >= spell(seal_of_command).gcd_hasted_duration)
+  var ${Should refresh seal} =
+      $is_using_seal_of_righteousness and $should_refresh_sor
+      or $is_using_seal_of_command and $should_refresh_soc
+  var ${Is using Seal of Righteousness} =
+      not talent_is_known(seal_of_command_rank1)
+      or $use_seal_of_righteousness
+      or not $use_seal_of_command
+      or aura(haste).is_active
+      or active_item_swap_set(swap1) and spell(item.manual_crowd_pummeler).time_to_ready <= 10s
+  var ${Is using Seal of Command} =
+      talent_is_known(seal_of_command_rank1)
+      and $use_seal_of_command
+      and not $is_using_seal_of_righteousness
+
+prepull:
+  -30s item_swap(swap1) if spell(item.manual_crowd_pummeler).is_known
+  -20s group "Activate assigned aura"
+  -20s move $pull_range
+  -1.5s group "Cast selected seal" if not $has_assigned_judgement
+  -1.5s group "Cast assigned judgement" if $has_assigned_judgement
+
+priority:
+  group "Move to melee"
+  autocast_other_cooldowns if current_time >= $delay_major_cds
+  group "MCP swap"
+  cast judgement
+  cast consecration
+  group "Cast selected seal" if $should_refresh_seal
+  cast holy_strike
+  cast divine_favor if spell(holy_shock).is_ready
+  cast holy_shock
+  cast hammer_of_wrath
+      if spell(hammer_of_wrath).cast_time == 0s
+      or auto_time_since_last(main_hand_auto) < 0.2s
+  cast exorcism
+
+group "Activate assigned aura":
+  cast retribution_aura
+
+group "Cast assigned judgement":
+  cast seal_of_the_crusader
+
+group "Cast selected seal":
+  cast seal_of_righteousness if $is_using_seal_of_righteousness
+  cast seal_of_command if $is_using_seal_of_command
+
+group "Move to melee":
+  sequence "move to melee" [move $melee_range, wait until spell(judgement).in_range, cast judgement, group "Cast selected seal", wait until spell(holy_strike).in_range]
+      if $has_assigned_judgement
+      and not sequence("move to melee").is_complete
+  sequence "move to melee 2" [move $melee_range, wait until spell(consecration).in_range, cast consecration, wait until spell(holy_strike).in_range]
+      if not $has_assigned_judgement
+      and not sequence("move to melee 2").is_complete
+
+group "MCP swap":
+  item_swap(main) if $should_swap_from_mcp
+  item_swap(swap1) if $should_swap_to_mcp

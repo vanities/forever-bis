@@ -1,7 +1,8 @@
 """WoWSims Forever data for one version, downloaded once into data/<version>/ (git-ignored):
 the item database, the SIML names of items and enchants, and the wowsimcli binary (checksum-verified).
 Plus what's available on Forever: raids out (from guide/sources.json, see tools/journal.py) and raids not out yet."""
-import hashlib, io, json, os, platform, re, stat, urllib.request, zipfile
+import hashlib, io, json, os, platform, stat, urllib.request, zipfile
+from .specs import CLASSES, FACTION, ALLIANCE, HORDE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "wowsims/forever"
@@ -47,21 +48,26 @@ TYPE = {1: "head", 2: "neck", 3: "shoulder", 4: "back", 5: "chest", 6: "wrist", 
         10: "feet", 11: "finger", 12: "trinket", 13: "weapon", 14: "ranged"}
 ORDER = ["head", "neck", "shoulder", "back", "chest", "wrist", "hands", "waist", "legs", "feet", "finger1", "finger2",
          "trinket1", "trinket2", "main_hand", "off_hand", "ranged"]
-PRIEST = 5
-ALLIANCE, HORDE = 1, 2
-RACES = {"undead": HORDE, "troll": HORDE, "human": ALLIANCE, "dwarf": ALLIANCE, "night_elf": ALLIANCE, "gnome": ALLIANCE}
-RACE_NAME = {"undead": "Undead", "troll": "Troll", "human": "Human", "dwarf": "Dwarf", "night_elf": "Night Elf", "gnome": "Gnome"}
-TIER = {"head": 280924, "shoulder": 280923, "chest": 280919, "hands": 280920, "legs": 280922, "feet": 280921}  # Raiments of Conviction
+ARMOR = ("head", "shoulder", "chest", "wrist", "hands", "waist", "legs", "feet")
+HELD, SHIELD = 5, 7                    # weapon types that only go in the off hand
+MAIN, ONE, OFF, TWO = 1, 2, 3, 4       # hand types
+PROFESSION = {1: "Alchemy", 2: "Blacksmithing", 3: "Enchanting", 4: "Engineering", 8: "Leatherworking", 11: "Tailoring"}
 RAIDS_OUT = {"Hyjal Summit", "Barrow Deeps", "The Barrow Deeps", "Onyxia's Lair"}
 NOT_OUT = {"Molten Core", "Blackwing Lair", "Ahn'Qiraj", "Naxxramas", "Zul'Gurub", "Ruins of Ahn'Qiraj"}
 # not in game yet: the Emerald Dragons' loot, the AQ war signets and Rockfury Bracers
 SKIP = {21186} | set(range(21196, 21211)) | {20577, 20578, 20579, 20580, 20581, 20582, 20599, 20600} | set(range(20615, 20640))
 R14 = ("High Warlord's", "Grand Marshal's")
+# PvP rank gear carries no faction in the database: its name does
+PVP = {ALLIANCE: ("Knight's", "Knight-Lieutenant's", "Knight-Captain's", "Knight-Champion's", "Lieutenant Commander's", "Commander's",
+                  "Marshal's", "Field Marshal's", "Sergeant Major's", "Master Sergeant's", "Private's", "Corporal's"),
+       HORDE: ("Scout's", "Grunt's", "Senior Sergeant's", "First Sergeant's", "Stone Guard's", "Blood Guard's", "Legionnaire's",
+               "Centurion's", "Champion's", "Lieutenant General's", "General's", "Warlord's")}
 
 
 class Data:
-    def __init__(self, ver):
-        self.ver = ver
+    """The item database, seen by one build (guide/specs.py): what its class can wear, and its Tier 1 set."""
+    def __init__(self, ver, spec):
+        self.ver, self.spec, self.cls = ver, spec, CLASSES[spec["cls"]]
         self.db = json.load(open(_file(ver, "assets/database/db.json", "db.json")))
         self.names = json.load(open(_file(ver, "sim/siml/names.json", "names.json")))
         self.item = {it["id"]: it for it in self.db["items"]}
@@ -74,6 +80,15 @@ class Data:
         self.journal = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "guide", "sources.json"))).items()}
         old = json.load(open(_file(OLD, "assets/database/db.json", "db.json")))
         self.old_src = {it["id"]: it["sources"] for it in old["items"] if it.get("sources")}
+        # the Tier 1 token pieces of this build's set (the crafted pieces of the same name are ordinary items)
+        self.tier = {TYPE[it["type"]]: it["id"] for it in self.db["items"]
+                     if it.get("setName") == spec["tier"] and it["scalingOptions"].get("0", {}).get("ilvl", 0) >= 66
+                     and TYPE.get(it.get("type")) in ARMOR}
+        self.tier_ids = set(self.tier.values())
+        # every Tier 1 token piece of the class, this role's or not: none is searched as an ordinary item
+        sets = {it["setName"] for it in self.db["items"] if 280000 <= it["id"] < 282000 and it.get("setName")
+                and it.get("classAllowlist") == [self.cls["id"]]}
+        self.tier_all = {it["id"] for it in self.db["items"] if it.get("setName") in sets and it["id"] >= 280000}
 
     # -- what an item is and where it's from
     def zones(self, it):
@@ -82,14 +97,14 @@ class Data:
 
     def is_raid(self, i):
         j = self.journal.get(i)
-        return (j and j[2] == "raid") or i in TIER.values() or bool(self.zones(self.item[i]) & RAIDS_OUT)
+        return (j and j[2] == "raid") or i in self.tier_ids or bool(self.zones(self.item[i]) & RAIDS_OUT)
 
     def available(self, i):
         """In the game now: not from a raid that isn't out, not a rank 14 piece, and known somewhere if it has no source."""
         it = self.item[i]
         if i in SKIP or any(r in it["name"] for r in R14) or self.zones(it) & NOT_OUT:
             return False
-        return bool(it.get("sources") or self.old_src.get(i) or i in self.journal or i in TIER.values())
+        return bool(it.get("sources") or self.old_src.get(i) or i in self.journal or i in self.tier_ids)
 
     def enchant_ok(self, e):
         """An enchant that's in the game: none from Zul'Gurub (Presence of Sight, signets), AQ or Naxxramas (Power of the Scourge)."""
@@ -98,14 +113,18 @@ class Data:
 
     def faction_ok(self, i, race):
         f = self.item[i].get("factionRestriction")
-        if f in (ALLIANCE, HORDE) and f != RACES[race]:
+        if f in (ALLIANCE, HORDE) and f != FACTION[race]:
             return False
+        if any("pvp" in s for s in self.item[i].get("sources", [])):
+            other = HORDE if FACTION[race] == ALLIANCE else ALLIANCE
+            if self.item[i]["name"].startswith(PVP[other]):
+                return False
         q = [v for s in self.item[i].get("sources", []) for v in s.values() if isinstance(v, dict) and "faction" in v]
-        return not (q and all(v["faction"] != RACES[race] for v in q))
+        return not (q and all(v["faction"] != FACTION[race] for v in q))
 
     def source(self, i):
         """("raid"|"dungeon"|"crafted"|"rep"|"quest"|"vendor"|"pvp"|"world", text)"""
-        if i in TIER.values():
+        if i in self.tier_ids:
             return "raid", "Tier 1 token (raid)"
         if i in self.journal:
             inst, boss, kind = self.journal[i]
@@ -119,7 +138,8 @@ class Data:
                 kind = "raid" if z in RAIDS_OUT else "dungeon" if z else "world"
                 return kind, ", ".join(x for x in (who, z) if x) or "world drop"
             if k == "crafted":
-                return "crafted", "Crafted" + (" (Tailoring)" if v.get("profession") == 11 else "")
+                prof = PROFESSION.get(v.get("profession"))
+                return "crafted", "Crafted" + (f" ({prof})" if prof else "")
             if k == "rep":
                 lvl = {4: "Friendly", 5: "Honored", 6: "Revered", 7: "Revered", 8: "Exalted"}.get(v.get("repLevel"), "")
                 return "rep", f"{self.faction.get(v.get('repFactionId'), 'Reputation')} {lvl}".strip()
@@ -132,27 +152,39 @@ class Data:
         return "world", "?"
 
     def fits(self, it):
-        """Sim slot kind for an item a level 60 priest can use, else None."""
-        if it.get("classAllowlist") and PRIEST not in it["classAllowlist"]:
-            return None
+        """The pools an item goes in for a level 60 of this build: an armor slot, "finger", "trinket", "ranged",
+        "two_hand", "one_hand" (the main hand) and/or "off_hand" (held items, shields, and weapons if it dual wields)."""
+        c, sp = self.cls, self.spec
+        if it.get("classAllowlist") and c["id"] not in it["classAllowlist"]:
+            return ()
         if (it.get("reqLvl") or 0) > 60 or it["id"] not in self.slug:
-            return None
+            return ()
         so = it.get("scalingOptions", {}).get("0", {})
-        if not so.get("stats") and not it.get("itemEffects"):
-            return None                                   # random-suffix items: which suffix is unknown
+        if not so.get("stats") and not it.get("itemEffects") and not so.get("weaponDamageMax"):
+            return ()                                     # random-suffix items: which suffix is unknown
         k = TYPE.get(it.get("type"))
-        if k in ("head", "shoulder", "back", "chest", "wrist", "hands", "waist", "legs", "feet") and it.get("armorType") not in (None, 0, 1):
-            return None
-        if k == "weapon":
-            wt, ht = it.get("weaponType"), it.get("handType")
-            if wt == 8 and ht == 4:
-                return "staff"
-            if wt in (2, 4) and ht in (1, 2):
-                return "one_hand"
-            return "off_hand" if wt == 5 else None
+        if k in ARMOR:
+            return (k,) if it.get("armorType") in (None, 0) or it["armorType"] in c["armor"] else ()
         if k == "ranged":
-            return "ranged" if it.get("rangedWeaponType") == 5 else None
-        return k
+            return (k,) if it.get("rangedWeaponType") in c["ranged"] else ()
+        if k != "weapon":
+            return (k,) if k else ()
+        wt, ht, hands = it.get("weaponType"), it.get("handType"), sp["hands"]
+        if wt not in c["weapons"]:
+            return ()
+        if ht == TWO:
+            return ("two_hand",) if c["weapons"][wt] and hands != "dw" else ()
+        if hands == "2h":
+            return ()
+        if wt in (HELD, SHIELD):
+            return ("off_hand",) if hands != "dw" else ()
+        return tuple(k for k, ok in (("one_hand", ht in (MAIN, ONE)), ("off_hand", sp["dual"] and ht in (ONE, OFF))) if ok)
+
+    def weapon_dps(self, i):
+        return self.item[i].get("scalingOptions", {}).get("0", {}).get("unroundedDps", 0)
+
+    def two_hand(self, i):
+        return self.item[i].get("handType") == TWO
 
     def icon(self, i):
         """The item's icon: WoWSims' database, else Wowhead's tooltip data (cached in data/icons.json)."""

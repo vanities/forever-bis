@@ -1,0 +1,147 @@
+// Survival Hunter (melee): WoWSims Forever v1.0.128 preset, written by tools/presets.py. The guide replaces gear:, race and iterations.
+siml 1
+spec hunter
+talents "53200005001-005005-5002302300500221"
+
+settings:
+  race orc
+  profession1 engineering
+  profession2 blacksmithing
+  reaction_time 150ms 350ms
+  channel_clip_delay 100ms 250ms
+  distance_from_target 5
+  quiver_bonus ancient_sinew_wrapped_lamina
+  ammo thorium_headed_arrow
+  pet_type raptor
+  pet_uptime 1
+  pet_attack_speed faster_attack_ii
+  missed_weaves 0.1
+
+gear:
+  head       black_dragonscale_helm + arcanum_of_rapidity
+  neck       mark_of_fordring + necklace_agility
+  shoulder   bone_golem_shoulders
+  back       cape_of_the_black_baron + cloak_agility
+  chest      dawn_armor + chest_greater_stats
+  wrist      bracers_of_the_eclipse + bracer_agility_7656
+  hands      devilsaur_gauntlets + gloves_minor_haste
+  waist      rangers_belt
+  legs       devilsaur_leggings + arcanum_of_rapidity
+  feet       beastmasters_treads + boots_minor_speed
+  finger1    cutthroats_signet
+  finger2    don_julios_band
+  trinket1   heart_of_wyrmthalak
+  trinket2   highborne_research_tablet
+  main_hand  teebus_blazing_longsword + weapon_crusader
+  off_hand   distracting_dagger + weapon_agility
+  ranged     satyrs_bow + sniper_scope
+
+consumables:
+  flask flask_of_natural_precision
+  food swiftstrike_steak
+  conjured demonic_rune
+  explosive ez_thro_dynamite_ii
+  mh_imbue dense_sharpening_stone
+  oh_imbue dense_sharpening_stone
+  extra goblin_sapper_charge, juju_might, dragonbreath_chili, ground_scorpok_assay
+  elixir elixir_of_the_mongoose, elixir_of_greater_strength, greater_mageblood_elixir
+  resource_pot major_mana_potion
+  offensive_pot major_frenzy_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_might 1
+  greater_blessing_of_wisdom 1
+
+raid_buffs:
+  arcane_intellect, prayer_of_spirit, mark_of_the_wild
+  strength_of_earth_totem 1
+  grace_of_air_totem 1
+  windfury_totem
+  battle_shout 1
+  leader_of_the_pack
+
+debuffs:
+  judgement_of_light, judgement_of_wisdom, curse_of_elements, curse_of_recklessness, faerie_fire
+  expose_armor, sunder_armor, gift_of_arthas, insect_swarm
+
+encounter:
+  duration 180
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      mob_type=dragonkin,
+      stats(attack_power=320, block_value=54, armor=3731, health=1428900),
+      min_base_damage=2601,
+      damage_spread=0.5,
+      swing_speed=2,
+      parry_haste,
+      can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
+
+sim: iterations 25000
+
+apl:
+  var ${Melee range} = 5.00
+  var ${Use Summon Hawk} = true
+  var ${Shoot spot} = 13.19
+  var ${Pull range} = 25
+  var ${Windup close} =
+      auto_time_to_next(ranged_auto) <= input_delay
+      or auto_time_to_next(ranged_auto) >= auto_swing_time(ranged) - auto_time_since_last(ranged_auto)
+  var ${Just shot} = auto_time_since_last(ranged_auto) < input_delay
+
+prepull:
+  -24s group "Track the target"
+  -22s cast hunters_mark
+  -20s cast aspect_of_the_beast
+  -19s group "Move to starting range"
+
+priority:
+  autocast_other_cooldowns if current_time >= 5s
+  /// Two or more targets and I'm in melee: Explosive Trap at my feet.
+  cast explosive_trap if number_targets >= 2 and self.unit_distance <= 5
+  /// Five or more targets: Volley.
+  channel volley if number_targets >= 5
+  cast raptor_strike
+  cast hunters_mark if not target.aura(hunters_mark).is_active
+  /// Strider Kick's speed is up, Serpent Sting is down and I have mana to spare: run out past the dead zone and sting.
+  move $shoot_spot
+      if aura(strider_kick).is_active
+      and not dot(serpent_sting).is_active
+      and current_mana_percent > 30%
+  /// Start of the fight and back from the Sting: walk into melee, shooting on the way without losing an Auto Shot.
+  group "Walk in" if self.unit_distance > $melee_range
+  cast immolation_trap
+  cast mongoose_bite
+  cast strider_kick
+  cast summon_hawk if $use_summon_hawk
+  cast wing_clip
+
+group "Move to starting range":
+  move $pull_range
+
+group "Walk in":
+  /// Instants on the way in.
+  cast serpent_sting if not dot(serpent_sting).is_active
+  /// Serpent Sting on up to three targets while I have mana to spare.
+  multidot(serpent_sting, max_dots=3, max_overlap=0ms) if current_mana_percent > 50%
+  cast arcane_shot
+  cast multi_shot
+  /// Walk into melee, looking again every reaction time. Stop while my Auto Shot's windup is close or running, and react to each shot before walking on.
+  move $melee_range recheck if not (spell(arcane_shot).in_range and ($windup_close or $just_shot))
+  /// Standing for my Auto Shot.
+  wait input_delay
+
+group "Track the target":
+  cast track_beasts
+  cast track_demons
+  cast track_dragonkin
+  cast track_elementals
+  cast track_giants
+  cast track_humanoids
+  cast track_undead

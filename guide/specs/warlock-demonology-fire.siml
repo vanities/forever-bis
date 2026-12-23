@@ -1,0 +1,203 @@
+// Demonology Warlock (Fire Brand): WoWSims Forever v1.0.128 preset, written by tools/presets.py. The guide replaces gear:, race and iterations.
+siml 1
+spec warlock
+talents "011-0305003201220301351-0050055003"
+
+settings:
+  name "Player"
+  race orc
+  profession1 engineering
+  profession2 tailoring
+  distance_from_target 20
+  summon imp
+  armor demon_armor
+  sacrificed_demon succubus
+  soul_shards 32
+
+gear:
+  head       crown_of_the_hollow_queen + arcanum_of_focus
+  neck       kings_covenant + necklace_spell_power
+  shoulder   deepburn_mantle
+  back       astral_veil
+  chest      robe_of_withered_boughs + mystic_rugged_armor_kit
+  wrist      black_court_bindings + bracer_greater_spellpower
+  hands      gloves_of_distant_self + mystic_rugged_armor_kit
+  waist      belt_of_the_archmage
+  legs       wildweave_pants + arcanum_of_focus
+  feet       shriekstep_slippers + mystic_rugged_armor_kit
+  finger1    signet_of_darkhallow
+  finger2    band_of_the_bound_wyrm
+  trinket1   royal_seal_of_eldrethalas_18467
+  trinket2   weakness_analyzer
+  main_hand  soulrip_staff + enchant_2h_weapon_spellblasting
+  ranged     wand_of_forgotten_wails
+
+consumables:
+  flask flask_of_supreme_power
+  food baked_salmon
+  conjured demonic_rune
+  mh_imbue wizard_oil
+  extra gordok_green_grog, scroll_of_agility_iv
+  elixir greater_mageblood_elixir,
+      elixir_of_greater_fortitude,
+      greater_arcane_elixir,
+      elixir_of_the_owl,
+      elixir_of_shadow_power,
+      elixir_of_fire_power
+  mh_weapon_imbue major_firestone
+  resource_pot major_mana_potion
+  offensive_pot major_spellblasting_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_wisdom 1
+
+party_buffs:
+
+raid_buffs:
+  arcane_intellect, prayer_of_spirit, mark_of_the_wild, power_word_fortitude
+  grace_of_air_totem 1
+  windfury_totem, leader_of_the_pack, moonkin_aura
+
+debuffs:
+  judgement_of_wisdom, faerie_fire, expose_armor, sunder_armor, gift_of_arthas, curse_of_weakness
+
+encounter:
+  duration 180
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      stats(attack_power=320, block_value=54, armor=3731, health=1428900),
+      min_base_damage=2601,
+      damage_spread=0.5,
+      swing_speed=2,
+      parry_haste,
+      can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
+
+sim: iterations 25000
+
+apl:
+  var ${Doom tick} = dot(bane_of_doom).base_duration
+  var ${Amount of Dooms left} = (remaining_time - 5s) / dot(bane_of_doom).base_duration
+  var ${in 5y range of 3T} =
+      number_targets >= 3
+      and target.unit_distance <= 5
+      and next_target.unit_distance <= 5
+      and previous_target.unit_distance <= 5
+  var ${Searing Pain for Brand} =
+      (not target1.aura(demonic_brand).is_active(include_reaction_time=true) or target1.aura(demonic_brand).remaining_time < 2.5s)
+      and not spell(searing_pain).is_casting
+      and not $in_5y_range_of_3t
+
+prepull:
+  ((spell(soul_fire).cast_time + spell(soul_fire).travel_time) * -0.9) cast item.headmasters_charge
+  ((spell(soul_fire).cast_time + spell(soul_fire).travel_time) * -0.9) cast soul_fire
+  -1s pet_attack
+  -0.1s cast immolate
+
+priority:
+  autocast_other_cooldowns
+  group "Single/Multi Target Curse Logic"
+  move 5 recheck if number_targets >= 3 and target.unit_distance > 5 and not target.unit_is_moving
+  cast bane_of_doom on target1 if remaining_time > $doom_tick
+  cast searing_pain on target1 if $searing_pain_for_brand
+  group "Single Target DoT Logic" if number_targets == 1
+  group "Multi Target DoT Logic" if number_targets > 1
+  group "Cooldowns"
+      if $amount_of_dooms_left < 1 and not target1.dot(bane_of_doom).is_active
+      or (target1.dot(bane_of_doom).is_active or $in_5y_range_of_3t)
+  cast hellfire if $in_5y_range_of_3t
+  cast soul_fire
+      if not $in_5y_range_of_3t
+      and aura(decimation).is_active(include_reaction_time=true)
+      and remaining_time > spell(soul_fire).cast_time + spell(soul_fire).travel_time
+      and not spell(soul_fire).is_casting
+  cast death_coil if spell(searing_pain).cast_time > remaining_time
+  cast life_tap if current_mana_percent < 35% and remaining_time > 60s
+  cast searing_pain
+  cast life_tap
+
+group "Single/Multi Target Curse Logic":
+  cast_warlock_assigned_curse
+      if not warlock_assigned_curse_is_active
+      and not warlock_is_assigned_curse(no_curse)
+  change_target(new_target=next_target)
+      if warlock_assigned_curse_is_active
+      and not warlock_assigned_curse_is_active_on_all_targets
+      and number_targets > 1
+
+group "Multi Target DoT Logic":
+  cast bane_of_agony
+      if not dot(bane_of_doom).is_active
+      and not dot(bane_of_agony).is_active
+      and number_targets < 5
+  change_target(new_target=next_target)
+      if (dot(bane_of_agony).is_active or dot(bane_of_doom).is_active)
+      and not warlock_bane_is_active_on_all_targets
+      and (warlock_assigned_curse_is_active or warlock_is_assigned_curse(no_curse))
+      and number_targets < 5
+  cast immolate
+      if not dot(immolate).is_active
+      and remaining_time > dot(immolate).base_duration
+      and not $in_5y_range_of_3t
+  change_target(new_target=next_target)
+      if dot(immolate).is_active
+      and not dot(immolate).is_active_on_all_targets
+      and (warlock_assigned_curse_is_active or warlock_is_assigned_curse(no_curse))
+      and ((dot(bane_of_agony).is_active or dot(bane_of_doom).is_active) or not number_targets < 5)
+      and (remaining_time > dot(immolate).base_duration and not $in_5y_range_of_3t)
+  cast corruption
+      if not dot(corruption).is_active
+      and remaining_time > dot(corruption).base_duration
+      and not $in_5y_range_of_3t
+  change_target(new_target=next_target)
+      if dot(corruption).is_active
+      and not dot(corruption).is_active_on_all_targets
+      and (warlock_assigned_curse_is_active or warlock_is_assigned_curse(no_curse))
+      and ((dot(bane_of_agony).is_active or dot(bane_of_doom).is_active) or not number_targets < 5)
+      and dot(immolate).is_active
+      and (remaining_time > dot(corruption).base_duration and not $in_5y_range_of_3t)
+  change_target(new_target=target1)
+      if (warlock_assigned_curse_is_active_on_all_targets or warlock_is_assigned_curse(no_curse))
+      and (warlock_bane_is_active_on_all_targets or not number_targets < 5)
+      and (dot(immolate).is_active_on_all_targets or not (remaining_time > dot(immolate).base_duration and not $in_5y_range_of_3t))
+      and (dot(corruption).is_active_on_all_targets or not (remaining_time > dot(corruption).base_duration and not $in_5y_range_of_3t))
+
+group "Single Target DoT Logic":
+  cast bane_of_agony
+      if not dot(bane_of_doom).is_active
+      and not dot(bane_of_agony).is_active
+      and remaining_time > dot(bane_of_agony).base_duration
+  cast immolate if not dot(immolate).is_active and remaining_time > dot(immolate).base_duration
+  cast corruption
+      if not dot(corruption).is_active
+      and remaining_time > dot(corruption).base_duration
+
+group "Cooldowns":
+  cast item.talisman_of_ephemeral_power
+      if target1.dot(bane_of_doom).remaining_time < 15s and target1.dot(bane_of_doom).is_active
+      or not target1.dot(bane_of_doom).is_active
+  cast other.offensive_potion
+      if target1.dot(bane_of_doom).remaining_time < 30s and target1.dot(bane_of_doom).is_active
+      or not target1.dot(bane_of_doom).is_active
+  cast eureka
+      if target1.dot(bane_of_doom).remaining_time < 8s and target1.dot(bane_of_doom).is_active
+      or not target1.dot(bane_of_doom).is_active
+  cast blood_fury
+      if target1.dot(bane_of_doom).remaining_time < 15s and target1.dot(bane_of_doom).is_active
+      or not target1.dot(bane_of_doom).is_active
+  cast berserking
+      if target1.dot(bane_of_doom).remaining_time < 15s and target1.dot(bane_of_doom).is_active
+      or not target1.dot(bane_of_doom).is_active
+  cast searing_pain
+      if target1.dot(bane_of_doom).remaining_time < 15s
+      and target1.dot(bane_of_doom).is_active
+      and number_targets == 1
+  cast life_tap
+      if (target1.dot(bane_of_doom).remaining_time < 22s or not target1.dot(bane_of_doom).is_active)
+      and (current_mana < 2600 and remaining_time > 60s)

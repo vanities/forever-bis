@@ -1,0 +1,100 @@
+// Fire Mage: WoWSims Forever v1.0.128 preset, written by tools/presets.py. The guide replaces gear:, race and iterations.
+siml 1
+spec mage
+talents "0502052001001-55500001230133031-003"
+
+settings:
+  race troll
+  profession1 engineering
+  profession2 tailoring
+  reaction_time 150ms 350ms
+  channel_clip_delay 100ms 250ms
+  distance_from_target 20
+  default_mage_armor mage_armor
+
+gear:
+  head       manaflare_crown + arcanum_of_focus
+  neck       kings_covenant + necklace_spell_power
+  shoulder   deepburn_mantle
+  back       decayers_drape
+  chest      robe_of_the_archmage + mystic_rugged_armor_kit
+  wrist      black_court_bindings + bracer_greater_spellpower
+  hands      gloves_of_distant_self + mystic_rugged_armor_kit
+  waist      belt_of_the_archmage
+  legs       wildweave_pants + arcanum_of_focus
+  feet       manaflare_boots_ilvl65 + mystic_rugged_armor_kit
+  finger1    signet_of_darkhallow
+  finger2    band_of_the_bound_wyrm
+  trinket1   weakness_analyzer
+  trinket2   prism_of_duality
+  main_hand  soulrip_staff + enchant_2h_weapon_spellblasting
+  ranged     wand_of_forgotten_wails
+
+consumables:
+  flask flask_of_supreme_power
+  food lobster_stew
+  mh_imbue wizard_oil
+  elixir greater_arcane_elixir, elixir_of_the_whale, greater_mageblood_elixir, elixir_of_the_phalanx
+  mh_weapon_imbue scroll_of_imbue_greater_flame
+  resource_pot major_mana_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_wisdom 1
+
+party_buffs:
+  mana_spring_totem=improved
+  mana_tide_totems 1
+  dark_inspiration 5
+
+raid_buffs: arcane_intellect, prayer_of_spirit, mark_of_the_wild, power_word_fortitude, moonkin_aura
+
+debuffs: judgement_of_wisdom, curse_of_elements
+
+encounter:
+  duration 180
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      stats(attack_power=320, block_value=54, armor=3731, health=1428900),
+      min_base_damage=2601,
+      damage_spread=0.5,
+      swing_speed=2,
+      parry_haste,
+      can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
+
+sim: iterations 25000
+
+prepull:
+  (spell(pyroblast).cast_time * -1) cast item.headmasters_charge
+  (spell(pyroblast).cast_time * -1) cast pyroblast
+
+priority:
+  group "Evocation" if current_mana < spell(pyroblast).current_cost
+  cast pyroblast if aura(heating_up).num_stacks == 3 and not spell(pyroblast).is_casting
+  cast fire_blast if spell(fire_blast).time_to_ready <= 200ms
+  cast scorch
+      if (target1.aura(fire_vulnerability).num_stacks < 5 or target1.aura(fire_vulnerability).remaining_time < 5)
+      and (target1.aura(fire_vulnerability).num_stacks < 4 or not spell(scorch).is_casting)
+  autocast_other_cooldowns
+      if target1.aura(fire_vulnerability).num_stacks(include_reaction_time=true) == 5
+  cast arcane_blast
+      if (aura(arcane_blast).is_inactive(include_reaction_time=true) or aura(arcane_blast).remaining_time < spell(arcane_blast).cast_time)
+      and not spell(arcane_blast).is_casting
+  cast arcane_missiles if aura(missile_barrage).is_active(include_reaction_time=true)
+  cast fireball if spell(fire_blast).time_to_ready >= spell(fireball).cast_time
+  cast scorch
+
+group "Evocation":
+  strict_sequence(cast read_leyline, channel evocation until current_mana_percent >= 99%)
+      if not aura(energized).is_active
+      and spell(read_leyline).is_known
+  channel evocation until current_mana_percent >= 99%
+      if not spell(read_leyline).is_known
+      or not spell(read_leyline).is_ready
+      or aura(energized).is_active

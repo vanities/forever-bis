@@ -1,80 +1,136 @@
-"""Sim every variant on a WoWSims Forever version and write docs/results.json + docs/index.html.
-    python3 -m guide.run                 # latest WoWSims release; does nothing if the page is already on it
-    python3 -m guide.run --force         # re-sim anyway
-    python3 -m guide.run --version v1.0.95 --only raid,preraid
+"""Sim every variant of every build on a WoWSims Forever version: docs/<build>/results.json, then the pages.
+    python3 -m guide.run                       # latest WoWSims release; skips builds already on it
+    python3 -m guide.run --force               # re-sim anyway
+    python3 -m guide.run --spec mage-fire,warrior-fury --only raid,preraid --version v1.0.128
+    python3 -m guide.run --list                # the builds, as JSON (the workflow's matrix)
 """
-import argparse, json, os, re, sys, time
-from .data import Data, cli, latest_version, ROOT, ORDER, RACE_NAME
-from .sim import Sim, BASE
-from .search import Search, FULL
+import argparse, json, os, shutil, time
+from .data import Data, cli, latest_version, ROOT, DATA, OLD, ORDER
+from .specs import SPECS, BY_KEY, CLASSES, FACTION, RACE_NAME
+from .sim import Sim, base_gear, CACHE
+from . import search
+from .search import Search
 from . import render
 
-OUT = os.path.join(ROOT, "docs", "results.json")
+def out_path(key):
+    return os.path.join(ROOT, "docs", key, "results.json")
 
-# key, label, what it is, Search options, start from (another key, or "start"/"preraid")
-VARIANTS = [
-    ("raid", "Raid BiS", "Every item that's in the game, Hyjal Summit fight, Undead.", dict(), "start"),
-    ("tier2", "Raid BiS, 2pc tier", "Best 2 Raiments of Conviction pieces (+1% hit), every other slot re-searched.", dict(tier=2), "raid"),
-    ("tier4", "Raid BiS, 4pc tier", "Best 4 Raiments of Conviction pieces (+14 spell power), every other slot re-searched.", dict(tier=4), "raid"),
-    ("nobiome", "Raid BiS, no area bonus", "For fights outside Hyjal Summit: items' forest and mountain bonuses don't count.", dict(hyjal=False), "raid"),
-    ("preraid", "Pre-raid BiS", "No raid drops or tier: dungeons, crafted, reputation, quests, world drops.", dict(preraid=True), "preraid"),
-] + [(f"race_{r}", f"Raid BiS, {n}", f"The raid BiS search for a {n} priest (racials, and faction-only items).", dict(race=r), "raid")
-     for r, n in RACE_NAME.items() if r != "undead"]
+def variants(sp, D):
+    """key, label, what it is, Search options, start from (another key, or "base": the preset's gear)."""
+    race, tier = sp["race"], sp["tier"]
+    vs = [("raid", "Raid BiS", f"Every item that's in the game, Hyjal Summit fight, {RACE_NAME[race]}. No tier pieces.", dict(), "base")]
+    for n in (2, 4):
+        if len(D.tier) >= n:
+            vs.append((f"tier{n}", f"Raid BiS, {n}pc tier", f"Best {n} {tier} pieces, every other slot re-searched.", dict(tier=n), "raid"))
+    vs += [("nobiome", "Raid BiS, no area bonus", "For fights outside Hyjal Summit: items' forest and mountain bonuses don't count.", dict(hyjal=False), "raid"),
+           ("preraid", "Pre-raid BiS", "No raid drops or tier: dungeons, crafted, reputation, quests, world drops.", dict(preraid=True), "base")]
+    for r in CLASSES[sp["cls"]]["races"]:
+        if r != race:
+            vs.append((f"race_{r}", f"Raid BiS, {RACE_NAME[r]}", f"The raid BiS search for a {RACE_NAME[r]} (racials, and faction-only items).", dict(race=r), "raid"))
+    return vs
 
-def preraid_start():
-    return {m.group(1): m.group(2).strip() for m in re.finditer(r"^  (\w+)\s+(.+)$", BASE.split("\ngear:\n")[1].split("\n\n")[0], re.M)}
-
-def detail(D, v, res):
+def detail(D, res):
     """The page's rows: per slot the item, its source and enchant, and the next best options."""
     ench_name = {e["effectId"]: e["name"] for e in D.db["enchants"]}
+    def one(i):
+        return {"id": i, "name": D.item[i]["name"], "q": D.item[i].get("quality", 4), "icon": D.icon(i)}
     rows = []
     for sl in ORDER:
         if sl not in res["gear"]:
             continue
         item, _, ench = res["gear"][sl].partition(" + ")
-        i = D.names["items"].get(item)
+        i = D.names["items"].get(item.split(" ")[0])
+        if i not in D.item:
+            continue
         kind, src = D.source(i)
         e = D.names["enchants"].get(ench, {}).get("effectId") if ench else None
-        rows.append({"slot": sl, "id": i, "name": D.item[i]["name"], "q": D.item[i].get("quality", 4), "icon": D.icon(i),
-                     "kind": kind, "src": src, **({"ench": ench_name.get(e, ench)} if ench else {}),
-                     "next": [{"id": x["id"], "name": D.item[x["id"]]["name"], "q": D.item[x["id"]].get("quality", 4),
-                               "icon": D.icon(x["id"]), "src": D.source(x["id"])[1], "delta": x["delta"],
+        rows.append({"slot": sl, **one(i), "kind": kind, "src": src, **({"ench": ench_name.get(e, ench)} if ench else {}),
+                     "next": [{**one(x["id"]), "src": D.source(x["id"])[1], "delta": x["delta"],
                                **({"oh": D.item[x["oh"]]["name"]} if x.get("oh") else {})}
                               for x in res["next"].get(sl, [])]})
     return rows
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--version"); ap.add_argument("--force", action="store_true"); ap.add_argument("--only")
-    a = ap.parse_args()
-    ver = a.version or latest_version()
-    old = json.load(open(OUT)) if os.path.exists(OUT) else {}
-    if old.get("version") == ver and not a.force and not a.only:
-        print(f"already on {ver}"); return
-    D, S = Data(ver), Sim(cli(ver))
-    done = {k: v for k, v in ((x["key"], x) for x in old.get("variants", []))} if a.only else {}
-    keep = set(a.only.split(",")) if a.only else None
-    results = {}
-    for key, label, why, opts, start in VARIANTS:
-        if keep and key not in keep:
+def calibrate(S, sp, log):
+    """Pick the iteration count for this build: 20,000, or fewer when its sim is slow (a warlock sim costs 25x a priest's),
+    so a whole build fits one CI job. SIM_BUDGET is the CPU seconds one full sim may cost; SIM_FULL overrides."""
+    if os.environ.get("SIM_FULL"):
+        return search.FULL
+    took = []
+    for n in (500, 2500):                          # two lengths: the difference leaves out the start-up cost
+        t = time.time()
+        S.run(base_gear(S.text), race=sp["race"], iters=n, bonus={"stamina": 1})  # bonus: never cached by a real sim
+        took.append(time.time() - t)
+    per = max(took[1] - took[0], took[1] / 10) * (os.cpu_count() or 4) / 2000
+    full = int(min(20000, max(3000, float(os.environ.get("SIM_BUDGET", "8")) / per)) // 1000 * 1000)
+    search.set_iters(full)
+    log(f"   {per * 1000:.2f} CPU ms per iteration -> {full:,} iterations per sim")
+    return full
+
+def run_spec(sp, ver, only=None, log=print):
+    D, S = Data(ver, sp), Sim(cli(ver), sp["key"])
+    t0, deadline, iters = time.time(), float(os.environ.get("SIM_DEADLINE_MIN", "0")) * 60, calibrate(S, sp, log)
+    path = out_path(sp["key"])
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    done = {x["key"]: x for x in old.get("variants", [])} if only and old.get("version") == ver else {}
+    start, results, cands = base_gear(S.text), {}, {}
+    vs = variants(sp, D)
+    for key, label, why, opts, frm in vs:
+        if only and key not in only:
             if key in done:
                 results[key] = done[key]
             continue
         t = time.time()
-        print(f"== {key}: {label}", flush=True)
-        base = (json.load(open(os.path.join(ROOT, "guide", "start.json"))) if start == "start" else preraid_start()
-                if start == "preraid" else results[start]["raw"])
-        res = Search(D, S, log=lambda m: print(m, flush=True), **opts).run(base)
-        results[key] = {"key": key, "label": label, "why": why, "dps": res["dps"], "pieces": res["pieces"],
-                        "race": opts.get("race", "undead"), "hyjal": opts.get("hyjal", True), "preraid": opts.get("preraid", False),
-                        "rows": detail(D, key, res), "raw": res["gear"]}
-        print(f"   {res['dps']:.1f} in {time.time() - t:.0f}s", flush=True)
-    out = {"version": ver, "generated": int(time.time()), "iterations": FULL,
-           "variants": [results[k] for k, *_ in VARIANTS if k in results]}
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(out, open(OUT, "w"), indent=1)
-    render.write(out)
-    print("wrote docs/results.json and docs/index.html")
+        took = [x["secs"] for x in results.values() if x.get("secs")]
+        if deadline and took and t - t0 + max(took) > deadline:
+            log(f"== {sp['key']} {key}: skipped, out of time"); continue
+        log(f"== {sp['key']} {key}: {label}")
+        race = opts.pop("race", sp["race"])
+        g0 = start if frm == "base" or frm not in results else results[frm]["raw"]
+        # a race search reuses the candidates screened for its faction (the items are the same; racials move the weights)
+        reuse = cands.get(FACTION[race]) if key.startswith("race_") else None
+        res = Search(D, S, race, log=log, **opts).run(g0, reuse)
+        if key == "raid" or (key.startswith("race_") and not reuse):
+            cands[FACTION[race]] = res["cands"]
+        results[key] = {"key": key, "label": label, "why": why, "dps": res["dps"], "pieces": res["pieces"], "race": race,
+                        "hyjal": opts.get("hyjal", True), "preraid": opts.get("preraid", False), "weights": res["weights"],
+                        "rows": detail(D, res), "raw": res["gear"], "secs": round(time.time() - t)}
+        log(f"   {res['dps']:.1f} in {time.time() - t:.0f}s")
+        out = {"version": ver, "generated": int(time.time()), "iterations": iters, "spec": sp["key"],
+               "variants": [results[k] for k, *_ in vs if k in results]}
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        json.dump(out, open(path + ".tmp", "w"), indent=1)      # after every set: a job that runs out of time keeps what it has
+        os.replace(path + ".tmp", path)
+    return out
+
+def prune(ver):
+    """Sims are cached per WoWSims version: drop other versions' downloads and their cached sims."""
+    mark = os.path.join(CACHE, "VERSION")
+    if os.path.isdir(CACHE) and (not os.path.exists(mark) or open(mark).read().strip() != ver):
+        shutil.rmtree(CACHE)
+    os.makedirs(CACHE, exist_ok=True)
+    open(mark, "w").write(ver)
+    for d in os.listdir(DATA):
+        if d.startswith("v") and d not in (ver, OLD) and os.path.isdir(os.path.join(DATA, d)):
+            shutil.rmtree(os.path.join(DATA, d))
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--version"); ap.add_argument("--force", action="store_true"); ap.add_argument("--only")
+    ap.add_argument("--spec"); ap.add_argument("--list", action="store_true"); ap.add_argument("--prune", action="store_true", help="delete other versions' downloads and cached sims")
+    a = ap.parse_args()
+    if a.list:
+        print(json.dumps([s["key"] for s in SPECS])); return
+    ver = a.version or latest_version()
+    if a.prune:
+        prune(ver)
+    log = lambda m: print(m, flush=True)   # noqa: E731
+    for key in (a.spec.split(",") if a.spec else [s["key"] for s in SPECS]):
+        path = out_path(key)
+        if os.path.exists(path) and json.load(open(path)).get("version") == ver and not a.force and not a.only:
+            log(f"{key}: already on {ver}"); continue
+        run_spec(BY_KEY[key], ver, set(a.only.split(",")) if a.only else None, log)
+    render.write_all()
+    print("wrote docs/")
 
 if __name__ == "__main__":
     main()

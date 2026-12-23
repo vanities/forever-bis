@@ -1,0 +1,223 @@
+// Affliction Warlock (Wrack): WoWSims Forever v1.0.128 preset, written by tools/presets.py. The guide replaces gear:, race and iterations.
+siml 1
+spec warlock
+talents "25500020135201351-0050203001-05"
+
+settings:
+  name "Player"
+  race orc
+  profession1 engineering
+  profession2 tailoring
+  distance_from_target 20
+  summon succubus
+  armor demon_armor
+  sacrificed_demon imp
+  soul_shards 32
+
+gear:
+  head       tempestwing_circlet + arcanum_of_focus
+  neck       kings_covenant + necklace_spell_power
+  shoulder   deepburn_mantle
+  back       astral_veil
+  chest      robe_of_the_void + mystic_rugged_armor_kit
+  wrist      dryads_wrist_bindings + bracer_greater_spellpower
+  hands      gloves_of_distant_self + mystic_rugged_armor_kit
+  waist      belt_of_the_archmage
+  legs       leggings_of_overwhelming_power + arcanum_of_focus
+  feet       shriekstep_slippers + mystic_rugged_armor_kit
+  finger1    brilliant_watchers_signet_ilvl65
+  finger2    signet_of_darkhallow
+  trinket1   royal_seal_of_eldrethalas_18467
+  trinket2   weakness_analyzer
+  main_hand  soulrip_staff + enchant_2h_weapon_spellblasting
+  ranged     wand_of_forgotten_wails
+
+consumables:
+  flask flask_of_supreme_power
+  food baked_salmon
+  conjured demonic_rune
+  mh_imbue wizard_oil
+  extra gordok_green_grog, scroll_of_agility_iv
+  elixir greater_mageblood_elixir,
+      elixir_of_greater_fortitude,
+      greater_arcane_elixir,
+      elixir_of_the_owl,
+      elixir_of_shadow_power,
+      elixir_of_fire_power
+  mh_weapon_imbue major_spellstone
+  resource_pot major_mana_potion
+  offensive_pot major_spellblasting_potion
+
+buffs:
+  greater_blessing_of_kings
+  greater_blessing_of_wisdom 1
+
+party_buffs:
+
+raid_buffs:
+  arcane_intellect, prayer_of_spirit, mark_of_the_wild, power_word_fortitude
+  grace_of_air_totem 1
+  windfury_totem, leader_of_the_pack, moonkin_aura
+
+debuffs:
+  judgement_of_wisdom, faerie_fire, expose_armor, sunder_armor, gift_of_arthas, curse_of_weakness
+
+encounter:
+  duration 180
+  duration_variation 5
+  execute_proportion_20 0.2
+  execute_proportion_35 0.35
+  targets(id=31146,
+      name="Raid Target",
+      level=63,
+      stats(attack_power=320, block_value=54, armor=3731, health=1428900),
+      min_base_damage=2601,
+      damage_spread=0.5,
+      swing_speed=2,
+      parry_haste,
+      can_crush)
+  area_types forest_grassland, mountainous
+  zone_id 16597
+
+sim: iterations 25000
+
+apl:
+  var ${Doom tick} = dot(bane_of_doom).base_duration
+  var ${Amount of Dooms left} = (remaining_time - 5s) / dot(bane_of_doom).base_duration
+  var ${Improved Shadow Bolt Known} = target.aura(shadow_vulnerability).is_known
+  var ${in 5y range of 3T} =
+      number_targets >= 3
+      and target.unit_distance <= 5
+      and next_target.unit_distance <= 5
+      and previous_target.unit_distance <= 5
+  var ${Blood Fury Ready} = spell(blood_fury).is_ready and aura(blood_fury).is_known
+  var ${Wrack Dots Up} =
+      target1.dot(corruption).is_active
+      and target1.dot(bane_of_agony).is_active
+      and (target1.dot(siphon_life).is_active or not spell(siphon_life).is_known)
+  var ${Amp Agony Up} =
+      target1.dot(bane_of_agony).is_active
+      and not spell(amplify_curse).is_ready
+      and spell(amplify_curse).full_cooldown - spell(amplify_curse).time_to_ready <= dot(bane_of_agony).base_duration + 1.5s
+  var ${Amp Agony Wait} = spell(amplify_curse).time_to_ready + dot(bane_of_agony).base_duration
+  var ${Waiting Costs Frozen Heart} =
+      remaining_time < $amp_agony_wait
+      or remaining_time >= spell(item.frozen_heart_of_the_mountain).full_cooldown and remaining_time - $amp_agony_wait < spell(item.frozen_heart_of_the_mountain).full_cooldown
+      or remaining_time >= 2 * spell(item.frozen_heart_of_the_mountain).full_cooldown and remaining_time - $amp_agony_wait < 2 * spell(item.frozen_heart_of_the_mountain).full_cooldown
+      or remaining_time >= 3 * spell(item.frozen_heart_of_the_mountain).full_cooldown and remaining_time - $amp_agony_wait < 3 * spell(item.frozen_heart_of_the_mountain).full_cooldown
+  var ${Waiting Costs Potion} =
+      remaining_time < $amp_agony_wait
+      or remaining_time >= spell(other.offensive_potion).full_cooldown and remaining_time - $amp_agony_wait < spell(other.offensive_potion).full_cooldown
+      or remaining_time >= 2 * spell(other.offensive_potion).full_cooldown and remaining_time - $amp_agony_wait < 2 * spell(other.offensive_potion).full_cooldown
+      or remaining_time >= 3 * spell(other.offensive_potion).full_cooldown and remaining_time - $amp_agony_wait < 3 * spell(other.offensive_potion).full_cooldown
+  var ${Waiting Costs Eureka} =
+      remaining_time < $amp_agony_wait
+      or remaining_time >= spell(eureka).full_cooldown and remaining_time - $amp_agony_wait < spell(eureka).full_cooldown
+      or remaining_time >= 2 * spell(eureka).full_cooldown and remaining_time - $amp_agony_wait < 2 * spell(eureka).full_cooldown
+      or remaining_time >= 3 * spell(eureka).full_cooldown and remaining_time - $amp_agony_wait < 3 * spell(eureka).full_cooldown
+  var ${Waiting Costs Blood Fury} =
+      remaining_time < $amp_agony_wait
+      or remaining_time >= spell(blood_fury).full_cooldown and remaining_time - $amp_agony_wait < spell(blood_fury).full_cooldown
+      or remaining_time >= 2 * spell(blood_fury).full_cooldown and remaining_time - $amp_agony_wait < 2 * spell(blood_fury).full_cooldown
+      or remaining_time >= 3 * spell(blood_fury).full_cooldown and remaining_time - $amp_agony_wait < 3 * spell(blood_fury).full_cooldown
+
+prepull:
+  ((spell(shadow_bolt_rank9).cast_time + spell(shadow_bolt_rank9).travel_time) * -0.9) cast shadow_bolt_rank9
+  ((spell(shadow_bolt_rank9).cast_time + spell(shadow_bolt_rank9).travel_time) * -0.9) cast item.headmasters_charge
+  -1s pet_attack
+
+priority:
+  group "Cooldowns (Aff)"
+  autocast_other_cooldowns
+  group "Single/Multi Target Curse Logic"
+  cast bane_of_doom on next_target if remaining_time > $doom_tick and number_targets > 1
+  group "Single Target DoT Logic" if number_targets == 1
+  group "Multi Target DoT Logic" if number_targets > 1
+  cast shadow_bolt_rank9
+      if or(aura(shadow_trance).is_active(include_reaction_time=true) and aura(shadow_trance).is_known)
+  # group "Cooldowns (Non-aff)"
+      if number_targets == 1
+      or $amount_of_dooms_left < 1 and not target1.dot(bane_of_doom).is_active
+      or target1.dot(bane_of_doom).is_active
+  cast death_coil
+      if spell(shadow_bolt_rank9).cast_time + spell(shadow_bolt_rank9).travel_time > remaining_time
+  cast life_tap if current_mana_percent < 6% and remaining_time > 15s
+  channel wrack until spell(wrack).channeled_ticks >= 2 and target1.aura(corruption).is_inactive(include_reaction_time=true) or spell(wrack).channeled_ticks >= 2 and target1.aura(bane_of_agony).is_inactive(include_reaction_time=true)
+  cast life_tap
+
+group "Single/Multi Target Curse Logic":
+  cast_warlock_assigned_curse if not warlock_assigned_curse_is_active
+  change_target(new_target=next_target)
+      if warlock_assigned_curse_is_active
+      and not warlock_assigned_curse_is_active_on_all_targets
+      and number_targets > 1
+
+group "Multi Target DoT Logic":
+  cast amplify_curse
+      if not dot(bane_of_doom).is_active
+      and (not spell(bane_of_doom).is_ready or remaining_time < $doom_tick)
+      and not dot(bane_of_agony).is_active
+      and number_targets < 5
+  cast bane_of_agony
+      if not dot(bane_of_doom).is_active
+      and not dot(bane_of_agony).is_active
+      and number_targets < 5
+  change_target(new_target=next_target)
+      if (dot(bane_of_agony).is_active or dot(bane_of_doom).is_active)
+      and not warlock_bane_is_active_on_all_targets
+      and (warlock_assigned_curse_is_active or warlock_is_assigned_curse(no_curse))
+      and number_targets < 5
+  cast corruption
+      if not dot(corruption).is_active
+      and remaining_time > dot(corruption).base_duration
+      and not $in_5y_range_of_3t
+  change_target(new_target=next_target)
+      if dot(corruption).is_active
+      and not dot(corruption).is_active_on_all_targets
+      and (warlock_assigned_curse_is_active or warlock_is_assigned_curse(no_curse))
+      and ((dot(bane_of_agony).is_active or dot(bane_of_doom).is_active) or not number_targets < 5)
+      and (remaining_time > dot(corruption).base_duration and not $in_5y_range_of_3t)
+  change_target(new_target=target1)
+      if (warlock_assigned_curse_is_active_on_all_targets or warlock_is_assigned_curse(no_curse))
+      and (warlock_bane_is_active_on_all_targets or not number_targets < 5)
+      and (dot(corruption).is_active_on_all_targets or remaining_time > dot(corruption).base_duration)
+
+group "Single Target DoT Logic":
+  cast corruption
+      if not dot(corruption).is_active and remaining_time > 6
+      or target1.dot(corruption).remaining_time < 1.5 and remaining_time > 8
+  cast bane_of_agony if not dot(bane_of_agony).is_active and remaining_time > 6
+  cast siphon_life
+      if and(not dot(siphon_life).is_active and remaining_time > 10 or target1.dot(siphon_life).remaining_time < 3 and remaining_time > 10)
+
+group "Cooldowns (Non-aff)":
+  cast item.frozen_heart_of_the_mountain
+      if (target1.dot(bane_of_doom).remaining_time < 15s and target1.dot(bane_of_doom).is_active or not target1.dot(bane_of_doom).is_active)
+      and (number_targets > 1 or $wrack_dots_up and ($amp_agony_up or $waiting_costs_frozen_heart))
+  cast other.offensive_potion
+      if (target1.dot(bane_of_doom).remaining_time < 30s and target1.dot(bane_of_doom).is_active or not target1.dot(bane_of_doom).is_active)
+      and (number_targets > 1 or $wrack_dots_up and ($amp_agony_up or $waiting_costs_potion))
+  cast eureka
+      if (target1.dot(bane_of_doom).remaining_time < 8s and target1.dot(bane_of_doom).is_active or not target1.dot(bane_of_doom).is_active)
+      and (number_targets > 1 or $wrack_dots_up and ($amp_agony_up or $waiting_costs_eureka))
+  cast blood_fury
+      if (target1.dot(bane_of_doom).remaining_time < 15s and target1.dot(bane_of_doom).is_active or not target1.dot(bane_of_doom).is_active)
+      and (number_targets > 1 or $wrack_dots_up and ($amp_agony_up or $waiting_costs_blood_fury))
+  cast life_tap
+      if (target1.dot(bane_of_doom).remaining_time < 22s or not target1.dot(bane_of_doom).is_active)
+      and (current_mana < 1800 and remaining_time > 60s)
+
+group "Cooldowns (Aff)":
+  cast amplify_curse if not dot(bane_of_agony).is_active and remaining_time > 12
+  cast blood_fury
+      if target1.dot(bane_of_agony).is_active
+      and target1.dot(corruption).is_active
+      and target1.dot(siphon_life).is_active
+  cast item.weakness_analyzer
+      if target1.dot(bane_of_agony).is_active
+      and target1.dot(corruption).is_active
+      and target1.dot(siphon_life).is_active
+  cast other.offensive_potion
+      if target1.dot(bane_of_agony).is_active
+      and target1.dot(corruption).is_active
+      and target1.dot(siphon_life).is_active
