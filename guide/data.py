@@ -170,7 +170,7 @@ class Data:
     def source(self, i):
         """("raid"|"dungeon"|"crafted"|"rep"|"quest"|"vendor"|"pvp"|"world", text)"""
         if i in self.tier_ids:
-            return "raid", "Tier 1 token (raid)"
+            return "raid", "Tier 1 token (raid), item level %d" % self.item[i]["scalingOptions"].get("0", {}).get("ilvl", 0)
         if i in self.journal:
             inst, boss, kind = self.journal[i]
             return kind, f"{boss} ({inst})"
@@ -184,7 +184,8 @@ class Data:
                 return kind, ", ".join(x for x in (who, z) if x) or "world drop"
             if k == "crafted":
                 prof = PROFESSION.get(v.get("profession"))
-                return "crafted", "Crafted" + (f" ({prof})" if prof else "")
+                low = ", item level %d tier piece" % it["scalingOptions"].get("0", {}).get("ilvl", 0) if it.get("setName") and it["setName"] in {self.item[t].get("setName") for t in self.tier_all} else ""
+                return "crafted", "Crafted" + (f" ({prof})" if prof else "") + low
             if k == "rep":
                 lvl = {4: "Friendly", 5: "Honored", 6: "Revered", 7: "Revered", 8: "Exalted"}.get(v.get("repLevel"), "")
                 return "rep", f"{self.faction.get(v.get('repFactionId'), 'Reputation')} {lvl}".strip()

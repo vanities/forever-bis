@@ -77,7 +77,11 @@ class Search:
         """The pools item i may go in for this variant ((): not at all)."""
         D, it = self.D, self.D.item.get(i)
         if (not it or not 2 <= it.get("quality", 1) <= 4 or not D.available(i) or not D.faction_ok(i, self.race)
-                or i in D.tier_all or (self.preraid and D.is_raid(i))):
+                or (self.preraid and D.is_raid(i))):
+            return ()
+        # the raid token pieces of this build's set are ordinary items in a plain raid search (they beat the crafted
+        # pieces of the same set); a forced 2pc/4pc search holds exactly its locked pieces, and other roles' sets stay out
+        if i in D.tier_all and (self.tier or self.preraid or i not in D.tier_ids):
             return ()
         return D.fits(it)
 

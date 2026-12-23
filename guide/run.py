@@ -12,7 +12,7 @@ from . import search
 from .search import Search
 from . import render
 
-REV = 2      # bump when what gets searched changes (the drop list, the rules): every build is re-simmed
+REV = 3      # bump when what gets searched changes (the drop list, the rules): every build is re-simmed
 
 def out_path(key):
     return os.path.join(SITE, key, "results.json")
@@ -20,7 +20,7 @@ def out_path(key):
 def variants(sp, D):
     """key, label, what it is, Search options, start from (another key, or "base": the preset's gear)."""
     race, tier = sp["race"], sp["tier"]
-    vs = [("raid", "Raid BiS", f"Every item that's in the game, Hyjal Summit fight, {RACE_NAME[race]}. No tier pieces.", dict(), "base")]
+    vs = [("raid", "Raid BiS", f"Every item that's in the game, Hyjal Summit fight, {RACE_NAME[race]}. Tier pieces only where they win.", dict(), "base")]
     for n in (2, 4):
         if len(D.tier) >= n:
             vs.append((f"tier{n}", f"Raid BiS, {n}pc tier", f"Best {n} {tier} pieces, every other slot re-searched.", dict(tier=n), "raid"))
