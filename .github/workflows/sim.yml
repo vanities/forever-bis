@@ -1,8 +1,9 @@
 # Daily: if WoWSims Forever has a new release, re-sim every build (one job each) and publish the pages (docs/ on GitHub Pages).
 name: sim
 on:
-  push:                      # TEMPORARY, this branch only: a trial run of a few builds before merging
-    branches: [all-dps-specs]
+  push:                      # a change to the guide's code: sim the builds that aren't on the latest WoWSims yet
+    branches: [main]
+    paths: ["guide/**", ".github/workflows/sim.yml"]
   schedule:
     - cron: "23 13 * * *"
   workflow_dispatch:
@@ -36,7 +37,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE: ${{ inputs.force && '1' || '' }}
-          ONLY: ${{ inputs.spec || (github.event_name == 'push' && 'shadow-priest,warrior-fury,warlock-destruction,hunter-marksmanship,feral-cat,ret-paladin,rogue-mutilate' || '') }}
+          ONLY: ${{ inputs.spec }}
         run: |      # one WoWSims version for every job; the builds not on it yet
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
