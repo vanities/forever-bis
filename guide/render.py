@@ -74,7 +74,7 @@ HEAD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 <style>{css}:root{{--acc:{color};--raid:{color}}}</style><script>const whTooltips={{colorLinks:false,iconizeLinks:false,renameLinks:false}};</script>
 <script src="https://wow.zamimg.com/js/tooltips.js"></script></head><body><main>"""
 FOOT = ("""<footer>Not affiliated with Blizzard Entertainment. Item data and icons: WoWSims, Wowhead. """
-        """Source: <a href="https://github.com/vanities/shadow-guide">github.com/vanities/shadow-guide</a></footer></main></body></html>""")
+        """Source: <a href="https://github.com/vanities/forever-bis">github.com/vanities/forever-bis</a></footer></main></body></html>""")
 
 def when(R):
     return datetime.datetime.fromtimestamp(R["generated"], datetime.timezone.utc).strftime("%b %d %Y, %H:%M UTC")
@@ -98,14 +98,14 @@ def page(R, sp):
 <p><a href="../">← every spec</a></p>
 <h1>{esc(name)} BiS · WoW Forever</h1>
 <p class="mute">Every set below is a full search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a> {esc(R["version"])}
-(updated {when(R)}). Re-simmed automatically when WoWSims releases a new version.</p>
+(updated {when(R)}). {"Not the top build of its spec, so it is no longer re-simmed for new WoWSims versions." if sp["unused"] else "Re-simmed automatically when WoWSims releases a new version."}</p>
 <nav class="top">{"".join(f'<a href="#{v["key"]}">{esc(v["label"])}</a>' for v in vs)}<a href="#method">How it's simmed</a></nav>
 <section class="card"><h2>Ranking</h2><table><thead><tr><th>Set</th><th class="n">DPS</th><th class="n">vs Raid BiS</th><th class="hide-s">What it is</th></tr></thead>
 <tbody>{rank}</tbody></table></section>
 {"".join(section(v, top) for v in vs)}
 <section class="card" id="method"><h2>How it's simmed</h2><ul>
 <li>WoWSims Forever {esc(R["version"])}, {R["iterations"]:,} iterations per sim, 3 minute fight (±5 s) against a level 63 boss. Talents, rotation, raid buffs
-and consumables are WoWSims' own preset for this build (<a href="https://github.com/vanities/shadow-guide/blob/main/guide/specs/{sp["key"]}.siml">the exact setup</a>). {esc(race)} unless the set says otherwise.</li>
+and consumables are WoWSims' own preset for this build (<a href="https://github.com/vanities/forever-bis/blob/main/guide/specs/{sp["key"]}.siml">the exact setup</a>). {esc(race)} unless the set says otherwise.</li>
 <li><b>Hyjal Summit</b>: the fight counts as forest/grassland + mountainous, so Forever items with area bonuses get them. The <a href="#nobiome">no area bonus</a> set is for everywhere else.</li>
 <li><b>The search</b>: every item the class can use is screened slot by slot with short sims (the top by rough stat value, every item with an effect, raid drops,
 and for physical specs the hardest-hitting weapons), then the best few per slot are swapped in with full sims until nothing beats the set by more than the sim's noise.
@@ -126,29 +126,36 @@ def index(all_r):
     def best(R):
         t = [v for v in R["variants"] if v["key"].startswith("tier")]
         return f'{max(v["dps"] for v in t):.0f}' if t else ""
-    rows, last = [], None
-    for sp in SPECS:
-        R = all_r.get(sp["key"])
-        c = CLASSES[sp["cls"]]
-        if c["name"] != last:
-            rows.append(f'<tr><th colspan="6" style="color:{c["color"]};padding-top:14px">{esc(c["name"])}</th></tr>')
-            last = c["name"]
-        if R:
-            rows.append(f'<tr><td><a style="color:{c["color"]}" href="{sp["key"]}/">{esc(sp["name"])}</a></td><td class="n">{dps(R, "raid")}</td>'
-                        f'<td class="n">{best(R)}</td><td class="n">{dps(R, "preraid")}</td>'
-                        f'<td class="mute hide-s">{esc(R["version"])}</td><td class="mute hide-s">{when(R)}</td></tr>')
-        else:
-            rows.append(f'<tr><td class="mute">{esc(sp["name"])}</td><td class="mute" colspan="5">not simmed yet</td></tr>')
+    def table(specs):
+        rows, last = [], None
+        for sp in specs:
+            R = all_r.get(sp["key"])
+            c = CLASSES[sp["cls"]]
+            if c["name"] != last:
+                rows.append(f'<tr><th colspan="6" style="color:{c["color"]};padding-top:14px">{esc(c["name"])}</th></tr>')
+                last = c["name"]
+            if R:
+                rows.append(f'<tr><td><a style="color:{c["color"]}" href="{sp["key"]}/">{esc(sp["name"])}</a></td><td class="n">{dps(R, "raid")}</td>'
+                            f'<td class="n">{best(R)}</td><td class="n">{dps(R, "preraid")}</td>'
+                            f'<td class="mute hide-s">{esc(R["version"])}</td><td class="mute hide-s">{when(R)}</td></tr>')
+            else:
+                rows.append(f'<tr><td class="mute">{esc(sp["name"])}</td><td class="mute" colspan="5">not simmed yet</td></tr>')
+        return ('<table><thead><tr><th>Build</th><th class="n">Raid BiS</th><th class="n">With tier</th><th class="n">Pre-raid</th>'
+                f'<th class="hide-s">WoWSims</th><th class="hide-s">Updated</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+    old = [sp for sp in SPECS if sp["unused"] and sp["key"] in all_r]
+    other = f"""<section class="card"><details><summary class="mute">Other builds ({len(old)}), no longer re-simmed</summary>
+<p class="mute">Lesser-used variants. Their pages stay as they were last simmed and are not updated for new WoWSims versions.</p>
+{table(old)}</details></section>""" if old else ""
     head = HEAD.format(title="DPS BiS guides · WoW Forever", css=CSS, color="#b48cf0",
                        desc="Simmed best-in-slot gear for every DPS spec in World of Warcraft: Forever.")
     return f"""{head}
 <h1>DPS BiS guides · WoW Forever</h1>
 <p class="mute">Best-in-slot gear for every DPS build, each one a full gear search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a>:
 raid BiS, with 2 and 4 tier pieces, outside Hyjal Summit, pre-raid, and per race. Re-simmed automatically when WoWSims releases a new version.</p>
-<section class="card"><table><thead><tr><th>Build</th><th class="n">Raid BiS</th><th class="n">With tier</th><th class="n">Pre-raid</th>
-<th class="hide-s">WoWSims</th><th class="hide-s">Updated</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+<section class="card">{table([sp for sp in SPECS if not sp["unused"]])}
 <p class="mute">DPS on a 3 minute single-target fight in Hyjal Summit with each build's WoWSims preset (rotation, buffs, consumables).
 It compares gear sets within a build. Between builds it is only as fair as those presets are alike, so don't read it as a tier list.</p></section>
+{other}
 {FOOT}"""
 
 def load_all():

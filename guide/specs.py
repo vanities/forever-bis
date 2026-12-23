@@ -76,4 +76,10 @@ SPECS = [
     _s("warrior-fury-2h", "warrior", "Fury Warrior (two-hander)", "dps_warrior", "orc", "Battlegear of Glory", None, phys=True, dual=True, hands="2h"),
     _s("warrior-arms", "warrior", "Arms Warrior", "dps_warrior", "orc", "Battlegear of Glory", None, phys=True, dual=True, hands="2h"),
 ]
+# Builds kept on the site (at the bottom of the front page) but no longer re-simmed: every build that isn't its spec's
+# top Raid BiS DPS (v1.0.130 run). To bring one back, take it out of here.
+UNUSED = {"hunter-survival", "hunter-survival-melee", "mage-frostfire", "mage-arcane", "mage-frost", "ret-paladin-holy-shock",
+          "rogue-combat-swords", "rogue-combat-daggers", "rogue-hemo", "warlock-demonology-shadow", "warrior-fury-2h"}
+for _sp in SPECS:
+    _sp["unused"] = _sp["key"] in UNUSED
 BY_KEY = {s["key"]: s for s in SPECS}

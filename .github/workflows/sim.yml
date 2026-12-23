@@ -1,4 +1,4 @@
-# Daily: if WoWSims Forever has a new release, re-sim every build (one job each) and publish the pages (docs/ on GitHub Pages).
+# Daily: if WoWSims Forever has a new release, re-sim every build (one job each, each publishing its own page) (docs/ on GitHub Pages).
 name: sim
 on:
   push:                      # a change to the guide's code: sim the builds that aren't on the latest WoWSims yet
@@ -48,7 +48,8 @@ jobs:
           def stale(k):
               p = f"docs/{k}/results.json"
               return os.environ["FORCE"] or not os.path.exists(p) or json.load(open(p)).get("version") != ver
-          builds = [s["key"] for s in SPECS if (not only or s["key"] in only) and stale(s["key"])]
+          # an unused build is simmed only when asked for by name
+          builds = [s["key"] for s in SPECS if (s["key"] in only if only or s["unused"] else True) and stale(s["key"])]
           print("version=" + ver)
           print("builds=" + json.dumps(builds))
           PY
@@ -72,37 +73,22 @@ jobs:
           SIM_WORKERS: "4"
           SIM_DEADLINE_MIN: "320"      # stop starting new sets before the job's time limit; what's done is published
         run: python -m guide.run --spec ${{ matrix.build }} --version ${{ needs.plan.outputs.version }} --force
-      - uses: actions/upload-artifact@v4
+      - name: Publish this build      # straight away, so a slow build never holds the others back
         if: always()
-        with:
-          name: results-${{ matrix.build }}
-          path: docs/${{ matrix.build }}/results.json
-          if-no-files-found: ignore
-  publish:
-    needs: [plan, sim]
-    if: always() && needs.plan.outputs.builds != '[]'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: actions/download-artifact@v4
-        with:
-          path: artifacts
-          pattern: results-*
-      - name: Publish
         run: |
-          for d in artifacts/results-*; do
-            [ -f "$d/results.json" ] || continue
-            k="${d#artifacts/results-}"; mkdir -p "docs/$k"; cp "$d/results.json" "docs/$k/results.json"
+          f="docs/${{ matrix.build }}/results.json"
+          [ -f "$f" ] || { echo "no results"; exit 0; }
+          cp "$f" "$RUNNER_TEMP/results.json"
+          for i in 1 2 3 4 5 6 7 8 9 10; do      # other builds push too: take theirs, add ours, try again
+            git fetch -q origin "${{ github.ref_name }}"
+            git reset -q --hard FETCH_HEAD
+            mkdir -p "docs/${{ matrix.build }}"; cp "$RUNNER_TEMP/results.json" "$f"
+            python -m guide.render
+            git add docs
+            if git diff --cached --quiet; then echo "no change"; exit 0; fi
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Re-sim ${{ matrix.build }}: ${{ needs.plan.outputs.version }}"
+            if git push -q origin "HEAD:${{ github.ref_name }}"; then exit 0; fi
+            sleep $((RANDOM % 20 + 5))
           done
-          rm -rf artifacts
-          python -m guide.render
-          git add docs
-          if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "Re-sim: ${{ needs.plan.outputs.version }}"
-          git push
+          exit 1

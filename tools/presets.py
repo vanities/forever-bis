@@ -25,7 +25,7 @@ def source(ver):
     d = os.path.join(DATA, ver, "src")
     if not os.path.isdir(os.path.join(d, "ui", "specs")):
         req = urllib.request.Request(f"https://github.com/wowsims/forever/archive/refs/tags/{ver}.tar.gz",
-                                     headers={"User-Agent": "shadow-guide"})
+                                     headers={"User-Agent": "forever-bis"})
         with urllib.request.urlopen(req, timeout=300) as r, tarfile.open(fileobj=io.BytesIO(r.read())) as t:
             for m in t.getmembers():
                 rel = m.name.split("/", 1)[1] if "/" in m.name else ""

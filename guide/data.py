@@ -11,7 +11,7 @@ RAW = "https://raw.githubusercontent.com/" + REPO
 OLD = "v1.0.39"            # the last database that still has Molten Core & co. as drop sources: used to leave them out
 
 def _get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "shadow-guide"})
+    req = urllib.request.Request(url, headers={"User-Agent": "forever-bis"})
     if os.environ.get("GITHUB_TOKEN") and "api.github.com" in url:
         req.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
     with urllib.request.urlopen(req, timeout=120) as r:
