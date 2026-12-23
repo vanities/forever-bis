@@ -102,22 +102,5 @@ Spitfire Breastplate
 Spitfire Gauntlets
 Thorium Greatsword
 
-# ---- Not sure: left IN until someone confirms they can't be had. Remove the leading '# ' to exclude.
-
-# Silithus wind stone bosses (Ahn'Qiraj war patch)
-# Elemental Focus Band
-
-# Their plans drop only from Azuregos and the Emerald Dragons (the dragons aren't in the game; is Azuregos?)
-# Sageblade
-# Titanic Leggings
-
-# Scourge Invasion (Naxxramas patch)
-# Totem of the Storm
-# Libram of Fervor
-
-# Argent Dawn insignia quests (Naxxramas patch; the quest is reported to be in the game)
-# Amulet of the Dawn
-# Bracers of Hope
-# Bracers of Subterfuge
-# Medallion of the Dawn
-# The Purifier
+# ---- Checked and IN the game (don't add): Sageblade, Totem of the Storm and Libram of Fervor are traded on the
+# auction house; Titanic Leggings, Elemental Focus Band and the Onyxia drops (Deathbringer and co.) are confirmed by a raider.
