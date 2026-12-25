@@ -232,6 +232,35 @@ class Runs(unittest.TestCase):
         self.assertIn("No raid tier pieces", R["raid"]["why"])
         self.assertEqual(order[4][1], "plain")                                      # the later sets start from best in slot
 
+class Changes(unittest.TestCase):
+    def test_paths_decide_when_claude_cannot(self):
+        from guide import changes
+        keys = ["mage-fire", "warrior-fury", "hunter-marksmanship"]
+        d = lambda *fs: {"files": [("modified", 3, f) for f in fs], "cut": False}      # noqa: E731
+        self.assertEqual(changes.by_path(d("ui/specs/mage/presets.ts", "sim/mage/fire/TestFire.results", "README.md"), keys)[0], set())
+        self.assertEqual(changes.by_path(d("sim/hunter/pets.go", "ui/x.tsx"), keys)[0], {"hunter-marksmanship"})
+        self.assertEqual(changes.by_path(d("sim/core/spell.go"), keys)[0], set(keys))
+        self.assertEqual(changes.by_path({"files": [], "cut": True}, keys)[0], set(keys))
+
+    def test_a_checked_version_counts_and_unaffected_builds_are_marked(self):
+        from guide import changes
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(run, "SITE", d), mock.patch.object(render, "SITE", d):
+            for k in ("shadow-priest", "mage-fire"):
+                os.makedirs(os.path.join(d, k)); R = result(k)
+                __import__("json").dump(R, open(run.out_path(k), "w"))
+            self.assertTrue(run.stale("mage-fire", "v2"))
+            self.assertFalse(run.stale("mage-fire", "v2", ours=True))
+            seen = {}
+            def worth(by, ver, log):
+                seen.update(by); return {"shadow-priest": (True, "priest changed"), "mage-fire": (False, "nothing for mages")}
+            with mock.patch.object(changes, "worth", worth):
+                todo = run.judge(["shadow-priest", "mage-fire"], "v2", log=lambda m: None)
+            self.assertEqual(seen, {"v1.0.95": ["shadow-priest", "mage-fire"]})
+            self.assertEqual(todo, ["shadow-priest"])
+            self.assertFalse(run.stale("mage-fire", "v2")); self.assertTrue(run.stale("mage-fire", "v3"))
+            self.assertTrue(run.stale("shadow-priest", "v2"))
+            self.assertIn("nothing that affects this build changed up to v2", open(os.path.join(d, "mage-fire", "index.html")).read())
+
 class Pages(unittest.TestCase):
     def test_page(self):
         h = render.page(result("shadow-priest"), BY_KEY["shadow-priest"])

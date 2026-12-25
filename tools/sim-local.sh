@@ -34,9 +34,17 @@ export SIM_WORKERS=${SIM_WORKERS:-$n}
 if [ -n "${1:-}" ]; then
   builds=$1
 else                                       # the same list the nightly job would make
-  builds=$("${run[@]}" python3 -m guide.run --plan "" | sed -n 's/^builds=//p' | python3 -c 'import json,sys; print(",".join(json.load(sys.stdin)))')
-  [ -n "$builds" ] || { echo "every build is up to date"; exit 0; }
+  builds=$("${run[@]}" python3 -m guide.run --plan "" --judge | sed -n 's/^builds=//p' | python3 -c 'import json,sys; print(",".join(json.load(sys.stdin)))')
 fi
+if [ -z "${1:-}" ] && [ -z "${NO_PUBLISH:-}" ]; then      # builds a new WoWSims version doesn't change were marked as checked
+  git -C "$SITE" add public
+  if ! git -C "$SITE" diff --cached --quiet; then
+    git -C "$SITE" -c user.name="vanities" -c user.email="9370260+vanities@users.noreply.github.com" commit -q -m "Checked against the latest WoWSims: no re-sim needed for some builds"
+    git -C "$SITE" push -q origin HEAD:main
+    [ -n "$builds" ] || (cd "$SITE" && npx vercel deploy --prod --yes > /dev/null)
+  fi
+fi
+[ -n "$builds" ] || { echo "every build is up to date"; exit 0; }
 echo "simming: $builds  (${SIM_WORKERS} at a time${QUICK:+, quick})"
 publish() {       # one build's pages: commit, push, deploy. Each build goes out as it finishes.
   [ -z "${NO_PUBLISH:-}" ] || return 0

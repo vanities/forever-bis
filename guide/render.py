@@ -98,7 +98,7 @@ def page(R, sp):
 <p><a href="../">← every spec</a></p>
 <h1>{esc(name)} BiS · WoW Forever</h1>
 <p class="mute">Every set below is a full search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a> {esc(R["version"])}
-(updated {when(R)}). {"Not the top build of its spec, so it is no longer re-simmed for new WoWSims versions." if sp["unused"] else "Re-simmed automatically when WoWSims releases a new version."}</p>
+(updated {when(R)}){f"; nothing that affects this build changed up to {esc(R['checked'])}" if R.get("checked") and R["checked"] != R["version"] else ""}. {"Not the top build of its spec, so it is no longer re-simmed for new WoWSims versions." if sp["unused"] else "Re-simmed when a new WoWSims version changes something that affects the build."}</p>
 <nav class="top">{"".join(f'<a href="#{v["key"]}">{esc(v["label"])}</a>' for v in vs)}<a href="#method">How it's simmed</a></nav>
 <section class="card"><h2>Ranking</h2><table><thead><tr><th>Set</th><th class="n">DPS</th><th class="n">vs best</th><th class="hide-s">What it is</th></tr></thead>
 <tbody>{rank}</tbody></table></section>
@@ -148,7 +148,7 @@ def index(all_r):
     return f"""{head}
 <h1>DPS BiS guides · WoW Forever</h1>
 <p class="mute">Best-in-slot gear for every DPS build, each one a full gear search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a>:
-best in slot, without raid tier, with exactly 2 and 4 tier pieces, outside Hyjal Summit, pre-raid, and per race. Re-simmed automatically when WoWSims releases a new version.</p>
+best in slot, without raid tier, with exactly 2 and 4 tier pieces, outside Hyjal Summit, pre-raid, and per race. Re-simmed when a new WoWSims version changes something that affects the build.</p>
 <section class="card">{table([sp for sp in SPECS if not sp["unused"]])}
 <p class="mute">DPS on a 3 minute single-target fight in Hyjal Summit with each build's WoWSims preset (rotation, buffs, consumables).
 It compares gear sets within a build. Between builds it is only as fair as those presets are alike, so don't read it as a tier list.</p></section>

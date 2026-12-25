@@ -4,7 +4,7 @@
     python3 -m guide.run --spec mage-fire,warrior-fury --only raid,preraid --version v1.0.128
     python3 -m guide.run --list                # the builds, as JSON (the workflow's matrix)
 """
-import argparse, json, os, re, shutil, time
+import argparse, json, os, re, shutil, sys, time
 from .data import Data, cli, latest_version, excluded, ROOT, SITE, DATA, OLD, ORDER
 from .specs import SPECS, BY_KEY, CLASSES, FACTION, RACE_NAME
 from .sim import Sim, base_gear, CACHE
@@ -122,18 +122,43 @@ def run_spec(sp, ver, only=None, log=print):
         os.replace(path + ".tmp", path)
     return out
 
-def stale(key, ver):
-    """Does this build need a re-sim: a new WoWSims version, or guide/exclude.txt changed in a way that touches it."""
+def stale(key, ver, ours=False):
+    """Does this build need a re-sim: a new WoWSims version, or guide/exclude.txt changed in a way that touches it.
+    A version the build was checked against and found unaffected by (guide/changes.py) counts as its own.
+    ours: leave the version out, so only our own reasons count (never simmed, new rules, the exclude list)."""
     path = out_path(key)
     if not os.path.exists(path):
         return True
     text = open(path).read()
     R = json.loads(text)
-    if R.get("version") != ver or R.get("rev", 1) != REV:
+    if (not ours and R.get("checked", R.get("version")) != ver) or R.get("rev", 1) != REV:
         return True
     was, now = set(R.get("excluded", [])), set(excluded(key))
     names = {str(n).lower() for n in re.findall(r'"name": "([^"]+)"', text)}
     return bool(was - now) or bool((now - was) & names)      # one came back, or a newly excluded item is on the page
+
+def judge(keys, ver, log=print):
+    """Of the builds that are only behind on the WoWSims version: which does the new version change (guide/changes.py)?
+    The others are marked as checked against it, and their pages say so. -> the builds still to sim."""
+    from . import changes
+    by, keep = {}, []
+    for k in keys:
+        if stale(k, ver, ours=True):
+            keep.append(k)                                   # needs a re-sim whatever the version
+        else:
+            R = json.load(open(out_path(k)))
+            by.setdefault(R.get("checked", R["version"]), []).append(k)
+    verdict = changes.worth(by, ver, log) if by else {}
+    for k, (resim, why) in verdict.items():
+        if resim:
+            keep.append(k); continue
+        path = out_path(k)
+        R = json.load(open(path))
+        R["checked"], R["checked_why"] = ver, why
+        json.dump(R, open(path + ".tmp", "w"), indent=1); os.replace(path + ".tmp", path)
+    if verdict:
+        render.write_all()
+    return [k for k in keys if k in keep]
 
 def prune(ver):
     """Sims are cached per WoWSims version: drop other versions' downloads and their cached sims."""
@@ -149,16 +174,18 @@ def prune(ver):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--version"); ap.add_argument("--force", action="store_true"); ap.add_argument("--only")
-    ap.add_argument("--spec"); ap.add_argument("--list", action="store_true"); ap.add_argument("--plan", help="print the version and the builds to sim; a comma list narrows it"); ap.add_argument("--prune", action="store_true", help="delete other versions' downloads and cached sims")
+    ap.add_argument("--spec"); ap.add_argument("--list", action="store_true"); ap.add_argument("--plan", help="print the version and the builds to sim; a comma list narrows it"); ap.add_argument("--judge", action="store_true", help="with --plan: skip builds a new WoWSims version doesn't change, and mark them checked"); ap.add_argument("--prune", action="store_true", help="delete other versions' downloads and cached sims")
     a = ap.parse_args()
     if a.list:
         print(json.dumps([s["key"] for s in SPECS])); return
     ver = a.version or latest_version()
     if a.plan is not None:      # the daily job's list: the builds to sim (unused ones only when named)
         only = [k.strip() for k in a.plan.split(",") if k.strip()]
+        todo = [s["key"] for s in SPECS if (s["key"] in only if only or s["unused"] else True) and (a.force or stale(s["key"], ver))]
+        if a.judge and not a.force:
+            todo = judge(todo, ver, log=lambda m: print(m, file=sys.stderr, flush=True))
         print("version=" + ver)
-        print("builds=" + json.dumps([s["key"] for s in SPECS if (s["key"] in only if only or s["unused"] else True)
-                                      and (a.force or stale(s["key"], ver))]))
+        print("builds=" + json.dumps(todo))
         return
     if a.prune:
         prune(ver)
