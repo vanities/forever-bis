@@ -58,7 +58,7 @@ changes a preset enough that the checked-in file stops simming.
 
 **The automatic runs are paused** while the guide is being tested. For now builds are simmed on a PC and published with
 [`tools/sim-local.sh`](tools/sim-local.sh): `tools/sim-local.sh` for every build that needs it, `tools/sim-local.sh shadow-priest`
-for one, `QUICK=1` for a rough fast pass, `CORES=8-15` to keep it off the cores a game is using. A systemd user timer runs it every night at 02:00 and 05:00, skipping while the game is open:
+for one, `QUICK=1` for a rough fast pass, `CORES=8-15` to keep it off the cores a game is using. A systemd user timer runs it every night at 02:00 (and again at 05:00, which does nothing if the first is still going or finished the job):
 `systemctl --user link $PWD/systemd/forever-bis-sim.{service,timer} && systemctl --user enable --now forever-bis-sim.timer`;
 `journalctl --user -u forever-bis-sim` shows what it did.
 

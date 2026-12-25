@@ -6,8 +6,7 @@ ConditionPathExists=%h/forever-bis-site/.git
 [Service]
 Type=oneshot
 WorkingDirectory=%h/shadow-guide
-# Not while the game is open: the sims use every core. The timer tries again later in the night.
-ExecCondition=/bin/sh -c '! pgrep -f "[W]ow[.]exe" > /dev/null'
+# Runs whether or not the game is open (it is often left open overnight); the sims are niced below.
 ExecStart=%h/shadow-guide/tools/sim-local.sh
 Nice=19
 CPUWeight=20
