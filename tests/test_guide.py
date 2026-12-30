@@ -326,7 +326,9 @@ class Tools(unittest.TestCase):
         self.assertIn("20-player raid", h); self.assertIn("10-player raid", h)
         self.assertIn('3.3%<span class="tag ultra">ultra rare</span>', h)
         self.assertRegex(h, r'2nd best</span><a class="chip"[^>]*href="\.\./ret-paladin/"[^>]*>[^<]*<small>-4\.5')
-        self.assertEqual(h.split('id="chase"')[1].split("</section>")[0].count("<tr>"), 2)      # the heading row + the one rare drop that is best in slot
+        self.assertIn('<a href="#hyjal-summit" data-tab="hyjal-summit">Hyjal Summit <small>20</small></a>', h)     # a tab per raid
+        self.assertRegex(h, r'<table class="over">.*?<a href="#hyjal-summit-the-wild-king"><b>The Wild King</b></a></td><td class="n">1</td><td class="n">1</td>')
+        self.assertEqual(h.split('<div class="panel" id="chase"')[1].split("</section>")[0].count("<tr>"), 2)      # the heading row + the one rare drop that is best in slot
         self.assertIn('"id":1,"n":"Crown"', h)                         # the search box's data
         self.assertNotRegex(h.split("</style>")[1].split("const D=")[0], r"\{[a-z_]+\}")
 

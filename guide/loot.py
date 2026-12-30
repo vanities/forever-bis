@@ -14,7 +14,17 @@ EXTRA = """
 .tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:9px;margin-left:6px;white-space:nowrap}
 .tag.ultra{background:#ff8a1a;color:#111;font-weight:600}.tag.rare{border:1px solid #e0b35a;color:#e0b35a}
 tr.bis td{background:color-mix(in srgb,var(--pos) 7%,transparent)}h2 small{font-weight:400;font-size:13px}
-nav.top a{display:inline-block}.who div{margin:1px 0}
+.who div{margin:1px 0}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;border-bottom:1px solid var(--line)}
+nav.tabs a{padding:8px 16px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--panel);color:var(--mute);text-decoration:none;font-weight:600}
+nav.tabs a small{font-weight:400;opacity:.8;margin-left:4px;padding:0 6px;border-radius:9px;background:var(--panel2)}
+nav.tabs a.on{color:var(--acc);background:var(--panel2);border-color:var(--acc);box-shadow:0 1px 0 var(--panel2)}
+.js .panel{display:none}.js .panel.on{display:block}
+table.over td{padding:5px 8px}table.over tbody tr:hover td{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.star .it{display:inline-flex;vertical-align:middle}.star img{width:20px;height:20px}
+.card.boss{border-left:3px solid var(--acc);scroll-margin-top:10px}.card.boss h2{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.card.boss h2 small{margin-left:auto;text-align:right}.card.boss h2 small a{color:var(--mute)}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);font-size:14px}
 #find{position:relative}#q{width:100%;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 #q:focus{outline:1px solid var(--acc)}#sug{position:absolute;left:0;right:0;z-index:5;background:var(--panel2);border:1px solid var(--line);border-radius:8px;margin-top:4px;max-height:420px;overflow:auto}
 #sug:empty{display:none}#sug div{padding:6px 10px;cursor:pointer;display:flex;gap:8px;align-items:center}#sug div.on,#sug div:hover{background:color-mix(in srgb,var(--acc) 18%,transparent)}
@@ -60,7 +70,22 @@ q.addEventListener('keydown',e=>{
   else if(e.key=='Escape')sug.innerHTML='';
 });
 sug.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();pick(list[+d.dataset.i])}});
-const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('item=')){const x=D.items.find(x=>x.id==h.slice(5));if(x)pick(x)}
+// raid tabs: one raid's tables at a time; a link to a boss opens its raid first
+const panels=[...document.querySelectorAll('.panel')],tabs=[...document.querySelectorAll('nav.tabs a')];
+function show(id,jump){
+  const el=id&&document.getElementById(id),p=el&&el.closest('.panel');
+  if(!p)return false;
+  panels.forEach(x=>x.classList.toggle('on',x==p));tabs.forEach(a=>a.classList.toggle('on',a.dataset.tab==p.id));
+  if(jump&&el!=p)el.scrollIntoView();
+  return true;
+}
+document.body.classList.add('js');
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('item=')){const x=D.items.find(x=>x.id==h.slice(5));if(x)pick(x)}
+  if(!show(h,true)&&!document.querySelector('.panel.on')&&panels[0])show(panels[0].id);
+}
+addEventListener('hashchange',route);route();
 """
 
 def bosses():
@@ -142,17 +167,17 @@ def page(all_r, raids=None):
     names = {sp["key"]: (sp["name"], CLASSES[sp["cls"]]["color"]) for sp in SPECS}
     I = Items([x for R in all_r.values() for v in R["variants"] for r in v["rows"] for x in [r] + r["next"]])
     raids = sorted(raids, key=lambda r: (r["raid"] != "Hyjal Summit", r["size"] or 0))      # Hyjal first, then by size
-    chase, cards, found = [], [], {}        # found: item id -> (where it drops, drop odds, the boss's anchor), for the search
+    chase, panels, found = [], [], {}       # found: item id -> (where it drops, drop odds, the boss's anchor), for the search
     for raid in raids:
-        size = f'{raid["size"]}-player raid' if raid.get("size") else "raid"
-        cards.append(f'<h2 id="{anchor(raid["raid"])}" style="margin-top:28px">{esc(raid["raid"])} <small class="mute">{size}, {len(raid["bosses"])} boss{"es" * (len(raid["bosses"]) != 1)}</small></h2>')
-        for b in raid["bosses"]:
+        cards, over = [], []
+        for num, b in enumerate(raid["bosses"], 1):
+            aid = anchor(raid["raid"], b["name"])
             loot = [(i, odds, "") for i, odds in b["loot"]] + [(i, None, title) for title, ids in b.get("quest", []) for i in ids]
-            # the wanted ones first: by best place, then how many builds, then rarest
+            # the wanted ones first: by best place, then how many builds
             loot.sort(key=lambda x: (want[x[0]][0][0], -len(want[x[0]])) if x[0] in want else (9, 0))
             rows, rest = [], []
             for i, odds, quest in loot:
-                found.setdefault(i, (f'{b["name"]} ({raid["raid"]})' + (f", quest: {quest}" if quest else ""), odds, anchor(raid["raid"], b["name"])))
+                found.setdefault(i, (f'{b["name"]} ({raid["raid"]})' + (f", quest: {quest}" if quest else ""), odds, aid))
                 drop = f'<span class="mute">quest: {esc(quest)}</span>' if quest else rarity(odds)
                 if i not in want:
                     rest.append(f'<tr><td>{cell(i, I)}</td><td class="n">{drop}</td></tr>')
@@ -160,19 +185,37 @@ def page(all_r, raids=None):
                 top = want[i][0][0] == 1
                 rows.append(f'<tr{" class=bis" if top else ""}><td>{cell(i, I)}</td><td class="n">{drop}</td><td class="who">{chips(want[i], names)}</td></tr>')
                 if top and odds is not None and odds < RARE:
-                    chase.append((odds, f'<tr><td>{cell(i, I)}</td><td class="n">{rarity(odds)}</td><td class="src"><a href="#{anchor(raid["raid"], b["name"])}">{esc(b["name"])}</a>'
+                    chase.append((odds, f'<tr><td>{cell(i, I)}</td><td class="n">{rarity(odds)}</td><td class="src"><a href="#{aid}">{esc(b["name"])}</a>'
                                         f'<div class="mute">{esc(raid["raid"])}</div></td><td class="who">{chips([r for r in want[i] if r[0] == 1], names)}</td></tr>'))
             other = (f'<details><summary>{len(rest)} more: in no DPS build\'s top 4 for its slot (healer and tank gear, tokens, or outclassed)</summary>'
                      f'<table class="alts">{"".join(rest)}</table></details>') if rest else ""
             table = (f'<table><thead><tr><th>Drop</th><th class="n">Drop odds</th><th>Who it\'s for</th></tr></thead><tbody>{"".join(rows)}</tbody></table>'
                      if rows else '<p class="mute">Nothing here is in a DPS build\'s top 4 for its slot.</p>')
-            n = sum(1 for i, *_ in loot if i in want and want[i][0][0] == 1)
-            cards.append(f'<section class="card" id="{anchor(raid["raid"], b["name"])}"><h2>{esc(b["name"])} <small class="mute">'
-                         f'{n} best-in-slot drop{"s" * (n != 1)}</small></h2>{table}{other}</section>')
+            bis = [(i, odds) for i, odds, _ in loot if i in want and want[i][0][0] == 1]
+            hard = [o for _, o in bis if o is not None and o < RARE]
+            ultra = sum(o < ULTRA for o in hard)
+            star = max(bis, key=lambda x: sum(r[0] == 1 for r in want[x[0]]), default=None)      # the drop the most builds have in their best set
+            starred = (f'{cell(star[0], I)}<span class="mute"> &nbsp;best for {sum(r[0] == 1 for r in want[star[0]])} build{"s" * (sum(r[0] == 1 for r in want[star[0]]) != 1)}</span>'
+                       if star else '<span class="mute">-</span>')
+            rare = (f'{len(hard)}' + (f'<span class="tag ultra">{ultra} ultra rare</span>' if ultra else "")) if hard else '<span class="mute">-</span>'
+            over.append(f'<tr><td class="n mute">{num}</td><td><a href="#{aid}"><b>{esc(b["name"])}</b></a></td><td class="n">{len(b["loot"])}</td>'
+                        f'<td class="n">{len(bis) or "-"}</td><td class="n hide-s">{rare}</td><td class="hide-s"><span class="star">{starred}</span></td></tr>')
+            cards.append(f'<section class="card boss" id="{aid}"><h2><span class="num">{num}</span>{esc(b["name"])}<small class="mute">'
+                         f'{len(bis)} best-in-slot drop{"s" * (len(bis) != 1)}{f", {len(hard)} of them rare" if hard else ""} &nbsp;<a href="#{anchor(raid["raid"])}">↑ {esc(raid["raid"])}</a></small></h2>{table}{other}</section>')
+        size = f'{raid["size"]}-player raid' if raid.get("size") else "raid"
+        nb = len(raid["bosses"])
+        panels.append((anchor(raid["raid"]), raid["raid"], f'{raid["size"]}' if raid.get("size") else "",
+                       f'<section class="card"><h2>{esc(raid["raid"])} <small class="mute">{size}, {nb} boss{"es" * (nb != 1)}</small></h2>'
+                       f'<table class="over"><thead><tr><th class="n">#</th><th>Boss</th><th class="n">Drops</th><th class="n">Best in slot</th><th class="n hide-s">Rare best in slot</th>'
+                       f'<th class="hide-s">Most wanted drop</th></tr></thead><tbody>{"".join(over)}</tbody></table></section>{"".join(cards)}'))
     chase.sort(key=lambda x: x[0])
-    top = (f'<section class="card" id="chase"><h2>The hard ones: rare drops that are best in slot</h2>'
-           f'<p class="mute">Drops under {RARE}% that some build\'s best-in-slot set uses, rarest first. The "2nd best" on each boss below is what to wear until they drop.</p>'
-           f'<table><thead><tr><th>Drop</th><th class="n">Drop odds</th><th>Boss</th><th>Best in slot for</th></tr></thead><tbody>{"".join(r for _, r in chase)}</tbody></table></section>') if chase else ""
+    if chase:
+        panels.append(("chase", "The hard ones", f"{len(chase)}",
+                       f'<section class="card"><h2>The hard ones: rare drops that are best in slot</h2>'
+                       f'<p class="mute">Drops under {RARE}% that some build\'s best-in-slot set uses, rarest first. The "2nd best" on each boss is what to wear until they drop.</p>'
+                       f'<table><thead><tr><th>Drop</th><th class="n">Drop odds</th><th>Boss</th><th>Best in slot for</th></tr></thead><tbody>{"".join(r for _, r in chase)}</tbody></table></section>'))
+    tabs = '<nav class="tabs">' + "".join(f'<a href="#{a}" data-tab="{a}">{esc(label)}{f" <small>{n}</small>" if n else ""}</a>' for a, label, n, _ in panels) + "</nav>"
+    body = "".join(f'<div class="panel" id="{a}">{h}</div>' for a, _, _, h in panels)
     src = {x["id"]: x["src"] for R in all_r.values() for v in R["variants"] if v["key"] == "raid" for r in v["rows"] for x in [r] + r["next"]}
     data = {"builds": names, "ultra": ULTRA, "rare": RARE, "items": []}
     for i in sorted(set(want) | set(found), key=lambda i: I.get(i)[0]):
@@ -183,7 +226,6 @@ def page(all_r, raids=None):
             f'placeholder="Type an item: crown of the wild king, thundercrest..."><div id="sug"></div><div id="hit"></div>'
             f'<p class="mute" style="margin:8px 0 0">Shows every build that wants it, closest to its best set first. {len(data["items"]):,} items: every raid drop, and everything in a build\'s top 4 for a slot.</p></section>')
     script = "<script>" + JS.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/")) + "</script>"
-    nav = "".join(f'<div><b><a href="#{anchor(r["raid"])}">{esc(r["raid"])}</a></b> ' + "".join(f'<a href="#{anchor(r["raid"], b["name"])}">{esc(b["name"])}</a>' for b in r["bosses"]) + "</div>" for r in raids)
     head = HEAD.format(title="Loot by boss · WoW Forever", css=CSS + EXTRA, color="#b48cf0",
                        desc="Every raid boss's drops in World of Warcraft: Forever: drop odds, and which DPS builds each one is best in slot or next best for.")
     return f"""{head}
@@ -193,9 +235,8 @@ def page(all_r, raids=None):
 simmed best-in-slot set; "2nd best" (and 3rd, 4th) that it is the runner-up for its slot, with the DPS it loses against the best
 (simmed in the finished set). Click a build for its whole set.</p>
 {find}
-<nav class="top">{nav}</nav>
-{top}
-{"".join(cards)}
+{tabs}
+{body}
 <section class="card" id="method"><h2>How to read it</h2><ul>
 <li><b>Drop odds</b> are the observed drop percentages from the FojjiCore dungeon journal; "?" where it has none yet.
 <span class="tag ultra">ultra rare</span> is under {ULTRA}%, <span class="tag rare">rare</span> under {RARE}%; most drops are 10-15%.</li>
