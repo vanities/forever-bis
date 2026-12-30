@@ -1,6 +1,7 @@
 """Where Forever's loot drops, from the FojjiCore dungeon journal addon (its Raids.lua lists the raids that are out).
 WoWSims' item database leaves the new raids' and dungeons' drop sources empty, so the guide reads them from here.
-Writes guide/sources.json: item id -> [instance, boss, "raid"|"dungeon"|"world"] ("world": no boss, from FojjiCore_BiS). Run when new content comes out:
+Writes guide/sources.json: item id -> [instance, boss, "raid"|"dungeon"|"world"] ("world": no boss, from FojjiCore_BiS),
+and guide/bosses.json: each raid's bosses with their loot and drop odds (the loot page). Run when new content comes out:
     python3 tools/journal.py "<WoW>/_forever_/Interface/AddOns/FojjiCore_DungeonJournal/Data"
 """
 import json, os, re, sys
@@ -26,12 +27,37 @@ def parse(path, kind):
                     out.setdefault(int(i), [inst, who, kind])
         for line in blk.splitlines():       # a boss is one line: its name, then loot = {...}
             for boss, ids in (re.findall(r'\bn = "([^"]+)".*?\bloot = \{([\d,\s]+)\}', line)
-                              + [(x or y, c) for x, y, c in re.findall(r'(?:\["([^"]+)"\]|\b([A-Z]\w+)) = \{[^{}]*?\bloot = \{([\d,\s]+)\}', line)]):
+                              + [(x or y, c) for x, y, c in re.findall(r'(?:\["([^"]+)"\]|\b([A-Z]\w+)) = \{(?:[^{}]|\{[^{}]*\})*?\bloot = \{([\d,\s]+)\}', line)]):
                 add(ids, boss)
         for title, ids in re.findall(r'\btitle = "([^"]+)", items = \{([\d,\s]+)\}', blk):
             add(ids, "Quest: " + title)
         for ids in re.findall(r'\b(?:trash|uncertain) = \{([\d,\s]+)\}', blk):
             add(ids, "Trash")
+    return out
+
+def bosses(path):
+    """The raids, boss by boss, for the loot page: [{raid, size, bosses: [{name, loot: [[item id, drop % or None], ...],
+    quest: [[quest title, [item ids]], ...]}]}]. Odds are the journal's observed drop percentages."""
+    text = open(path, encoding="utf-8", errors="ignore").read()
+    out, cuts = [], [m.start() for m in re.finditer(r'\bkey = "[^"]+"', text)]
+    for a, b in zip(cuts, cuts[1:] + [len(text)]):
+        blk = text[a:b]
+        name, order = re.search(r'\bname = "([^"]+)"', blk), re.search(r'\bbosses = \{([^{}]*)\}', blk)
+        if not name or not order:
+            continue
+        aka, size = re.search(r'\baka = "([^"]+)"', blk), re.search(r'\bsize = (\d+)', blk)
+        found = {}
+        for x, y, ids, odds in re.findall(r'(?:\["([^"]+)"\]|\b([A-Z]\w+)) = \{(?:[^{}]|\{[^{}]*\})*?\bloot = \{([\d,\s]+)\}(?:, odds = \{([\w.,\s]+)\})?', blk):
+            ids = [int(i) for i in ids.split(",") if i.strip()]
+            odds = [float(o) if re.fullmatch(r"[\d.]+", o.strip()) else None for o in odds.split(",") if o.strip()]
+            found[x or y] = [[i, odds[n] if n < len(odds) else None] for n, i in enumerate(ids)]
+        quests = {}
+        for title, ids, who in re.findall(r'\btitle = "([^"]+)", items = \{([\d,\s]+)\}, boss = "([^"]+)"', blk):
+            quests.setdefault(who, []).append([title, [int(i) for i in ids.split(",") if i.strip()]])
+        rows = [{"name": n, "loot": found[n], "quest": quests.get(n, [])} for n in re.findall(r'"([^"]+)"', order.group(1)) if n in found]
+        if rows:
+            out.append({"raid": RENAME.get(aka.group(1) if aka else name.group(1), aka.group(1) if aka else name.group(1)),
+                        "size": int(size.group(1)) if size else None, "bosses": rows})
     return out
 
 def world(bis_dir):
@@ -79,6 +105,9 @@ def main(data_dir):
     if os.path.isdir(bis):      # "world" rows only stand in where WoWSims itself names no source (guide/data.py)
         for i, v in world(bis).items():
             src.setdefault(i, v)
+    raids = bosses(os.path.join(data_dir, "Raids.lua"))       # the loot page (guide/loot.py)
+    json.dump(raids, open(os.path.join(guide, "bosses.json"), "w"), indent=0)
+    print(f"{sum(len(r['bosses']) for r in raids)} raid bosses -> bosses.json")
     out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "guide", "sources.json")
     json.dump({str(k): v for k, v in sorted(src.items())}, open(out, "w"), indent=0)
     print(f"{len(src)} items -> {out}")

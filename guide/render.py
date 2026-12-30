@@ -149,6 +149,7 @@ def index(all_r):
 <h1>DPS BiS guides · WoW Forever</h1>
 <p class="mute">Best-in-slot gear for every DPS build, each one a full gear search with <a href="https://github.com/wowsims/forever">WoWSims Forever</a>:
 best in slot, without raid tier, with exactly 2 and 4 tier pieces, outside Hyjal Summit, pre-raid, and per race. Re-simmed when a new WoWSims version changes something that affects the build.</p>
+<p><a href="loot/"><b>Loot by boss</b></a>: what every raid boss drops, how rare it is, and which builds it is best in slot or next best for. Search any item to see who wants it.</p>
 <section class="card">{table([sp for sp in SPECS if not sp["unused"]])}
 <p class="mute">DPS on a 3 minute single-target fight in Hyjal Summit with each build's WoWSims preset (rotation, buffs, consumables).
 It compares gear sets within a build. Between builds it is only as fair as those presets are alike, so don't read it as a tier list.</p></section>
@@ -168,6 +169,8 @@ def write_all():
     for key, R in all_r.items():
         open(os.path.join(SITE, key, "index.html"), "w").write(page(R, BY_KEY[key]))
     open(os.path.join(SITE, "index.html"), "w").write(index(all_r))
+    from . import loot                                   # the loot-by-boss page reads every build's results
+    loot.write(all_r)
     return len(all_r)
 
 if __name__ == "__main__":

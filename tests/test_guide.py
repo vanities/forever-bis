@@ -295,6 +295,41 @@ class Tools(unittest.TestCase):
         self.assertEqual(got[278946], ["Barrow Deeps", "Umbrinoth", "raid"])
         self.assertEqual(got[12345], ["Upper Blackrock Spire", "Gyth", "raid"])
 
+    def test_journal_bosses(self):
+        # today's journal: a boss row has nested tables (at = { x, y }) before its loot; odds line up with the loot
+        lua = ('    { key = "raid_hyjal", mapInstance = 1,\n'
+               '        name = "Mount Hyjal", aka = "Hyjal Summit", size = 20, bosses = { "Bandalar",\n'
+               '        "The Wild King" }, info = {\n'
+               '        ["Bandalar"] = { f = 1, at = { 40, 51 }, face = 1, loot = {278509,278202}, odds = {13,2.7}, tip = "x" },\n'
+               '        ["The Wild King"] = { f = 4, at = { 51, 52 }, loot = {278488}, spells = {1,2} },\n'
+               '    }, rewards = { { title = "The Wild King Must Die", items = {294110}, boss = "The Wild King" } } },\n')
+        with tempfile.NamedTemporaryFile("w", suffix=".lua", delete=False) as f:
+            f.write(lua)
+        self.assertEqual(journal.parse(f.name, "raid")[278202], ["Hyjal Summit", "Bandalar", "raid"])
+        self.assertEqual(journal.bosses(f.name), [{"raid": "Hyjal Summit", "size": 20, "bosses": [
+            {"name": "Bandalar", "loot": [[278509, 13.0], [278202, 2.7]], "quest": []},
+            {"name": "The Wild King", "loot": [[278488, None]], "quest": [["The Wild King Must Die", [294110]]]}]}])
+
+    def test_loot_page(self):
+        from guide import loot
+        def res(best, nxt):
+            row = lambda i, n, **k: {"id": i, "name": n, "q": 4, "icon": "inv_x", "src": "somewhere", **k}
+            return {"variants": [{"key": "raid", "rows": [{"slot": "head", **row(*best), "kind": "raid",
+                                                           "next": [row(i, n, delta=d) for i, n, d in nxt]}]}]}
+        all_r = {"warrior-fury": res((1, "Crown"), [(2, "Lionheart", -9.9)]), "ret-paladin": res((2, "Lionheart"), [(1, "Crown", -4.5)])}
+        want = loot.wanted(all_r)
+        self.assertEqual([(p, d, k) for p, d, k, _ in want[1]], [(1, 0.0, "warrior-fury"), (2, -4.5, "ret-paladin")])
+        raids = [{"raid": "Barrow Deeps", "size": 10, "bosses": [{"name": "Umbrinoth", "loot": [[2, 12.0]], "quest": []}]},
+                 {"raid": "Hyjal Summit", "size": 20, "bosses": [{"name": "The Wild King", "loot": [[1, 3.3]], "quest": []}]}]
+        h = loot.page(all_r, raids)
+        self.assertLess(h.index('id="hyjal-summit-the-wild-king"'), h.index('id="barrow-deeps-umbrinoth"'))     # Hyjal first
+        self.assertIn("20-player raid", h); self.assertIn("10-player raid", h)
+        self.assertIn('3.3%<span class="tag ultra">ultra rare</span>', h)
+        self.assertRegex(h, r'2nd best</span><a class="chip"[^>]*href="\.\./ret-paladin/"[^>]*>[^<]*<small>-4\.5')
+        self.assertEqual(h.split('id="chase"')[1].split("</section>")[0].count("<tr>"), 2)      # the heading row + the one rare drop that is best in slot
+        self.assertIn('"id":1,"n":"Crown"', h)                         # the search box's data
+        self.assertNotRegex(h.split("</style>")[1].split("const D=")[0], r"\{[a-z_]+\}")
+
     def test_journal_name_on_a_later_line(self):
         # the raid's name comes lines after its key; quest rewards and trash drops count too
         lua = ('    { key = "raid_onyxia", name = "Onyxia\'s Lair", info = {\n'

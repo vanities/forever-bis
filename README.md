@@ -13,6 +13,11 @@ Every set on a build's page is a full gear search with [WoWSims Forever](https:/
 | Pre-raid BiS | no raid drops: dungeons, crafted, reputation, quests |
 | Per race | every other race the class can be |
 
+**Loot by boss** (`/loot/`, [`guide/loot.py`](guide/loot.py)): every raid boss's drops with their drop odds (rare and ultra
+rare ones marked), and for each drop the builds it is best in slot for, or 2nd to 4th best with the DPS lost. A search box
+finds any item and lists who wants it, closest to their best set first. Nothing extra is simmed: it reads the builds' pages
+and [`guide/bosses.json`](guide/bosses.json) (the journal's bosses, loot and odds, written by `tools/journal.py`).
+
 ## The builds
 
 | Class | Build | Key |
